@@ -1,0 +1,50 @@
+# Endringsliste
+
+Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
+
+## v0.2.9 (desember 2026)
+
+- Skillelinje mellom verktøykolonnen og designvinduet: dra med musen (eller fingeren), juster med piltastene, nullstill med dobbeltklikk. Bredden lagres.
+- Alle nedlastingsknappene i Trinn 3 er like store (full bredde, pil-ikon til venstre). Fargen er uendret.
+- Verktøylinjen over designvinduet er ryddet i to grupper: visning til venstre, innstillinger til høyre, med like brede nedtrekksmenyer.
+
+## v0.2.8 (desember 2026)
+
+- Hank-teknikken er brukerens valg: brett på midten (standard), brett to ganger (tre brettelinjer på arket, ingen rå kanter synlige) eller sy som rør og vend (med sømrom til vendingen).
+- Saks-symbolet kan stå på alle klippekanter, bare på den lengste (standard), eller slås helt av.
+- Stoffanslag for resirkulerte tekstiler: 25 % slingringsmonn, 40 mm kantmargin og bredere mellomrom mellom delene, med råd om å legge delene ut på plagget før klipping.
+- Logo-plassholderen står på alle mønsterark i alle formater (SVG, PDF, DXF).
+
+## v0.2.7 (desember 2026)
+
+- Alle skjemafeltene ligger i venstre kolonne, og designvinduet står ved siden av, helt ned til 740 px skjermbredde.
+- Designvinduets høyde er brukerstyrt (tilpasset skjermen som standard, ellers 400–1300 px).
+- Valgbar størrelse på tekst og knapper i hele grensesnittet (90–125 %).
+- Nedlastingsknappene fikk egen grønn pil-stil. Begge valgene lagres.
+
+## v0.2.6 (desember 2026)
+
+- Offisiell «Urtica design»-logo innebygd i topp, bunn og Om-vinduet.
+- Sidetall («Side X av Y») nederst på hvert utskriftsark.
+- Bomullslerret er standard stoffvalg; hjørnene merkes med strek som standard (klippes ikke ut).
+- Trådretningspil kan velges (kort/lang, midt eller ved venstre kant); delene kan gis egne navn; saks-symbol på klippekanten; sømrommet står skrevet på hver del; prosjektets navn på delene.
+- Valgfritt versjonsnavn for designet følger med i filnavn og tittel.
+- Penplotter-PDF er hel side 1:1; dekorasjonsfeltet holdes alltid innenfor klippeomrisset; pakkesøket teller grensefliser, slik at antall ark stemmer.
+
+## v0.2.5 (desember 2026)
+
+- Skjemaet ligger alltid over forhåndsvisningen (CSS-herding mot overlap i Firefox på Windows).
+- Hanken står loddrett og delene pakkes for færrest mulig ark; kun ark med mønsterdeler skrives ut.
+- Oversiktskart, kalibreringsside og kontrollrute kan slås av/på; avslåtte sider beskrives i teksten på oversiktskartet i stedet.
+
+## v0.2.4 (desember 2026)
+
+- Standardmål 25 × 35 × 5 cm ved oppstart, varsel hvis appen vises i en forhåndsvisning uten skript, alltid synlig «Last ned PDF»-knapp øverst, og mer plass når skjermtastaturet er oppe.
+
+## v0.2.3 (desember 2026)
+
+- Enheten (cm/mm) står inne i hver målboks; redigerbart, unikt filnavn for hver nedlasting; live målsammendrag i lenkeraden; skjermtastaturet dekker ikke feltet som skrives i på iPad/mobil.
+
+## v0.2.2 (desember 2026)
+
+- Lyst blålig tema, blå blafringslenker øverst og forbedret mobil-/nettbrett-visning med større trykkflater.
