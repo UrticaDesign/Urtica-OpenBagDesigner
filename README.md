@@ -6,6 +6,8 @@ Last ned `index.html`, åpne den i nettleseren, og tegn, tilpass og skriv ut egn
 
 **Nåværende versjon: v0.6.32** (versjonsnummeret står øverst i appen).
 
+**[Åpne appen i nettleseren](https://claude.ai/artifact/CPWFviyjdS6VMtLvsr1gSQ)** (nettutgave på claude.ai – lagring av DXF krever den nedlastede filen)
+
 ## Kom i gang
 
 1. Last ned `index.html` fra denne siden (grønn «Code»-knapp → «Download file», eller klikk på filen og Last ned).
@@ -30,7 +32,7 @@ Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
 
 ## Om Urtica
 
-Urtica Design er et lite, uavhengig designprosjekt med tro på åpen kildekode, ærlig kreditering og retten til å lage ting med egne hender. Navnet kommer fra nesle (*Urtica*), en plante som er robust, naturlig og full av bruksområder, akkurat som en god veske.
+Urtica Design er et lite, uavhengig designfirma med tro på åpen kildekode, ærlig kreditering og retten til å lage ting med egne hender. Navnet kommer fra nesle (*Urtica*), en plante som er robust, naturlig og full av bruksområder, akkurat som en god veske.
 
 **Våre prinsipper:**
 
