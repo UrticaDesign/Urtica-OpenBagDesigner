@@ -2,6 +2,23 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.38 (desember 2026)
+
+- Ny mal: ryggsekk med klaff, fôr, romslig forlomme og innerlomme til en PC på 13 tommer.
+- Ryggsekkstropper er en ny hanketype. Du får to skulderstropper, to nedre stropper og en bærehank, og merker på baksiden viser hvor de festes.
+- Kanten rundt åpningen er forskjellig med og uten fôr. Uten fôr brettes 4 cm inn som standard. Med fôr sys fôr og ytterstoff sammen og vendes. Du kan velge en annen kant og endre målet, og appen husker valget for hvert tilfelle.
+- Du kan også velge belegg på innsiden, å brette ytterstoffet over fôret, eller å kante med bånd.
+- Åpningen fikk før bare vanlig sømrom, også uten fôr. Et nytt mønster uten fôr er derfor høyere enn før, men den ferdige vesken er like stor.
+- Fôret dekker også bunnen og sidene på vesker med egne sidepaneler.
+- Vesker med bunn og sider og klaff: merket for knapp eller velcro på forsiden satt for lavt, fordi klaffen først går over dybden. Merket er flyttet opp, og appen sier ifra hvis klaffen er for kort. Har du skrevet ut et slikt mønster før, bør du skrive det ut på nytt.
+- Mønsterdelene snus når det gir færre ark. Trådretning, merker og tekst følger med, så delen klippes riktig vei på stoffet. Du kan slå det av i Trinn 3.
+- Appen legger delene tettere til kanten av arkene. Trinn 3 viser hvor mange ark mønsteret bruker, og tegningen viser arkgrensene.
+- Penplotter: velg A4, A3 eller A2. Mønsteret deles i én SVG-fil per ark, og alle kan lastes ned i én ZIP-fil. A3 er standard.
+- Penplotter: du kan også laste ned ett samlet ark som er like stort som mønsterdelene til sammen.
+- Teksten på mønsterdelene deles i flere linjer, snus på smale deler og blir mindre når det trengs, så den holder seg inne på delen. Du kan velge tekstretning under «Tekst på arket».
+- Tekst som går over to ark, skrives på begge.
+- Arkene heter nå 1A, 1B, 2A og så videre, så de ikke kan forveksles med papirstørrelsene A2, A3 og A4.
+
 ## v0.6.37 (desember 2026)
 
 - Vesken kan ha flere lommer av samme slag, opptil seks av hver. Trykk «Én til» i kortet til lommen. Hver lomme har sin egen type, størrelse og plassering.
