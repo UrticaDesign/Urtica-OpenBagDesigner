@@ -655,6 +655,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
     <div class="topp-gruppe" role="group" aria-label="Mal og målenhet">
       <label class="felt-liten">Mal
         <select id="velgMal">
+          <option value="" selected>Velg en mal …</option>
           <optgroup label="Hverdag">
             <option value="handlepose">Handlenett (tote bag)</option>
             <option value="skulderveske">Skulderveske med klaff</option>
@@ -6272,6 +6273,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('btnTilbakestill').addEventListener('click', function () {
       if (!window.confirm('Tilbakestill alle mål og innstillinger til standard?')) return;
       state = standardState();
+      $('velgMal').value = '';
       delete $('fAvrunding').dataset.soemrom;
       fyllSkjema();
       oppdater();
