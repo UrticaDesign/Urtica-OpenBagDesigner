@@ -2,6 +2,17 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.33 (desember 2026)
+
+- Bare én forklaring hvert sted, og den handler om det du har valgt akkurat nå. Før kom det en ny «Forklaring»-knapp hver gang du endret noen av valgene.
+- Skjemaet viser det som hører til valgene dine og alt annet som er mulig. Bare det som ikke er aktuelt, skjules, og skjulte valg virker ikke på mønsteret.
+- Runde hjørner i bunnen styres med én slider, fra rette hjørner til helt rund bunn. De tre knappene er borte. Dekorasjonsfeltet følger rundingen, og appen sier ifra hvis en lomme stikker utenfor.
+- Slidere under målene for vesken, hanken, klaffene og lommene. Du kan fortsatt skrive tallet selv.
+- Fôr og stabilisator eller vattering kan bruke samme mønsterdel som ytterstoffet. Da blir det færre deler på arket. Du velger det for hver av dem.
+- Innerlommen og den påsatte lommen kan deles i inntil åtte rom, like brede eller smale rom til penner og ett stort.
+- To hanker med stabilisator får to stabilisatorbiter, ikke én.
+- Knappen «Last ned PDF» over tegningen var hvit med hvit tekst. Den er grønn igjen.
+
 ## v0.6.32 (desember 2026)
 
 Feilrettinger. Har du skrevet ut et mønster med hjørneutskjæringer, kile med runde hjørner, «klipp mot brett» eller hank som rør i en eldre versjon, bør du skrive det ut på nytt.

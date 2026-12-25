@@ -11,7 +11,9 @@
   Nytt i v0.6.33: bare én forklaring hvert sted, og den handler om
   det du har valgt. Skjemaet viser det som hører til valgene dine
   og alt annet som er mulig, og skjuler bare det som ikke er
-  aktuelt. Skjulte valg virker ikke på mønsteret.
+  aktuelt. Bunnen rundes med en slider, fra rette hjørner til helt
+  rund, og målene har slidere. Fôr og stivhet kan dele mønsterdel
+  med ytterstoffet. Lommer kan deles i rom, også til penner.
   ------------------------------------------------------------
   Nytt i v0.6.32: feilrettinger. SVG-filene er gyldige igjen,
   hjørneutskjæringer og kile med runde hjørner har riktige mål,
@@ -480,7 +482,7 @@ body.erfaren .steg-merkelapp{display:none}
 /* v0.2.9: alle nedlastingsknapper i eksportboksen er like store:
    full bredde, samme tekststørrelse og luft, pil-ikon til venstre. */
 #hovedKnapper{display:flex;flex-direction:column;gap:6px;margin:10px 0}
-#hovedKnapper .nedlast{width:100%;justify-content:flex-start;padding:7px 12px;font-size:.85rem}
+#hovedKnapper .nedlast{width:100%;white-space:normal;text-align:left;justify-content:flex-start;padding:7px 12px;font-size:.85rem}
 #navLastNed{background:#0e7a5f;color:#fff;border:none;border-radius:6px;padding:5px 11px;font-size:.8rem;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 #navLastNed::before{content:"";width:.9em;height:.9em;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v11m-5-4 5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}
 .avansert-boks{margin-top:8px;padding-top:8px;border-top:1px dashed var(--linje)}
@@ -513,7 +515,7 @@ details.brett-boks[open] summary{margin-bottom:6px}
 /* v0.6.8: «Last ned PDF» bor i verktøylinjen over forhåndsvisningen,
    der du ser designet – grønn, med nedlastingsikon */
 .verktoy-nedlasting{flex:none}
-.verktoy-nedlasting #navLastNed{padding:7px 16px;font-size:.9rem;border-radius:8px}
+#visningVerktoy .verktoy-nedlasting #navLastNed{background:#0e7a5f;color:#fff;border:none;padding:7px 16px;font-size:.9rem;border-radius:8px}
 #svgWrap{position:relative;flex:1;min-height:320px;background:#fff;border:1px solid var(--linje);border-radius:10px;overflow:hidden;cursor:grab;contain:paint;touch-action:none}
 #svgWrap:active{cursor:grabbing}
 #svgInnhold{position:absolute;top:0;left:0;transform-origin:0 0}
@@ -713,17 +715,9 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <span class="hint">Automatisk størrelse gir den dybden du har valgt. Skriv et eget mål hvis du vil ha større eller mindre hjørner. Blir målet for stort for vesken, kortes det ned.</span>
           </div>
           <div class="felt" id="radAvrundet">
-            <div class="sjeks" style="margin:0"><input type="checkbox" id="fAvrundetOn"><label for="fAvrundetOn">Avrundede hjørner i bunnen</label></div>
+            <label for="fAvrunding">Runde hjørner i bunnen: <span class="slider-verdi" id="avrundingVerdi">rette hjørner</span></label>
+            <input type="range" id="fAvrunding" min="0" max="125" step="1" value="0">
             <span class="hint" id="hintAvrundet"></span>
-          </div>
-          <div class="felt" id="radAvrundetRadius">
-            <label for="fAvrundetRadius">Radius på avrunding</label>
-            <div class="maal-boks"><input type="number" id="fAvrundetRadius" min="5" step="1" value="30"><span class="enhet mm">mm</span></div>
-            <div class="hurtig">
-              <button type="button" id="btnRad10">1 cm</button>
-              <button type="button" id="btnRad20">2 cm</button>
-              <button type="button" id="btnRad30">3 cm</button>
-            </div>
           </div>
           <div class="felt" id="radKileSammenhengende">
             <div class="sjeks" style="margin:0"><input type="checkbox" id="fKileSammenhengende"><label for="fKileSammenhengende">Bunn og sider i én sammenhengende remse</label></div>
@@ -910,6 +904,21 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <label for="fInnerRadius">Avrundede hjørner nederst (0 = rette)</label>
           <div class="maal-boks"><input type="number" id="fInnerRadius" min="0" step="5" value="0"><span class="enhet mm">mm</span></div>
         </div>
+        <div class="felt">
+          <label for="fInnerRom">Antall rom: <span class="slider-verdi" id="innerRomVerdi">ikke delt</span></label>
+          <input type="range" id="fInnerRom" min="1" max="8" step="1" value="1">
+        </div>
+        <div class="felt" id="radInnerRomType">
+          <label for="fInnerRomType">Fordeling av rommene</label>
+          <select id="fInnerRomType">
+            <option value="like" selected>Like brede rom</option>
+            <option value="penn">Smale rom til penner, og ett stort</option>
+          </select>
+        </div>
+        <div class="felt" id="radInnerPenn">
+          <label for="fInnerPenn">Bredde på pennerom: <span class="slider-verdi" id="innerPennVerdi">2,5 cm</span></label>
+          <input type="range" id="fInnerPenn" min="15" max="60" step="1" value="25">
+        </div>
         <div class="sjeks">
           <input type="checkbox" id="fInnerKlaffOn">
           <label for="fInnerKlaffOn">Klaff (flapp) over innerlommen</label>
@@ -1035,6 +1044,21 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <div class="felt">
           <label for="fYterRadius">Avrundede hjørner nederst (0 = rette)</label>
           <div class="maal-boks"><input type="number" id="fYterRadius" min="0" step="5" value="0"><span class="enhet mm">mm</span></div>
+        </div>
+        <div class="felt">
+          <label for="fYterRom">Antall rom: <span class="slider-verdi" id="yterRomVerdi">ikke delt</span></label>
+          <input type="range" id="fYterRom" min="1" max="8" step="1" value="1">
+        </div>
+        <div class="felt" id="radYterRomType">
+          <label for="fYterRomType">Fordeling av rommene</label>
+          <select id="fYterRomType">
+            <option value="like" selected>Like brede rom</option>
+            <option value="penn">Smale rom til penner, og ett stort</option>
+          </select>
+        </div>
+        <div class="felt" id="radYterPenn">
+          <label for="fYterPenn">Bredde på pennerom: <span class="slider-verdi" id="yterPennVerdi">2,5 cm</span></label>
+          <input type="range" id="fYterPenn" min="15" max="60" step="1" value="25">
         </div>
         <div class="sjeks">
           <input type="checkbox" id="fYterKlaffOn">
@@ -1237,6 +1261,10 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <option value="uten">Uten sømrom (klippes til sømlinjen)</option>
         </select>
       </div>
+      <div class="sjeks" id="radStivSammen">
+        <input type="checkbox" id="fStivSammen">
+        <label for="fStivSammen">Bruk samme mønsterdel som ytterstoffet</label>
+      </div>
       </div>
       <div class="gruppe" id="ruteFor" style="margin-bottom:0">
         <h3 class="gruppe-tittel">Fôr (foringsstoff)</h3>
@@ -1244,7 +1272,11 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <input type="checkbox" id="fForOn">
         <label for="fForOn">Fôr til for- og bakside</label>
       </div>
-      <p class="hint" id="hintFoer">For- og baksiden klippes én gang til i fôrstoff. Innvendige lommer merkes da på fôret.</p>
+      <div class="sjeks" id="radForSammen">
+        <input type="checkbox" id="fForSammen">
+        <label for="fForSammen">Bruk samme mønsterdel som ytterstoffet</label>
+      </div>
+      <p class="hint" id="hintFoer"></p>
       </div>
       <details class="brett-boks" id="grpDelNavn">
         <summary>Navn på symønsterdelene (valgfritt)</summary>
@@ -1816,8 +1848,8 @@ function standardState() {
         /* v0.6.9: lukking per lomme – 'aapen' er standard; en lomme
            er ikke automatisk en glidelåslomme lenger */
         /* v0.6.19: radius = avrundede nederhjørner i mm (0 = rette) */
-        inner: { paa: false, w: 150, h: 200, lukking: 'aapen', skyv: 0, skyvY: 0, klaffPaa: false, klaffH: 60, klaffForm: 'rett', klaffLukking: 'aapen', klaffAvr: 0, klaffSym: true, klaffAvrHoyre: 0, radius: 0 },
-        yter: { paa: false, w: 130, h: 160, monn: 25, lukking: 'aapen', skyv: 0, skyvY: 0, klaffPaa: false, klaffH: 60, klaffForm: 'rett', klaffLukking: 'aapen', klaffAvr: 0, klaffSym: true, klaffAvrHoyre: 0, radius: 0 },
+        inner: { paa: false, w: 150, h: 200, lukking: 'aapen', skyv: 0, skyvY: 0, klaffPaa: false, klaffH: 60, klaffForm: 'rett', klaffLukking: 'aapen', klaffAvr: 0, klaffSym: true, klaffAvrHoyre: 0, radius: 0, rom: 1, romType: 'like', pennB: 25 },
+        yter: { paa: false, w: 130, h: 160, monn: 25, lukking: 'aapen', skyv: 0, skyvY: 0, klaffPaa: false, klaffH: 60, klaffForm: 'rett', klaffLukking: 'aapen', klaffAvr: 0, klaffSym: true, klaffAvrHoyre: 0, radius: 0, rom: 1, romType: 'like', pennB: 25 },
         telefon: { paa: false, w: 90, h: 160, skyv: 0, skyvY: 0 },
         nokkel: { paa: false, lengde: 120, bredde: 35, skyv: 0 },
         flaske: { paa: false, w: 110, h: 180, skyv: 0, skyvY: 0, radius: 0 },
@@ -1828,9 +1860,10 @@ function standardState() {
       /* v0.6.9: lukning av vesken, med valgfri klaff (flapp) */
       lukning: { type: 'aapen', klaff: false, klaffHoyde: 100, klaffForm: 'rett', plassering: 'topp', skyvYv: 0, klaffAvr: 0, klaffSym: true, klaffAvrHoyre: 0, ettStykke: false },
       /* v0.6.12: stivhet (stabilisator/vattering) per del og stoffvalg */
-      stivhet: { type: 'stabilisator', soemrom: 'med', deler: { forside: false, bakside: false, klaff: false, hank: false, yter: false, los: false, inner: false } },
+      stivhet: { type: 'stabilisator', soemrom: 'med', sammen: false, deler: { forside: false, bakside: false, klaff: false, hank: false, yter: false, los: false, inner: false } },
       stoffvelg: { forside: 'hoved', bakside: 'hoved', bunn: 'hoved', hank: 'hoved', lommer: 'hoved' },
-      for: { paa: false }
+      /* sammen (v0.6.33): fôr/stivhet klippes etter ytterstoffets mønsterdel */
+      for: { paa: false, sammen: false }
     },
     /* Egne navn på delene (nøkkel = del-id, f.eks. forside, hank) */
     delerNavn: {},
@@ -1906,6 +1939,16 @@ function ettStykkePaa(state) {
 function dekorPaa(state) {
   return !!(state.details.dekor && state.details.dekor.paa && !state.base.brett);
 }
+/* Ligger de nederste hjørnene på merket utenfor den runde bunnen? */
+function stikkerUtRund(state, m, radius) {
+  var b = state.base, rs = soemRadius(state), inn = 0.293 * Math.min(radius || 0, m.w / 2);
+  var dy = (m.y + m.h - inn) - (b.soemrom + b.hoyde - rs);
+  if (!rs || dy <= 0) return false;
+  return [m.x + inn - b.soemrom, b.soemrom + b.bredde - (m.x + m.w - inn)].some(function (fraKant) {
+    var dx = rs - fraKant;
+    return dx > 0 && dx * dx + dy * dy > (rs + 1) * (rs + 1);
+  });
+}
 function dekorPaaLommer(state) {
   return dekorPaa(state) && !!state.details.dekor.paaLommer;
 }
@@ -1977,11 +2020,18 @@ function valider(state) {
       if (paa.side === false) advarsler.push('Sidepanelene er skrudd av – kilevesken trenger dem for å bli ferdig.');
     }
   }
-  /* v0.6.0: avrundede bunnhjørner */
-  if (b.avrundet && b.avrundet.paa && b.konstruksjon !== 'boxed' && !ett) {
-    var r = Number(b.avrundet.radius) || 0;
-    if (r < 10) advarsler.push('En avrunding under 1 cm blir knapt synlig. Prøv 2–4 cm.');
-    if (r > Math.min(W, H) / 2) advarsler.push('Avrundingen er større enn bunnen og sidene tillater: den tilpasses automatisk til ' + (Math.min(W, H) / 2 / 10).toFixed(1).replace('.', ',') + ' cm.');
+  /* v0.6.33: rund bunn tar plass fra lommer nederst på panelet */
+  if (soemRadius(state) > 0 && d.lommer) {
+    var rundNavn = { inner: 'Innerlommen', yter: 'Den påsatte lommen', telefon: 'Telefonlommen', flaske: 'Flaskelommen', los: 'Den løse lommen' };
+    Object.keys(rundNavn).forEach(function (k) {
+      if (!d.lommer[k] || !d.lommer[k].paa) return;
+      var mk = lommePlassering(state, k, W + 2 * sa);
+      mk.x = lommeKlemX(mk.x, sa, W + 2 * sa, mk.w);
+      mk.y = lommeKlemY(mk.y, sa, H + 2 * sa, mk.h);
+      if (stikkerUtRund(state, mk, Math.max(0, (d.lommer[k].radius || 0) - sa))) {
+        advarsler.push(rundNavn[k] + ' stikker utenfor den runde bunnen. ' + (k === 'los' ? 'Gjør lommen mindre' : 'Flytt lommen opp, gjør den mindre') + ', eller gjør bunnen mindre rund.');
+      }
+    });
   }
   /* v0.6.0: lommer */
   if (d.lommer) {
@@ -2060,7 +2110,7 @@ function valider(state) {
     /* v0.6.9: sidesømslomme og løs lomme */
     if (d.lommer.sidesoem && d.lommer.sidesoem.paa && b.konstruksjon === 'kile') {
       if (d.lommer.sidesoem.w > D) advarsler.push('Sidesømslommen er bredere enn sidepanelet (' + (D / 10).toFixed(1).replace('.', ',') + ' cm). Gjør lommen smalere.');
-      if (d.lommer.sidesoem.h > H - 20) advarsler.push('Sidesømslommen er så høy at det ikke blir plass til å gripe i lommen. Gjør lommen kortere, eller øk veskens høyde.');
+      if (d.lommer.sidesoem.h > kileMaal(state).side - 20) advarsler.push('Sidesømslommen er så høy at det ikke blir plass til å gripe i lommen. Gjør lommen kortere, eller øk veskens høyde.');
     }
     if (d.lommer.los && d.lommer.los.paa) {
       if (d.lommer.los.w > W - 2 * sa || d.lommer.los.h > H - 2 * sa) {
@@ -2133,7 +2183,7 @@ function lagBrikke(opt) {
     hjorneStrek: opt.hjorneStrek || null,
     /* v0.6.32: utklippet hjørneside (0 = ingen), og omrisset midt i
        sømrommet for former som ikke er firkanter (fransk søm o.l.) */
-    hjorneUtklipp: opt.hjorneUtklipp || 0, halvPoly: opt.halvPoly || null,
+    hjorneUtklipp: opt.hjorneUtklipp || 0, rundRadius: opt.rundRadius || 0, halvPoly: opt.halvPoly || null,
     /* brettLinjer: flere brettelinjer (absolutt koordinat) i samme
        retning som brettAxe, f.eks. tre linjer for hank som brettes
        to ganger (v0.2.8) */
@@ -2142,7 +2192,7 @@ function lagBrikke(opt) {
        sammenhengende bunn-/sideremse og yterlommens brettemonn */
     brettLinjerHorisontale: opt.brettLinjerHorisontale || null,
     /* v0.6.0: plasseringsmerker (lommer) og deler uten av/på-valg */
-    merkelapper: opt.merkelapper || [],
+    merkelapper: opt.merkelapper || [], romLinjer: opt.romLinjer || [],
     ingenAvPaa: opt.ingenAvPaa || false
   };
 }
@@ -2188,16 +2238,38 @@ function delErPaa(state, id) {
    hjørnene til bunnen, så runding ignoreres). Radiusen tilpasses
    automatisk bunnens bredde og sidenes høyde. */
 function avrundetRadius(state) {
-  var b = state.base;
-  if (!b.avrundet || !b.avrundet.paa) return 0;
-  if (b.konstruksjon === 'boxed') return 0;
-  var r = Number(b.avrundet.radius) || 0;
-  if (r < 5) return 0;
-  return Math.min(r, b.bredde / 2, b.hoyde / 2);
+  var b = state.base, a = b.avrundet;
+  if (!a || !a.paa || b.konstruksjon === 'boxed' || ettStykkePaa(state)) return 0;
+  var maks = maksRunding(state) + b.soemrom;
+  if (a.helt) return maks;
+  var r = Number(a.radius) || 0;
+  return (r < 5) ? 0 : Math.min(r, maks);
 }
 
+/* v0.6.33: største runding, målt på den ferdige vesken. Halve bredden
+   gir en helt rund bunn (halvsirkel). Kile må ha litt rett side igjen
+   øverst, så sidepanelene ikke forsvinner. */
+function maksRunding(state) {
+  var b = state.base;
+  return Math.max(0, Math.min(b.bredde / 2, b.hoyde - (b.konstruksjon === 'kile' ? 30 : 0)));
+}
+
+/* Sømlinjens radius (0 = rette hjørner) */
+function soemRadius(state) {
+  var r = avrundetRadius(state) - state.base.soemrom;
+  return r >= 5 ? r : 0;
+}
+
+/* Glidelåsen skal ligge der panelet har full bredde */
+function maksSkyvGlidelaas(state) {
+  return Math.max(0, Math.floor(state.base.hoyde - Math.max(15, soemRadius(state))));
+}
+
+/* Korte linjestykker i buene, også når buen er stor */
+function buedeler(r) { return Math.max(8, Math.min(40, Math.round(r / 6))); }
+
 /* Klippeomriss med avrundede nederste hjørner: kvartsirkel-buer med
-   8 rette segmenter per hjørne. kunHoyre = bare ytterste (høyre)
+   korte rette linjestykker. kunHoyre = bare ytterste (høyre)
    hjørne, til «klipp mot brett»-halvdeler. */
 /* v0.6.21: klaffenes nedre hjørner kan avrundes hver for seg –
    venstre og høyre radius hver for seg. Med like radier blir
@@ -2207,11 +2279,11 @@ function rundetNederst2Poly(x, y, w, h, rV, rH) {
   rH = Math.max(0, Math.min(rH, w / 2, h / 2));
   if (rV < 1 && rH < 1) return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
   var pts = [[x, y], [x + w, y]];
-  var i, t;
+  var i, t, nV = buedeler(rV), nH = buedeler(rH);
   if (rH >= 1) {
     pts.push([x + w, y + h - rH]);
-    for (i = 1; i <= 8; i++) {
-      t = (Math.PI / 2) * i / 8;
+    for (i = 1; i <= nH; i++) {
+      t = (Math.PI / 2) * i / nH;
       pts.push([x + w - rH + rH * Math.cos(t), y + h - rH + rH * Math.sin(t)]);
     }
   } else {
@@ -2219,8 +2291,8 @@ function rundetNederst2Poly(x, y, w, h, rV, rH) {
   }
   if (rV >= 1) {
     var cx = x + rV, cy = y + h - rV;
-    for (i = 0; i <= 8; i++) { /* fra 0: ellers blir bunnen skjev (v0.6.32) */
-      t = (Math.PI / 2) + (Math.PI / 2) * i / 8;
+    for (i = 0; i <= nV; i++) { /* fra 0: ellers blir bunnen skjev (v0.6.32) */
+      t = (Math.PI / 2) + (Math.PI / 2) * i / nV;
       pts.push([cx + rV * Math.cos(t), cy + rV * Math.sin(t)]);
     }
   } else {
@@ -2243,15 +2315,15 @@ function klaffAvrRadier(w, h, st) {
 
 function rundetNederstPoly(x, y, w, h, r, kunHoyre) {
   var pts = [[x, y], [x + w, y], [x + w, y + h - r]];
-  var i, t;
-  for (i = 1; i <= 8; i++) {
-    t = (Math.PI / 2) * i / 8;
+  var i, t, n = buedeler(r);
+  for (i = 1; i <= n; i++) {
+    t = (Math.PI / 2) * i / n;
     pts.push([x + w - r + r * Math.cos(t), y + h - r + r * Math.sin(t)]);
   }
   if (kunHoyre) { pts.push([x, y + h]); return pts; }
   var cx = x + r, cy = y + h - r;
-  for (i = 0; i <= 8; i++) { /* fra 0: ellers blir bunnen skjev (v0.6.32) */
-    t = (Math.PI / 2) + (Math.PI / 2) * i / 8;
+  for (i = 0; i <= n; i++) { /* fra 0: ellers blir bunnen skjev (v0.6.32) */
+    t = (Math.PI / 2) + (Math.PI / 2) * i / n;
     pts.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]);
   }
   return pts;
@@ -2306,6 +2378,8 @@ function merkePaaHalvdel(m, midt) {
   ut.x = Math.max(0, v);
   ut.w = h - ut.x;
   ut.halvert = v < 0;
+  /* halve merker viser ikke skillene; de står på selve lommedelen */
+  if (ut.halvert) ut.rom = [];
   return ut;
 }
 
@@ -2317,8 +2391,7 @@ function brettFaktor(d) { return /-halv/.test(d.id) ? 2 : 1; }
    Ved runde hjørner følger bunnen begge buene, og sidene slutter
    der buen begynner. rs = sømlinjens radius (0 = rette hjørner). */
 function kileMaal(state) {
-  var b = state.base, r = avrundetRadius(state) - b.soemrom;
-  var rs = (r >= 5) ? r : 0;
+  var b = state.base, rs = soemRadius(state);
   var side = b.hoyde - rs, bunn = b.bredde - 2 * rs + Math.PI * rs;
   return { rs: rs, side: side, bunn: bunn, remse: 2 * side + bunn };
 }
@@ -2379,7 +2452,7 @@ function byggDelerAlle(state) {
     return lagBrikke({
       id: navn, navn: navn, klippAntall: 1,
       b: { x: x, y: y, w: w, h: h }, poly: poly, soemPoly: soemPoly, hjorneStrek: hjorneStrek,
-      halvPoly: halvPoly, hjorneUtklipp: (poly && b.konstruksjon === 'boxed') ? hjC : 0,
+      halvPoly: halvPoly, hjorneUtklipp: (poly && b.konstruksjon === 'boxed') ? hjC : 0, rundRadius: avrundetRadius(state),
       soem: { x: sa, y: sa, w: W, h: H },
       /* v0.6.5: dekorasjonsfelt på forsiden, og etter valg også på baksiden */
       dekorFelt: (dekorPaa(state) && (navn === 'Forside' || (navn === 'Bakside' && d.dekor.paaBak))) ? dekorFeltPaaForside(state) : null
@@ -2494,7 +2567,7 @@ function byggDelerAlle(state) {
       return lagBrikke({
         id: navn + '-halv', navn: navn + ' (klipp mot brett, 2 lag)',
         klippAntall: 1, b: { x: 0, y: 0, w: w, h: h }, poly: poly, soemPoly: hSoemPoly, hjorneStrek: hjorneStrek,
-        hjorneUtklipp: (b.konstruksjon === 'boxed' && !hjorneStrek) ? hjC : 0,
+        hjorneUtklipp: (b.konstruksjon === 'boxed' && !hjorneStrek) ? hjC : 0, rundRadius: avrundetRadius(state),
         soem: { x: 0, y: sa, w: W / 2, h: H }, brettAxe: 'x'
       });
     }
@@ -2622,7 +2695,7 @@ function byggDelerAlle(state) {
         b: kilde.b, poly: kilde.poly, soem: kilde.soem,
         /* v0.6.32: sømlinje og hjørnemerker følger med til fôret */
         soemPoly: kilde.soemPoly, halvPoly: kilde.halvPoly,
-        hjorneStrek: kilde.hjorneStrek, hjorneUtklipp: kilde.hjorneUtklipp,
+        hjorneStrek: kilde.hjorneStrek, hjorneUtklipp: kilde.hjorneUtklipp, rundRadius: kilde.rundRadius,
         brettAxe: kilde.brettAxe, brettLinjer: kilde.brettLinjer,
         brettLinjerHorisontale: kilde.brettLinjerHorisontale,
         dekorFelt: null, ingenAvPaa: true
@@ -2657,7 +2730,8 @@ function byggDelerAlle(state) {
         klippAntall: 2,
         b: { x: 0, y: 0, w: iw + 2 * sa, h: ih + 2 * sa },
         poly: iPoly, soemPoly: iSoemPoly,
-        soem: { x: sa, y: sa, w: iw, h: ih }, ingenAvPaa: true
+        soem: { x: sa, y: sa, w: iw, h: ih }, ingenAvPaa: true,
+        romLinjer: romLinjer(lm.inner, sa, sa, iw, ih, iSoemPoly ? ir - sa : 0)
       }));
       /* v0.6.13: innerlommen kan også få klaff (flapp) – to brikker,
          én til hver lomme, med form og egen lukking */
@@ -2696,6 +2770,7 @@ function byggDelerAlle(state) {
         b: { x: 0, y: 0, w: yw + 2 * sa, h: ym + yh + 2 * sa },
         poly: yPoly, soemPoly: ySoemPoly,
         soem: { x: sa, y: ym + sa, w: yw, h: yh },
+        romLinjer: romLinjer(lm.yter, sa, ym + sa, yw, yh, ySoemPoly ? yr - sa : 0),
         brettLinjerHorisontale: [ym], ingenAvPaa: true,
         /* v0.6.12: dekorasjonsfelt kan ligge på lommen */
         dekorFelt: dekorPaaLommer(state) ? dekorFeltPaaLomme(yw, yh, ym + sa, sa) : null
@@ -2811,7 +2886,7 @@ function byggDelerAlle(state) {
         if (lm.inner.lukking === undefined && lm.inner.glidelass === undefined) ilukM = 'aapen';
         bk.merkelapper.push({
           x: lommeKlemX(pI.x, sa, panelB, pI.w), y: lommeKlemY(pI.y, sa, bk.b.h, pI.h),
-          w: pI.w, h: pI.h, lukking: ilukM,
+          w: pI.w, h: pI.h, lukking: ilukM, rom: romLinjer(lm.inner, 0, 0, pI.w, pI.h, 0),
           radius: Math.max(0, Math.min(lm.inner.radius || 0, pI.w / 2, pI.h / 2) - sa),
           tekst: 'Innerlomme her' + (ilukM !== 'aapen' ? ' – ' + LUKKE_NAVN[ilukM].toLowerCase() + ' i overkanten' : ' (uten lukking)')
         });
@@ -2825,7 +2900,7 @@ function byggDelerAlle(state) {
         var ylukM = (LUKKE_VALG.indexOf(lm.yter.lukking) >= 0) ? lm.yter.lukking : 'aapen';
         fs.merkelapper.push({
           x: lommeKlemX(pY.x, sa, panelB, pY.w), y: lommeKlemY(pY.y, sa, fs.b.h, pY.h),
-          w: pY.w, h: pY.h, lukking: ylukM,
+          w: pY.w, h: pY.h, lukking: ylukM, rom: romLinjer(lm.yter, 0, 0, pY.w, pY.h, 0),
           radius: Math.max(0, Math.min(lm.yter.radius || 0, pY.w / 2, pY.h / 2) - sa),
           tekst: 'Påsatt lomme her' + (ylukM !== 'aapen' ? ' – ' + LUKKE_NAVN[ylukM].toLowerCase() + ' i overkanten' : '')
         });
@@ -2970,7 +3045,7 @@ function byggDelerAlle(state) {
       var lp = d.lukning.plassering;
       var gz, gt;
       if (lp === 'flyttbar') {
-        var skyv = Math.max(0, Math.min(Math.round(d.lukning.skyvYv || 0), H - 15));
+        var skyv = Math.max(0, Math.min(Math.round(d.lukning.skyvYv || 0), maksSkyvGlidelaas(state)));
         gz = sa + skyv;
         gt = 'Glidelås sys her (' + skyv + ' mm under toppkanten – flyttbar)';
       } else if (lp === 'topp') {
@@ -3015,6 +3090,7 @@ function byggDelerAlle(state) {
       var basis = deler.filter(function (x) { return x.id === par[1]; })[0] ||
         deler.filter(function (x) { return x.id.indexOf(par[1]) === 0 && !/-for$/.test(x.id) && !/-stiv$/.test(x.id); })[0];
       if (!basis) return;
+      var stivAntall = (basis.id === 'hank') ? basis.klippAntall : 1; /* én til hver hank */
       var stiv;
       if (d.stivhet.soemrom === 'uten' && basis.soem) {
         /* v0.6.16: stivhetsbit uten sømrom – klippes nøyaktig til
@@ -3024,7 +3100,7 @@ function byggDelerAlle(state) {
         var sB = basis.soem;
         var sPoly = basis.soemPoly ? basis.soemPoly.map(function (p) { return [p[0] - sB.x, p[1] - sB.y]; }) : null;
         stiv = lagBrikke({
-          id: basis.id + '-stiv', navn: basis.navn + ' (' + stivType + ', uten sømrom)', klippAntall: 1,
+          id: basis.id + '-stiv', navn: basis.navn + ' (' + stivType + ', uten sømrom)', klippAntall: stivAntall,
           b: { x: 0, y: 0, w: sB.w, h: sB.h }, poly: sPoly,
           soem: { x: 0, y: 0, w: sB.w, h: sB.h },
           soemPoly: sPoly ? sPoly.map(function (p) { return [p[0], p[1]]; }) : null,
@@ -3039,7 +3115,7 @@ function byggDelerAlle(state) {
         });
       } else {
         stiv = lagBrikke({
-          id: basis.id + '-stiv', navn: basis.navn + ' (' + stivType + ')', klippAntall: 1,
+          id: basis.id + '-stiv', navn: basis.navn + ' (' + stivType + ')', klippAntall: stivAntall,
           b: basis.b, soem: basis.soem, soemPoly: basis.soemPoly || null, ingenAvPaa: true,
           brettLinjer: basis.brettLinjer || null,
           brettLinjerHorisontale: basis.brettLinjerHorisontale || null
@@ -3058,6 +3134,72 @@ function byggDelerAlle(state) {
    som er skrudd av fortsatt står i lista og kan skrus på igjen. */
 function byggDeler(state) {
   return byggDelerAlle(state).filter(function (d) { return delErPaa(state, d.id); });
+}
+
+/* v0.6.33: fôr og stivhet kan dele mønsterdel med ytterstoffet.
+   Ytterstoff og fôr har samme omriss. Stivhet uten sømrom klippes
+   langs sømlinjen, som allerede er tegnet. Papiret brukes derfor til
+   den største biten først og klippes så ned til den minste.
+   Stoffanslaget bruker fortsatt alle bitene (byggDeler); bare arket
+   bruker denne listen. Skjæremaskiner klipper stoffet direkte og må
+   ha hver bit for seg. */
+function erSkjaeremaskin(state) {
+  return state.ui.utskriftType !== 'skriver' && state.ui.profilPlotter !== 'idraw';
+}
+function delerPaaArk(state, deler) {
+  var d = state.details, maskin = erSkjaeremaskin(state);
+  var forS = d.for && d.for.paa && d.for.sammen && !maskin;
+  var stivS = d.stivhet && d.stivhet.sammen && !maskin;
+  if (!forS && !stivS) return deler;
+  var ut = [], hoved = {};
+  deler.forEach(function (x) {
+    var m = /^(.*)-(for|stiv)$/.exec(x.id);
+    var h = m && (m[2] === 'for' ? forS : stivS) && hoved[m[1]];
+    if (!h) {
+      var kopi = {};
+      for (var k in x) kopi[k] = x[k];
+      kopi.merkelapper = (x.merkelapper || []).slice();
+      if (!m) hoved[x.id] = kopi;
+      ut.push(kopi);
+      return;
+    }
+    if (!h.klippTekst) h.klippTekst = 'Klipp ' + h.klippAntall + 'x stoff';
+    if (m[2] === 'for') {
+      h.klippTekst += ' + ' + x.klippAntall + 'x fôr';
+      x.merkelapper.forEach(function (mk) {
+        var nytt = {};
+        for (var n in mk) nytt[n] = mk[n];
+        nytt.tekst += ' (på fôret)';
+        h.merkelapper.push(nytt);
+      });
+    } else {
+      h.klippTekst += ' + ' + x.klippAntall + 'x ' + (d.stivhet.type === 'vattering' ? 'vattering' : 'stabilisator');
+      if (x.utenSoemrom) h.klippTillegg = (d.stivhet.type === 'vattering' ? 'Vattering' : 'Stabilisator') + ': klipp til slutt, langs sømlinjen';
+    }
+  });
+  return ut;
+}
+
+/* v0.6.33: lommer kan deles i rom med sømmer rett ned, for eksempel til
+   penner. Ingen rom blir smalere enn 15 mm. Gir skillenes avstand fra
+   lommens venstre kant. */
+function maksRom(l) { return Math.max(1, Math.min(8, Math.floor(Math.max(30, l.w) / 15))); }
+function maksPenn(l) {
+  var n = Math.min(maksRom(l), Math.round(l.rom || 1));
+  return n < 2 ? 60 : Math.min(60, Math.floor((Math.max(30, l.w) - 15) / (n - 1)));
+}
+function romSkiller(l) {
+  var w = Math.max(30, l.w), n = Math.min(maksRom(l), Math.round(l.rom || 1)), ut = [];
+  var bredde = (l.romType === 'penn') ? Math.max(15, Math.min(l.pennB || 25, maksPenn(l))) : w / n;
+  for (var i = 1; i < n; i++) ut.push(bredde * i);
+  return ut;
+}
+/* Skillene som linjer fra lommeåpningen til bunnen. r = runde hjørner */
+function romLinjer(l, x, y, w, h, r) {
+  return romSkiller(l).map(function (s) {
+    var inn = r - Math.min(s, w - s);
+    return [[x + s, y], [x + s, y + h - (inn > 0 ? r - Math.sqrt(r * r - inn * inn) : 0)]];
+  });
 }
 
 /* v0.6.5: felles plasseringsregnestykke for lommenes merker på
@@ -3167,8 +3309,12 @@ function dekorFeltPaaForside(state) {
     var maksH = b.hoyde - hjorneSide(state) - 2 * mg;
     h = Math.min(h, maksH);
   }
+  /* v0.6.33: ved rund bunn trekkes feltet inn, så hjørnene ligger på buen */
+  var rm = Math.max(0, soemRadius(state) - mg) * 0.293;
+  w -= 2 * rm;
+  h -= rm;
   if (w < 10 || h < 10) return null;
-  return { x: b.soemrom + mg, y: b.soemrom + mg, w: w, h: h };
+  return { x: b.soemrom + mg + rm, y: b.soemrom + mg, w: w, h: h };
 }
 
 /* ---------- Sømomkrets-kontroll (kile) ---------- */
@@ -3523,7 +3669,7 @@ function kontrollrutePlass(deler) {
     var hindringer = (d.merkelapper || []).slice();
     if (d.dekorFelt) hindringer.push(d.dekorFelt);
     /* v0.6.32: ruten skal ikke ligge i utklippede eller merkede hjørner */
-    var hj = d.hjorneUtklipp ? d.hjorneUtklipp + sy : (d.hjorneStrek ? d.hjorneStrek.c : 0);
+    var hj = d.hjorneUtklipp ? d.hjorneUtklipp + sy : (d.hjorneStrek ? d.hjorneStrek.c : d.rundRadius * 0.3);
     if (hj) hindringer.push({ x: 0, y: d.b.h - hj, w: hj, h: hj }, { x: d.b.w - hj, y: d.b.h - hj, w: hj, h: hj });
     var kandidater = [
       [sx + sw - S - M, sy + sh - S - M],
@@ -4044,6 +4190,78 @@ if (typeof module !== 'undefined' && module.exports) {
     return v ? enhetTilMm(v, e) : reserveMm;
   }
 
+  /* v0.6.33: avrundingen er én slider. Den viser radien på den ferdige
+     vesken: 0 er rette hjørner, og høyeste verdi er helt rund bunn.
+     Helt rund huskes som et eget valg, så bunnen forblir rund når du
+     endrer bredden. Designet endres bare når du flytter slideren. */
+  function visRunding() {
+    var el = $('fAvrunding');
+    var maks = Math.floor(maksRunding(state)), rs = Math.min(maks, Math.round(soemRadius(state)));
+    el.max = String(maks);
+    el.value = String(rs);
+    el.dataset.vist = el.value;
+    var rund = rs > 0 && rs >= maks && maksRunding(state) >= state.base.bredde / 2 - 0.5;
+    $('avrundingVerdi').textContent = rs === 0 ? 'rette hjørner' : (rund ? 'helt rund bunn' : formatMm(rs, state.enhet));
+  }
+  function lesRunding() {
+    var el = $('fAvrunding'), a = state.base.avrundet, v = Number(el.value) || 0;
+    if (el.value === el.dataset.vist) {
+      /* samme ferdige runding når sømrommet endres */
+      if (el.dataset.soemrom && !a.helt && a.paa) a.radius = Math.max(5, a.radius + feltMm('fSoemrom', 10, state.enhet) - Number(el.dataset.soemrom));
+    } else {
+      a.paa = v >= 5;
+      a.helt = v > 0 && v >= Number(el.max);
+      a.radius = Math.max(5, v) + feltMm('fSoemrom', 10, state.enhet);
+    }
+    el.dataset.soemrom = String(feltMm('fSoemrom', 10, state.enhet));
+  }
+
+  /* v0.6.33: slider under et målfelt. Tallet i feltet gjelder; slideren
+     er en rask måte å endre det på. Grensene følger resten av designet. */
+  function koble(id, min, maks, steg) { return { id: id, min: min, maks: maks, steg: steg || 5 }; }
+  function lommeB() { return state.base.bredde - 2 * state.base.soemrom; }
+  function lommeH() { return state.base.hoyde - 2 * state.base.soemrom; }
+  function halvLomme(k) { return function () { var l = state.details.lommer[k]; return Math.min(l.w, l.h) / 2; }; }
+  var MAAL_SLIDERE = [
+    koble('fBredde', 50, 600), koble('fHoyde', 50, 600), koble('fDybde', 10, 300),
+    koble('fHankLengde', 100, 1500, 10), koble('fHankBredde', 15, 80),
+    koble('fKlaffHoyde', 30, function () { return state.base.hoyde; }),
+    koble('fInnerB', 30, lommeB), koble('fInnerH', 30, lommeH), koble('fInnerRadius', 0, halvLomme('inner')),
+    koble('fTelefonB', 40, lommeB), koble('fTelefonH', 60, lommeH),
+    koble('fYterB', 30, lommeB), koble('fYterH', 30, function () { return lommeH() - 30; }), koble('fYterRadius', 0, halvLomme('yter')),
+    koble('fFlaskeB', 50, lommeB), koble('fFlaskeH', 80, function () { return lommeH() - 30; }), koble('fFlaskeRadius', 0, halvLomme('flaske')),
+    koble('fSideoemB', 50, function () { return state.base.dybde; }), koble('fSideoemH', 60, function () { return kileMaal(state).side - 20; }),
+    koble('fLosB', 50, lommeB), koble('fLosH', 60, lommeH), koble('fLosRadius', 0, halvLomme('los')),
+    koble('fInnerKlaffH', 20, function () { return state.details.lommer.inner.h; }),
+    koble('fYterKlaffH', 20, function () { return state.details.lommer.yter.h; }),
+    koble('fLosKlaffH', 20, function () { return state.details.lommer.los.h; }),
+    koble('fDekorMargin', 5, 60)
+  ];
+  function lagMaalSlidere() {
+    MAAL_SLIDERE.forEach(function (m) {
+      var felt = $(m.id), boks = felt.closest('.maal-boks'), sl = document.createElement('input');
+      sl.type = 'range';
+      sl.id = m.id + 'Slider';
+      sl.setAttribute('aria-label', felt.closest('.felt').querySelector('label').textContent);
+      boks.parentNode.insertBefore(sl, boks.nextSibling);
+      sl.addEventListener('input', function () {
+        settMm(m.id, Number(sl.value), state.enhet);
+        oppdater();
+      });
+    });
+  }
+  function synkMaalSlidere() {
+    MAAL_SLIDERE.forEach(function (m) {
+      var sl = $(m.id + 'Slider');
+      if (sl === document.activeElement && sl.matches(':active')) return; /* dras akkurat nå */
+      var maks = typeof m.maks === 'function' ? m.maks() : m.maks;
+      sl.min = String(m.min);
+      sl.max = String(Math.max(m.min + m.steg, Math.floor(maks)));
+      sl.step = String(m.steg);
+      sl.value = String(feltMm(m.id, 0, state.enhet));
+    });
+  }
+
   function fyllSkjema() {
     alleValgTilbake();
     var e = state.enhet;
@@ -4079,13 +4297,10 @@ if (typeof module !== 'undefined' && module.exports) {
     $('fDekorOn').checked = state.details.dekor.paa;
     settMm('fDekorMargin', state.details.dekor.margin, e);
     $('fDekorBak').checked = !!state.details.dekor.paaBak;
-    $('fAvrundetOn').checked = !!(state.base.avrundet && state.base.avrundet.paa);
-    settMm('fAvrundetRadius', state.base.avrundet ? state.base.avrundet.radius : 30, e);
-    ['10', '20', '30'].forEach(function (r) {
-      $('btnRad' + r).classList.toggle('aktiv', String(state.base.avrundet ? state.base.avrundet.radius : 30) === r);
-    });
     $('fKileSammenhengende').checked = !!state.base.kileSammenhengende;
     $('fForOn').checked = !!(state.details.for && state.details.for.paa);
+    $('fForSammen').checked = !!(state.details.for && state.details.for.sammen);
+    $('fStivSammen').checked = !!(state.details.stivhet && state.details.stivhet.sammen);
     var lmS = state.details.lommer || { inner: { paa: false, w: 150, h: 200, glidelass: true, skyv: 0 }, yter: { paa: false, w: 130, h: 160, monn: 25, skyv: 0 },
                                            telefon: { paa: false, w: 90, h: 160, skyv: 0 }, nokkel: { paa: false, lengde: 120, bredde: 35, skyv: 0 }, flaske: { paa: false, w: 110, h: 180, skyv: 0 } };
     if (!lmS.telefon) lmS.telefon = { paa: false, w: 90, h: 160 };
@@ -4106,6 +4321,14 @@ if (typeof module !== 'undefined' && module.exports) {
     /* v0.6.14: lommene kan også skyves opp og ned */
     settMm('fInnerOppNed', lmS.inner.skyvY || 0, e);
     settMm('fInnerRadius', Math.max(0, lmS.inner.radius || 0), e);
+    [['Inner', lmS.inner], ['Yter', lmS.yter]].forEach(function (p) {
+      /* grensene settes i synkSynlighet; her må verdiene få plass */
+      $('f' + p[0] + 'Rom').max = '8';
+      $('f' + p[0] + 'Rom').value = String(p[1].rom || 1);
+      $('f' + p[0] + 'RomType').value = (p[1].romType === 'penn') ? 'penn' : 'like';
+      $('f' + p[0] + 'Penn').max = '60';
+      $('f' + p[0] + 'Penn').value = String(p[1].pennB || 25);
+    });
     /* v0.6.13: innerlommens klaff (flapp) */
     $('fInnerKlaffOn').checked = !!lmS.inner.klaffPaa;
     settMm('fInnerKlaffH', lmS.inner.klaffH || 60, e);
@@ -4146,7 +4369,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var lkS = state.details.lukning || { type: 'aapen', klaff: false, klaffHoyde: 100 };
     $('velgLukning').value = (LUKKE_VALG.indexOf(lkS.type) >= 0) ? lkS.type : 'aapen';
     $('fLukningPlass').value = (lkS.plassering === 'flyttbar') ? 'flyttbar' : 'topp';
-    $('fLukningSkyv').value = String(Math.max(0, Math.min(300, Math.round(lkS.skyvYv || 0))));
+    $('fLukningSkyv').value = String(Math.max(0, Math.round(lkS.skyvYv || 0)));
     $('fKlaffOn').checked = !!lkS.klaff;
     $('fKlaffEttStykke').checked = !!lkS.ettStykke;
     settMm('fKlaffHoyde', lkS.klaffHoyde || 100, e);
@@ -4229,7 +4452,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var e = state.enhet || 'cm';
     var merker = document.querySelectorAll('.maal-boks .enhet');
     for (var i = 0; i < merker.length; i++) merker[i].textContent = e;
-    var hurtig = [['btnRad10', 10], ['btnRad20', 20], ['btnRad30', 30], ['btnSoem7', 7], ['btnSoem10', 10]];
+    var hurtig = [['btnSoem7', 7], ['btnSoem10', 10]];
     hurtig.forEach(function (h) {
       var b = $(h[0]);
       if (b) b.textContent = formatMm(h[1], e);
@@ -4304,11 +4527,11 @@ if (typeof module !== 'undefined' && module.exports) {
     state.details.dekor.margin = Math.max(5, Math.round(feltMm('fDekorMargin', 15, e)));
     state.details.dekor.paaBak = $('fDekorBak').checked;
     if (!state.base.avrundet) state.base.avrundet = { paa: false, radius: 30 };
-    state.base.avrundet.paa = $('fAvrundetOn').checked;
-    state.base.avrundet.radius = Math.max(5, feltMm('fAvrundetRadius', 30, e));
+    lesRunding();
     state.base.kileSammenhengende = $('fKileSammenhengende').checked;
     if (!state.details.for) state.details.for = { paa: false };
     state.details.for.paa = $('fForOn').checked;
+    state.details.for.sammen = $('fForSammen').checked;
     if (!state.details.lommer) state.details.lommer = { inner: { paa: false, w: 150, h: 200, glidelass: true, skyv: 0 }, yter: { paa: false, w: 130, h: 160, monn: 25, skyv: 0 } };
     state.details.lommer.inner.paa = $('fInnerOn').checked;
     state.details.lommer.inner.w = Math.max(30, feltMm('fInnerB', 150, e));
@@ -4323,6 +4546,11 @@ if (typeof module !== 'undefined' && module.exports) {
     state.details.lommer.inner.skyv = feltMm('fInnerSkyv', 0, e);
     state.details.lommer.inner.skyvY = feltMm('fInnerOppNed', 0, e);
     state.details.lommer.inner.radius = Math.max(0, feltMm('fInnerRadius', 0, e));
+    [['Inner', state.details.lommer.inner], ['Yter', state.details.lommer.yter]].forEach(function (p) {
+      p[1].rom = Math.max(1, Math.round(Number($('f' + p[0] + 'Rom').value) || 1));
+      p[1].romType = $('f' + p[0] + 'RomType').value === 'penn' ? 'penn' : 'like';
+      p[1].pennB = Number($('f' + p[0] + 'Penn').value) || 25;
+    });
     /* v0.6.13: innerlommens klaff (flapp) */
     state.details.lommer.inner.klaffPaa = $('fInnerKlaffOn').checked;
     state.details.lommer.inner.klaffH = Math.max(20, feltMm('fInnerKlaffH', 60, e));
@@ -4396,6 +4624,7 @@ if (typeof module !== 'undefined' && module.exports) {
     if (!state.details.stivhet) state.details.stivhet = { type: 'stabilisator', deler: {} };
     state.details.stivhet.type = ($('fStivhetType').value === 'vattering') ? 'vattering' : 'stabilisator';
     state.details.stivhet.soemrom = ($('fStivhetSoem').value === 'uten') ? 'uten' : 'med';
+    state.details.stivhet.sammen = $('fStivSammen').checked;
     if (!state.details.stivhet.deler) state.details.stivhet.deler = {};
     [['fStivForside','forside'],['fStivBakside','bakside'],['fStivKlaff','klaff'],['fStivHank','hank'],['fStivYter','yter'],['fStivLos','los'],['fStivInner','inner']].forEach(function (par) {
       state.details.stivhet.deler[par[1]] = $(par[0]).checked;
@@ -4467,7 +4696,7 @@ if (typeof module !== 'undefined' && module.exports) {
     },
     lukningPlass: {
       topp: 'Glidelåsen sys i toppkanten, der vesken åpnes.',
-      flyttbar: 'For lommebok og penal: skyv glidelåsen ned til der åpningen skal være. Den stopper 15 mm over bunnen.'
+      flyttbar: 'For lommebok og penal: skyv glidelåsen ned til der åpningen skal være. Den stopper før bunnen, der vesken har full bredde.'
     },
     los: {
       hankeloopper: 'En lomme du kan ta av og på. Den henger i to løkker rundt hankene.',
@@ -4540,7 +4769,10 @@ if (typeof module !== 'undefined' && module.exports) {
     visRad('radHjorne', boxed);
     visRad('radHjorneStorrelse', boxed);
     visRad('radAvrundet', !boxed && !ett);
-    visRad('radAvrundetRadius', !boxed && !ett && b.avrundet.paa);
+    visRunding();
+    synkMaalSlidere();
+    $('fLukningSkyv').max = String(maksSkyvGlidelaas(state));
+    $('fLukningSkyv').value = String(lk.skyvYv || 0);
     visRad('radKileSammenhengende', kile);
 
     /* Hank, lukning og klaff */
@@ -4570,6 +4802,16 @@ if (typeof module !== 'undefined' && module.exports) {
       visRad('rad' + par[0] + 'KlaffAvr', par[1].klaffForm === 'rundet');
       visRad('rad' + par[0] + 'KlaffAvrH', par[1].klaffSym === false);
     });
+    /* Rom i lommene: grensene følger lommens bredde */
+    [['Inner', 'inner'], ['Yter', 'yter']].forEach(function (p) {
+      var l = lmS2[p[1]], n = romSkiller(l).length + 1;
+      $('f' + p[0] + 'Rom').max = String(maksRom(l));
+      $(p[1] + 'RomVerdi').textContent = n < 2 ? 'ikke delt' : String(n);
+      visRad('rad' + p[0] + 'RomType', n > 1);
+      visRad('rad' + p[0] + 'Penn', n > 1 && l.romType === 'penn');
+      $('f' + p[0] + 'Penn').max = String(maksPenn(l));
+      $(p[1] + 'PennVerdi').textContent = formatMm(Math.min(l.pennB || 25, maksPenn(l)), state.enhet);
+    });
     /* Hankelokker trenger en hank å henge i */
     if (lmS2.los.paa && !hank && lmS2.los.festing === 'hankeloopper') {
       lmS2.los.festing = 'trykknapp';
@@ -4594,6 +4836,9 @@ if (typeof module !== 'undefined' && module.exports) {
     visRad('ruteStivhet', stivMulig);
     visRad('radStivhetType', stivValgt);
     visRad('radStivhetSoem', stivValgt);
+    visRad('radStivSammen', stivValgt && !erSkjaeremaskin(state));
+    visRad('radForSammen', d.for.paa && !erSkjaeremaskin(state));
+    var stivSammen = d.stivhet.sammen && !erSkjaeremaskin(state), forSammen = d.for.sammen && !erSkjaeremaskin(state);
 
     /* Stofflisten: bare deler som finnes */
     visRad('radStoffBakside', !ett);
@@ -4606,22 +4851,24 @@ if (typeof module !== 'undefined' && module.exports) {
     /* Forklaringene */
     var F = FORKLARING;
     var merke = function (tekst, panel) { return ett ? tekst : tekst + ' Merket på ' + panel + ' viser hvor den skal sitte.'; };
+    var romTips = function (l) { return romSkiller(l).length ? ' Sy langs de stiplede linjene mellom rommene når lommen er festet.' : ''; };
     var inni = (d.for && d.for.paa && !ett) ? 'fôret' : 'baksiden';
     forklar('hintKonstruksjon', F.konstruksjon[b.konstruksjon] || '');
     forklar('hintHjorne', F.hjorne[b.hjornemerking] || F.hjorne.strek);
-    forklar('hintAvrundet', kile ? 'Bunnen følger rundingen. Klipp små hakk i sømrommet på bunnen der den bøyes, så legger den seg pent rundt.' : 'De nederste hjørnene på for- og baksiden blir runde.');
+    forklar('hintAvrundet', kile ? 'Helt til høyre er bunnen så rund som mulig. Bunnen følger rundingen. Klipp små hakk i sømrommet på bunnen der den bøyes, så legger den seg pent rundt.' : 'Helt til venstre er hjørnene rette (90 grader). Helt til høyre er bunnen en halvsirkel.');
     forklar('hintStoff', STOFF_TIPS[b.stofftykkelse] || STOFF_TIPS.middels);
     forklar('hintSoemtype', F.soemtype[b.soemtype] || F.soemtype.vanlig);
     forklar('hintHankType', F.hankType[d.hank.type] || F.hankType.baer);
     forklar('hintHankTeknikk', F.hankTeknikk[d.hank.teknikk] || F.hankTeknikk.enkel);
     forklar('hintLukning', (klaff && lk.type === 'snor') ? 'En sydd snorhank nederst på klaffen holder snoren.' : (F.lukning[lk.type] || F.lukning.aapen));
     forklar('hintLukningPlass', F.lukningPlass[lk.plassering] || F.lukningPlass.topp);
-    forklar('hintInner', merke('Lommen sys inni vesken.', inni));
+    forklar('hintInner', merke('Lommen sys inni vesken.', inni) + romTips(lmS2.inner));
     forklar('hintTelefon', merke('En smal, stående lomme inni vesken.', inni));
-    forklar('hintYter', merke('Lommen sys utenpå forsiden. Brettemonnet øverst brettes bak og sys fast.', 'forsiden'));
+    forklar('hintYter', merke('Lommen sys utenpå forsiden. Brettemonnet øverst brettes bak og sys fast.', 'forsiden') + romTips(lmS2.yter));
     forklar('hintFlaske', merke('En dyp lomme utenpå forsiden, til drikkeflaske eller kaffekopp.', 'forsiden'));
     forklar('hintLos', F.los[lmS2.los.festing] || F.los.hankeloopper);
-    forklar('hintStivhet', stivValgt ? F.stivhet[d.stivhet.type === 'vattering' ? 'vattering' : 'stabilisator'][d.stivhet.soemrom === 'uten' ? 'uten' : 'med'] : 'Kryss av delene som skal være stive eller vatterte. Appen lager egne klippebiter til dem.');
+    forklar('hintFoer', !d.for.paa ? 'For- og baksiden klippes én gang til i fôrstoff.' : (forSammen ? 'Fôret er like stort som ytterstoffet. Arket viser én mønsterdel, og du bruker den én gang til hvert stoff. Innvendige lommer merkes bare på fôret.' : 'Fôret får egne mønsterdeler på arket. Innvendige lommer merkes på fôret.'));
+    forklar('hintStivhet', stivValgt ? F.stivhet[d.stivhet.type === 'vattering' ? 'vattering' : 'stabilisator'][d.stivhet.soemrom === 'uten' ? 'uten' : 'med'] + (stivSammen ? (d.stivhet.soemrom === 'uten' ? ' Klipp stoffet først. Klipp så papiret ned til sømlinjen, og bruk det til stivheten.' : ' Bruk papiret én gang til hvert materiale.') : '') : 'Kryss av delene som skal være stive eller vatterte. Appen lager egne klippebiter til dem.');
 
     function klaffVerdiTekst(id, verdi, autoTekst) {
       var e2 = $(id);
@@ -4637,7 +4884,7 @@ if (typeof module !== 'undefined' && module.exports) {
     klaffVerdiTekst('losKlaffAvrVerdi', lmS2.los.klaffAvr || 0, 'automatisk');
     klaffVerdiTekst('losKlaffAvrHVerdi', lmS2.los.klaffAvrHoyre || 0, 'rett hjørne');
     var lkSkyvEl = $('lukningSkyvVerdi');
-    if (lkSkyvEl) lkSkyvEl.textContent = formatMm(Math.max(0, Math.round(state.details.lukning.skyvYv || 0)), state.enhet || 'cm') + ' under toppkanten';
+    if (lkSkyvEl) lkSkyvEl.textContent = formatMm(Math.min(maksSkyvGlidelaas(state), Math.max(0, Math.round(state.details.lukning.skyvYv || 0))), state.enhet || 'cm') + ' under toppkanten';
     /* v0.6.28: lommenes plasserings-skyvere – merkelappen sier
        hvor lommen havner, i den målenheten du har valgt */
     var eSkyv = state.enhet || 'cm';
@@ -4799,6 +5046,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var std = standardState(), gammel = state.base;
     ['soemrom', 'soemtype', 'stofftykkelse'].forEach(function (k) { std.base[k] = gammel[k]; });
     if (state.details.stoffvelg) std.details.stoffvelg = state.details.stoffvelg;
+    delete $('fAvrunding').dataset.soemrom;
     state.base = std.base;
     state.details = std.details;
     state.delerPaa = std.delerPaa;
@@ -4861,7 +5109,7 @@ if (typeof module !== 'undefined' && module.exports) {
        da beholdes forrige visning i stedet for NaN-zoom */
     if (!isFinite(wrapperBredde) || !isFinite(wrapperHoyde) ||
         wrapperBredde < 50 || wrapperHoyde < 50) return;
-    if (!sistArk) sistArk = lagSVG(state, byggDeler(state), { tekst: true, grid: state.ui.visGrid, saks: state.ui.saks });
+    if (!sistArk) sistArk = lagSVG(state, delerPaaArk(state, byggDeler(state)), { tekst: true, grid: state.ui.visGrid, saks: state.ui.saks });
     zoom = Math.min(wrapperBredde / sistArk.w, wrapperHoyde / sistArk.h);
     zoom = Math.min(zoom, 3 * PX_PER_MM);
     panX = 10;
@@ -4986,7 +5234,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var e = state.enhet || 'cm';
     $('valgtDelInfo').textContent = del
       ? del.navn + ' · ' + String(Math.round(mmTilEnhet(del.b.w, e) * 10) / 10).replace('.', ',') + ' × ' +
-        String(Math.round(mmTilEnhet(del.b.h, e) * 10) / 10).replace('.', ',') + ' ' + e + ' · klipp ' + (del.klippAntall || 1) + 'x'
+        String(Math.round(mmTilEnhet(del.b.h, e) * 10) / 10).replace('.', ',') + ' ' + e + ' · ' + (del.klippTekst || 'Klipp ' + (del.klippAntall || 1) + 'x').toLowerCase()
       : '';
     /* speil navnet i delnavn-boksen, så begge feltene viser det samme */
     var boksFelter = document.querySelectorAll('#delNavnBoks input[type=text]');
@@ -5203,13 +5451,14 @@ if (typeof module !== 'undefined' && module.exports) {
       synkVerktoyForValgtDel();
       var deler = byggDeler(state);
       var delerAlle = byggDelerAlle(state);
-      oppdaterDelNavnFelt(delerAlle);
+      var arkAlle = delerPaaArk(state, delerAlle);
+      oppdaterDelNavnFelt(arkAlle);
       oppdaterStoffliste(delerAlle);
       /* v0.6.13: valgt del må fortsatt finnes blant brikkene */
       var valgtFins = false;
-      delerAlle.forEach(function (d) { if (d.id === (state.ui.valgtDel || '')) valgtFins = true; });
+      arkAlle.forEach(function (d) { if (d.id === (state.ui.valgtDel || '')) valgtFins = true; });
       if (state.ui.valgtDel && !valgtFins) state.ui.valgtDel = null;
-      oppdaterValgtDelFelt(delerAlle);
+      oppdaterValgtDelFelt(arkAlle);
       var advarsler = valider(state).concat(arkAdvarsler(state, deler));
       visStatus(advarsler, null);
       var visningsPapir = null;
@@ -5217,7 +5466,7 @@ if (typeof module !== 'undefined' && module.exports) {
         var fp = (state.ui.profilSkriver === 'a3') ? PAPIR.A3 : PAPIR.A4;
         visningsPapir = { w: fp.w - 2 * PDF_MARG, h: fp.h - 2 * PDF_MARG };
       }
-      var tegning = byggTegning(state, deler, { grid: state.ui.visGrid, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: visningsPapir, saks: state.ui.saks });
+      var tegning = byggTegning(state, delerPaaArk(state, deler), { grid: state.ui.visGrid, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: visningsPapir, saks: state.ui.saks });
       sistArk = { w: tegning.arkW, h: tegning.arkH };
       sistTegning = tegning;
       /* Live-målsammendrag i lenkeraden: synlig tilbakemelding også når
@@ -5283,7 +5532,7 @@ if (typeof module !== 'undefined' && module.exports) {
     lesSkjema();
     var advarsler = valider(state);
     var deler = byggDeler(state);
-    var tegning = byggTegning(state, deler, { grid: state.ui.gridEksport, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: null, saks: state.ui.saks });
+    var tegning = byggTegning(state, delerPaaArk(state, deler), { grid: state.ui.gridEksport, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: null, saks: state.ui.saks });
     var svg = genererSVGFraTegning(tegning, { tekst: state.ui.tekst, grid: state.ui.gridEksport, dashSegmenter: state.ui.dashSegmenter });
     lastNedFil(svg, 'image/svg+xml', eksportFilnavn(state));
     ettersjekk(advarsler);
@@ -5293,7 +5542,7 @@ if (typeof module !== 'undefined' && module.exports) {
     lesSkjema();
     var advarsler = valider(state);
     var deler = byggDeler(state);
-    var tegning = byggTegning(state, deler, { grid: state.ui.gridEksport, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: papirForPakking(flislagt), saks: state.ui.saks });
+    var tegning = byggTegning(state, delerPaaArk(state, deler), { grid: state.ui.gridEksport, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: papirForPakking(flislagt), saks: state.ui.saks });
     var pdf = genererPDF(tegning, {
       flislagt: flislagt,
       format: (state.ui.profilSkriver === 'a3') ? 'A3' : 'A4',
@@ -5311,7 +5560,7 @@ if (typeof module !== 'undefined' && module.exports) {
     lesSkjema();
     var advarsler = valider(state);
     var deler = byggDeler(state);
-    var tegning = byggTegning(state, deler, { grid: state.ui.gridEksport, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: null, saks: state.ui.saks });
+    var tegning = byggTegning(state, delerPaaArk(state, deler), { grid: state.ui.gridEksport, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: null, saks: state.ui.saks });
     var dxf = genererDXF(tegning, { grid: state.ui.gridEksport, tekst: state.ui.tekst, dashSegmenter: state.ui.dashSegmenter });
     lastNedFil(dxf, 'application/dxf', eksportFilnavn(state).replace(/\.svg$/, '.dxf'));
     ettersjekk(advarsler);
@@ -5388,19 +5637,8 @@ if (typeof module !== 'undefined' && module.exports) {
     byggOmInnhold();
 
     state = lastState();
+    lagMaalSlidere();
     fyllSkjema();
-
-    /* v0.6.18: å skrive i radius-feltet skrur på avrundede hjørner,
-       slik at feltet alltid gir svar i tegningen (samme som
-       hurtigknappene). Må stå før de generelle feltlytterne. */
-    $('fAvrundetRadius').addEventListener('input', function () {
-      if (state.base.konstruksjon === 'boxed') return;
-      if (!state.base.avrundet) state.base.avrundet = { paa: false, radius: 30 };
-      if (!state.base.avrundet.paa) {
-        state.base.avrundet.paa = true;
-        $('fAvrundetOn').checked = true;
-      }
-    });
 
     /* v0.6.19: å bytte sømtype setter et anbefalt sømrom
        automatisk – sømmen endrer sømrommet, ikke veskens
@@ -5450,11 +5688,11 @@ if (typeof module !== 'undefined' && module.exports) {
 
     var feltIds = ['fBredde', 'fHoyde', 'fDybde', 'fKonstruksjon', 'fStoff', 'fHjorne', 'fHjorneStorrelse', 'fSoemrom', 'fSoemtype',
       'fBrett', 'fHankOn', 'fHankLengde', 'fHankBredde', 'fHankTeknikk', 'fDekorOn', 'fDekorMargin',
-      'fAvrundetOn', 'fAvrundetRadius', 'fKileSammenhengende', 'fForOn', 'fDekorBak', 'fDekorPaaLommer',
+      'fAvrunding', 'fKileSammenhengende', 'fForOn', 'fForSammen', 'fStivSammen', 'fDekorBak', 'fDekorPaaLommer',
       'fStivhetType', 'fStivhetSoem', 'fStivForside', 'fStivBakside', 'fStivKlaff', 'fStivHank', 'fStivYter', 'fStivLos', 'fStivInner',
       'fStoffForside', 'fStoffBakside', 'fStoffBunn', 'fStoffHank', 'fStoffLommer',
       'fHankType', 'fInnerOn', 'fInnerB', 'fInnerH', 'fInnerLukking', 'fInnerSkyv',
-      'fInnerKlaffOn', 'fInnerKlaffH', 'fInnerKlaffForm', 'fInnerKlaffAvr', 'fInnerKlaffSym', 'fInnerKlaffAvrH', 'fInnerKlaffLukking', 'fInnerOppNed', 'fInnerRadius',
+      'fInnerKlaffOn', 'fInnerKlaffH', 'fInnerKlaffForm', 'fInnerKlaffAvr', 'fInnerKlaffSym', 'fInnerKlaffAvrH', 'fInnerKlaffLukking', 'fInnerOppNed', 'fInnerRadius', 'fInnerRom', 'fInnerRomType', 'fInnerPenn', 'fYterRom', 'fYterRomType', 'fYterPenn',
       'fYterOn', 'fYterB', 'fYterH', 'fYterMonn', 'fYterLukking', 'fYterSkyv', 'fYterOppNed', 'fYterRadius',
       'fYterKlaffOn', 'fYterKlaffH', 'fYterKlaffForm', 'fYterKlaffAvr', 'fYterKlaffSym', 'fYterKlaffAvrH', 'fYterKlaffLukking',
       'fSideoemOn', 'fSideoemB', 'fSideoemH', 'fLosOn', 'fLosB', 'fLosH', 'fLosFesting', 'fLosSkyv', 'fLosRadius',
@@ -5495,17 +5733,6 @@ if (typeof module !== 'undefined' && module.exports) {
     });
 
     $('btnSoem7').addEventListener('click', function () { state.base.soemrom = 7; fyllSkjema(); oppdater(); });
-    /* v0.6.5: hurtigknapper for hjørne-radius – skrur også på
-       avrundede hjørner hvis de er av */
-    [10, 20, 30].forEach(function (r) {
-      $('btnRad' + r).addEventListener('click', function () {
-        if (!state.base.avrundet) state.base.avrundet = { paa: false, radius: 30 };
-        state.base.avrundet.paa = true;
-        state.base.avrundet.radius = r;
-        fyllSkjema();
-        oppdater();
-      });
-    });
     $('btnSoem10').addEventListener('click', function () { state.base.soemrom = 10; fyllSkjema(); oppdater(); });
 
     $('btnKolTo').addEventListener('click', function () {
@@ -5522,6 +5749,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('btnTilbakestill').addEventListener('click', function () {
       if (!window.confirm('Tilbakestill alle mål og innstillinger til standard?')) return;
       state = standardState();
+      delete $('fAvrunding').dataset.soemrom;
       fyllSkjema();
       oppdater();
     });
@@ -5945,7 +6173,7 @@ function kontrollrutePlass(deler) {
     var hindringer = (d.merkelapper || []).slice();
     if (d.dekorFelt) hindringer.push(d.dekorFelt);
     /* v0.6.32: ruten skal ikke ligge i utklippede eller merkede hjørner */
-    var hj = d.hjorneUtklipp ? d.hjorneUtklipp + sy : (d.hjorneStrek ? d.hjorneStrek.c : 0);
+    var hj = d.hjorneUtklipp ? d.hjorneUtklipp + sy : (d.hjorneStrek ? d.hjorneStrek.c : d.rundRadius * 0.3);
     if (hj) hindringer.push({ x: 0, y: d.b.h - hj, w: hj, h: hj }, { x: d.b.w - hj, y: d.b.h - hj, w: hj, h: hj });
     var kandidater = [
       [sx + sw - S - M, sy + sh - S - M],
@@ -6074,6 +6302,11 @@ function byggTegning(state, deler, opts) {
       });
     }
 
+    /* v0.6.33: skiller mellom rommene i en lomme */
+    d.romLinjer.forEach(function (l) {
+      lagLinjer['layer-seam'].push({ p: l.map(function (pt) { return [pt[0] + ox, pt[1] + oy]; }), lukket: false });
+    });
+
     if (d.dekorFelt) {
       var f = d.dekorFelt, fx = ox + f.x, fy = oy + f.y;
       lagLinjer['layer-decoration'].push({ p: rektPunkter(fx, fy, f.w, f.h), lukket: true });
@@ -6090,6 +6323,9 @@ function byggTegning(state, deler, opts) {
       var mcx = mx + mk.w / 2, mcy = my + mk.h / 2;
       lagLinjer['layer-decoration'].push({ p: [[mcx - 3, mcy], [mcx + 3, mcy]], lukket: false });
       lagLinjer['layer-decoration'].push({ p: [[mcx, mcy - 3], [mcx, mcy + 3]], lukket: false });
+      (mk.rom || []).forEach(function (l) {
+        lagLinjer['layer-decoration'].push({ p: l.map(function (pt) { return [pt[0] + mx, pt[1] + my]; }), lukket: false });
+      });
       /* v0.6.9: lukkingssymboler også i PDF/DXF-utgangene */
       var mlukT = mk.lukking || (mk.glidelass ? 'glidelaas' : 'aapen');
       if (mlukT === 'glidelaas') lagLinjer['layer-instructions'].push({ p: [[mx, my], [mx + mk.w, my]], lukket: false });
@@ -6119,8 +6355,10 @@ function byggTegning(state, deler, opts) {
     var navnX2 = ox + sB2.x + sB2.w * tI2.x / 100;
     var navnY2 = oy + sB2.y + sB2.h * tI2.y / 100 + tI2.storrelse / 3;
     tekster.push({ x: navnX2, y: navnY2, str: d.navn, size: tI2.storrelse, fet: true, lag: 'layer-text', anker: 'middle', font: tI2.font });
-    tekster.push({ x: navnX2, y: navnY2 + tI2.storrelse * 0.5 + 1.5, str: prosjektNavn + ' · Klipp ' + d.klippAntall + 'x', size: tI2.storrelser.etikett, lag: 'layer-text', anker: 'middle', font: tI2.font });
-    tekster.push({ x: ox + d.soem.x + 4, y: oy + d.b.h - 2, str: d.utenSoemrom ? 'Uten sømrom (klippes i sømlinjen)' : 'Sømrom ' + sa + ' mm' + soemEtikettT, size: tI2.storrelser.merker, lag: 'layer-text' });
+    tekster.push({ x: navnX2, y: navnY2 + tI2.storrelse * 0.5 + 1.5, str: prosjektNavn + ' · ' + (d.klippTekst || 'Klipp ' + d.klippAntall + 'x'), size: tI2.storrelser.etikett, lag: 'layer-text', anker: 'middle', font: tI2.font });
+    if (d.klippTillegg) tekster.push({ x: navnX2, y: navnY2 + tI2.storrelse * 0.5 + 2.5 + tI2.storrelser.etikett, str: d.klippTillegg, size: tI2.storrelser.etikett, lag: 'layer-text', anker: 'middle', font: tI2.font });
+    var midtBunn = d.rundRadius > 0 && !d.brettAxe;
+    tekster.push({ x: midtBunn ? ox + d.b.w / 2 : ox + d.soem.x + 4, anker: midtBunn ? 'middle' : undefined, y: oy + d.b.h - 2, str: d.utenSoemrom ? 'Uten sømrom (klippes i sømlinjen)' : 'Sømrom ' + sa + ' mm' + soemEtikettT, size: tI2.storrelser.merker, lag: 'layer-text' });
 
     /* Målesjekk: mållinjer med bredde (B) under og høyde (H) til høyre for hver del.
        Tallet er delens samlede klippestørrelse (med sømrom) – mål med linjal og
@@ -6417,7 +6655,7 @@ function byggPDFSider(tegning, innst) {
       var rf = Math.min(rad - 1, Math.max(0, Math.floor((d.pos.y + tegning.tittelHoyde - 0.01) / iy)));
       var rt = Math.min(rad - 1, Math.max(0, Math.floor((d.pos.y + tegning.tittelHoyde + d.b.h + 0.01) / iy)));
       var span = (cf === ct && rf === rt) ? flisMerk(cf, rf) : flisMerk(cf, rf) + '-' + flisMerk(ct, rt);
-      oOps += pdfTekstOp(PDF_MARG, yTekst, d.navn + ': ' + fmtMaal(d.b.w) + ' x ' + fmtMaal(d.b.h) + ' mm, flis ' + span + ' (klipp ' + d.klippAntall + 'x)', 3.5, papir.h);
+      oOps += pdfTekstOp(PDF_MARG, yTekst, d.navn + ': ' + fmtMaal(d.b.w) + ' x ' + fmtMaal(d.b.h) + ' mm, flis ' + span + ' (' + (d.klippTekst || 'Klipp ' + d.klippAntall + 'x').toLowerCase() + ')', 3.5, papir.h);
       yTekst += 4.5;
     });
     oOps += pdfTekstOp(PDF_MARG, yTekst, 'Bare de ' + flisSider.length + ' arkene som inneholder symønsterdeler skrives ut (' + flisSider.map(function (fs) { return fs.merkelapp; }).join(', ') + ').', 3.5, papir.h);
