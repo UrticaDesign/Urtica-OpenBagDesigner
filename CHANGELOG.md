@@ -2,6 +2,23 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.35 (desember 2026)
+
+- Fôr står øverst i trinn 2. Innerlomme og telefonlomme sys på fôret, og vises når du har valgt fôr. Eldre design med innerlomme uten fôr får fôr når de åpnes, så lommen blir med videre.
+- Lommene velges samlet øverst i lommeavdelingen. Hver lomme du velger, får sitt eget kort med type, størrelse og plassering, og bare ett kort er åpent om gangen.
+- Alle lommene har flere typer:
+  - Påsatt lomme: flat, med belg, med legg, med strikk eller innfelt med glidelås.
+  - Innerlomme: flat, med belg, med strikk eller innfelt med glidelås.
+  - Telefonlomme: åpen, med strikk eller med klaff.
+  - Flaskelomme: flat, med belg eller med strikk.
+  - Løs lomme: ett lag, pose med for- og bakside eller pose med belg.
+  - Sidesømslomme: rett pose eller pose med rund bunn.
+  - Nøkkelstropp: med ring, med karabinkrok eller som stoffløkke.
+- Åtte nye maler: skulderveske med klaff, postveske, PC-veske, strandveske, matveske, gympose, toalettveske og stelleveske. Handlenettet har fått nye mål. Lommebok og penal er tatt bort.
+- Veske i ett stykke kan ha fôr. Da klippes det ene av de to stykkene i fôrstoff.
+- Brettelinjen øverst på den påsatte lommen lå ett sømrom for høyt, så lommen ble litt høyere enn målet. Den er flyttet.
+- Kunstskinn er tatt bort som stofforslag. Lagrede design virker som før.
+
 ## v0.6.34 (desember 2026)
 
 - Filnavnet du skriver i Trinn 3, står stort øverst på hver mønsterdel, over delnavnet og malens navn. Du velger høyden med en slider, fra 0,5 til 4 cm. På små deler krymper det, så det får plass.

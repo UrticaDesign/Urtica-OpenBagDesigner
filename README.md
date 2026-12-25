@@ -4,7 +4,7 @@ Gratis symønstergenerator for vesker, som **én enkelt HTML-fil**.
 
 Last ned `index.html`, åpne den i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
 
-**Nåværende versjon: v0.6.34** (versjonsnummeret står øverst i appen).
+**Nåværende versjon: v0.6.35** (versjonsnummeret står øverst i appen).
 
 **[Åpne appen i nettleseren](https://claude.ai/artifact/CPWFviyjdS6VMtLvsr1gSQ)** (nettutgave på claude.ai – lagring av DXF krever den nedlastede filen)
 
@@ -22,6 +22,8 @@ Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
 - Tre grunnformer: flat veske, hjørneutskjæringer (boxed corners) og kile med bunn- og sidepanel
 - Hjørner som merkes med strek (anbefalt, sparer stoff) eller klassiske hjørneutklipp
 - Hank i tre teknikker: brettes på midten, brettes to ganger (ingen rå kanter synlige) eller sys som rør og vendes
+- Ferdige maler, for eksempel handlenett, skulderveske, postveske, PC-veske, strandveske og stelleveske
+- Sju slags lommer og stropper i flere typer: flate, med belg, legg eller strikk, og innfelt med glidelås. Fôr gir plass til innerlomme og telefonlomme
 - Dekorasjonsfelt (trygg sone) som holder avstand til søm og bunn
 - Målesjekk med B- og H-mål per del, kontrollrute 50 × 50 mm og kalibreringsside
 - Bærekraftig utskrift: delene pakkes for færrest mulig ark, og bare ark med mønsterdeler skrives ut; oversiktskart, kalibreringsside og kontrollrute kan slås av
@@ -50,9 +52,6 @@ Sjekk versjonsnummeret ditt øverst i appen. Er det en nyere versjon her på Git
 ## Veikart (idéer som kan komme senere)
 
 - Kilhjørne med dreie som fjerde konstruksjon (samme bunn som boxed corners, uten å kutte stoff – bra for resirkulerte tekstiler)
-- Innerlommer og glidelås
-- Fôr
-- Skru av/på enkelte mønsterdeler i utskriften
 - Ekte vektor-logo på mønsterarkene (plassholderen står der nå)
 - Flere språk
 
