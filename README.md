@@ -4,7 +4,7 @@ Gratis symønstergenerator for vesker, som **én enkelt HTML-fil**.
 
 Last ned `index.html`, åpne den i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
 
-**Nåværende versjon: v0.6.37** (versjonsnummeret står øverst i appen).
+**Nåværende versjon: v0.6.38** (versjonsnummeret står øverst i appen).
 
 **[Åpne appen i nettleseren](https://urticadesign.github.io/Urtica-OpenBagDesigner/)** – uten å laste ned noe. Hold inne lenken (eller Ctrl/Cmd-klikk) for å åpne den i ny fane.
 
@@ -12,7 +12,7 @@ Last ned `index.html`, åpne den i nettleseren, og tegn, tilpass og skriv ut egn
 
 1. Åpne appen med lenken over, eller last ned `index.html` fra denne siden (grønn «Code»-knapp → «Download file», eller klikk på filen og Last ned).
 2. Har du lastet den ned: åpne filen i en vanlig nettleser, f.eks. Firefox, Chrome, Edge eller Safari – også på iPad.
-3. Skriv inn målene dine, se mønsteret tegne seg live, og last ned mønsteret som PDF (flislagt A4/A3 eller hel side til storformat/penplotter), SVG eller DXF til skjæremaskin.
+3. Skriv inn målene dine, se mønsteret tegne seg live, og last ned mønsteret som PDF (flislagt A4/A3 eller hel side til storformat), SVG til penplotter i A4, A3 eller A2, eller SVG/DXF til skjæremaskin.
 4. Skriv alltid ut i 100 % / faktisk størrelse, og mål kontrollruten (50 × 50 mm) med linjal før du klipper stoff.
 
 Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
@@ -22,13 +22,13 @@ Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
 - Tre grunnformer: flat veske, hjørneutskjæringer (boxed corners) og kile med bunn- og sidepanel
 - Hjørner som merkes med strek (anbefalt, sparer stoff) eller klassiske hjørneutklipp
 - Hank i tre teknikker: brettes på midten, brettes to ganger (ingen rå kanter synlige) eller sys som rør og vendes
-- Ferdige maler, for eksempel handlenett, skulderveske, postveske, PC-veske, strandveske og stelleveske
+- Ferdige maler, for eksempel ryggsekk, handlenett, skulderveske, postveske, PC-veske, strandveske og stelleveske
 - Sju slags lommer og stropper i flere typer: flate, med belg, legg eller strikk, og innfelt med glidelås. Vesken kan ha opptil seks av samme slag. Fôr gir plass til innerlomme og telefonlomme
 - Dekorasjonsfelt (trygg sone) som holder avstand til søm og bunn
 - Målesjekk med B- og H-mål per del, kontrollrute 50 × 50 mm og kalibreringsside
 - Bærekraftig utskrift: delene pakkes for færrest mulig ark, og bare ark med mønsterdeler skrives ut; oversiktskart, kalibreringsside og kontrollrute kan slås av
 - Stoffanslag for nytt stoff og for resirkulerte tekstiler (mer slingringsmonn og bredere margin ved gjenbruk)
-- Eksport: flislagt PDF (A4/A3), hel side 1:1 (storformat/penplotter/projektor), SVG (Inkscape, Cricut, ScanNCut, Cameo Designer+) og DXF (Silhouette Cameo Basic)
+- Eksport: flislagt PDF (A4/A3), penplotter i A4, A3 eller A2 (én SVG per ark) eller som ett samlet ark, hel side 1:1 (storformat/projektor), SVG (Inkscape, Cricut, ScanNCut, Cameo Designer+) og DXF (Silhouette Cameo Basic)
 - Egen navn på designet, delene og versjonen, med i filnavn og på arket
 - Nybegynnermodus med forklaringer i hvert felt, og erfarne får full kontroll
 
