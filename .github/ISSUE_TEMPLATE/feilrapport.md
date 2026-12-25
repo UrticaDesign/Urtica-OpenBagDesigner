@@ -8,7 +8,7 @@ assignees: ''
 
 **Nettleser og enhet** (f.eks. Firefox på Windows, Safari på iPad):
 
-**Versjonsnummer** (står øverst i appen, f.eks. v0.6.33):
+**Versjonsnummer** (står øverst i appen, f.eks. v0.6.34):
 
 **Hva gjorde du?** (trinn for trinn, gjerne med mål og innstillinger du brukte):
 

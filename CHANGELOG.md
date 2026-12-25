@@ -2,6 +2,13 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.34 (desember 2026)
+
+- Filnavnet du skriver i Trinn 3, står stort øverst på hver mønsterdel, over delnavnet og malens navn. Du velger høyden med en slider, fra 0,5 til 4 cm. På små deler krymper det, så det får plass.
+- Malens navn på delene kan også gjøres større, opptil 2 cm.
+- Kontrollruten på 5 × 5 cm får ny plass når mønsterdelene endres. Hele ruten ligger på ett ark, og bare på et ark som skrives ut uansett. Den krever derfor aldri ekstra papir.
+- Du kan dra kontrollruten dit du vil i tegningen, eller velge mønsterdel og flytte den med slidere.
+
 ## v0.6.33 (desember 2026)
 
 - Bare én forklaring hvert sted, og den handler om det du har valgt akkurat nå. Før kom det en ny «Forklaring»-knapp hver gang du endret noen av valgene.
