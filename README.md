@@ -4,7 +4,7 @@ Gratis symønstergenerator for vesker, som **én enkelt HTML-fil**.
 
 Last ned `index.html`, åpne den i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
 
-**Nåværende versjon: v0.6.32** (versjonsnummeret står øverst i appen).
+**Nåværende versjon: v0.6.33** (versjonsnummeret står øverst i appen).
 
 **[Åpne appen i nettleseren](https://claude.ai/artifact/CPWFviyjdS6VMtLvsr1gSQ)** (nettutgave på claude.ai – lagring av DXF krever den nedlastede filen)
 

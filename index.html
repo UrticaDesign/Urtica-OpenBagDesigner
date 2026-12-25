@@ -6,7 +6,12 @@
 <title>Urtica OpenBagDesigner (M)</title>
 <!--
   ============================================================
-  Urtica OpenBagDesigner v0.6.32
+  Urtica OpenBagDesigner v0.6.33
+  ------------------------------------------------------------
+  Nytt i v0.6.33: bare én forklaring hvert sted, og den handler om
+  det du har valgt. Skjemaet viser det som hører til valgene dine
+  og alt annet som er mulig, og skjuler bare det som ikke er
+  aktuelt. Skjulte valg virker ikke på mønsteret.
   ------------------------------------------------------------
   Nytt i v0.6.32: feilrettinger. SVG-filene er gyldige igjen,
   hjørneutskjæringer og kile med runde hjørner har riktige mål,
@@ -450,12 +455,14 @@ section.kort{border:1px solid var(--linje);border-radius:10px;padding:12px 14px;
 .felt label{font-size:.8rem;color:var(--myk)}
 .del-rad{display:flex;align-items:center;gap:6px}
 .del-rad input[type=text]{flex:1;min-width:0}
-.felt .hint{display:none;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin-top:2px}
-.felt .hint-vippe{display:none}
-body.nybegynner .felt .hint-vippe{display:inline-flex;align-items:center;gap:5px;cursor:pointer;border:1px solid var(--gronn-mid);border-radius:999px;background:#fff;color:var(--gronn);font-size:.72rem;font-weight:600;padding:2px 10px;margin-top:3px}
-body.nybegynner .felt .hint-vippe::before{content:"＋";font-size:.72rem}
-body.nybegynner .felt .hint-vippe.aapen::before{content:"−"}
-body.nybegynner .felt .hint.aapen{display:block}
+.felt.hel{grid-column:1/-1}
+/* v0.6.33: alle forklaringer ser like ut og åpnes på samme måte */
+#panel .hint{display:none;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin:2px 0 4px}
+#panel .hint-vippe{display:none}
+body.nybegynner #panel .hint-vippe{display:inline-flex;align-items:center;gap:5px;cursor:pointer;border:1px solid var(--gronn-mid);border-radius:999px;background:#fff;color:var(--gronn);font-size:.72rem;font-weight:600;padding:2px 10px;margin-top:3px;align-self:flex-start}
+body.nybegynner #panel .hint-vippe::before{content:"＋";font-size:.72rem}
+body.nybegynner #panel .hint-vippe.aapen::before{content:"−"}
+body.nybegynner #panel .hint.aapen{display:block}
 body.erfaren .avansert{display:none}
 body.nybegynner .steg-merkelapp{display:inline-block}
 body.erfaren .steg-merkelapp{display:none}
@@ -479,9 +486,6 @@ body.erfaren .steg-merkelapp{display:none}
 .avansert-boks{margin-top:8px;padding-top:8px;border-top:1px dashed var(--linje)}
 /* v0.6.6: ryddigere venstreside */
 .skjult{display:none !important}
-/* v0.6.18: felt som ikke virker i valgt konstruksjon gråtones og låses */
-.felt.graatonet label,.felt.graatonet .maal-boks,.felt.graatonet .sjeks,.felt.graatonet .hurtig,.felt.graatonet select{opacity:.45}
-.felt.graatonet input,.felt.graatonet select,.felt.graatonet button{cursor:not-allowed}
 .gruppe{border:1px solid var(--linje);border-radius:10px;padding:12px 14px 10px;margin:0 0 14px;background:#fbfcfd}
 .gruppe .rute{margin:0 0 2px}
 .gruppe-tittel{margin:0 0 8px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--myk);font-weight:700}
@@ -492,21 +496,10 @@ details.brett-boks summary::-webkit-details-marker{display:none}
 details.brett-boks summary::before{content:"＋";width:20px;height:20px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gronn-mid);border-radius:50%;font-size:.8rem;background:#fff}
 details.brett-boks[open] summary::before{content:"−"}
 details.brett-boks[open] summary{margin-bottom:6px}
-details.brett-boks p.brett-forklaring{font-size:.75rem;color:var(--myk);margin:6px 0 0}
-details.veiledning{margin:4px 0 2px}
-details.veiledning summary{cursor:pointer;font-size:.78rem;font-weight:600;color:var(--gronn);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:2px 0;user-select:none}
-details.veiledning summary::-webkit-details-marker{display:none}
-details.veiledning summary::before{content:"＋";width:18px;height:18px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gronn-mid);border-radius:50%;font-size:.75rem;background:#fff}
-details.veiledning[open] summary::before{content:"−"}
-details.veiledning[open] summary{margin-bottom:4px}
 .lag-stil-tittel{font-size:.85rem;margin:10px 0 0}
 .lag-stil-rad{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
 .lag-stil-navn{flex:1 1 120px;font-size:.8rem;color:var(--myk)}
 .lag-stil-velg{flex:1 1 96px}
-/* v0.6.8: sømguide i Trinn 1 (brettboks – brukerstyrt fra v0.6.10) */
-#grpSoemguide h4{margin:10px 0 2px;font-size:.8rem;color:var(--gronn)}
-#grpSoemguide ul{margin:2px 0 6px;padding-left:18px}
-#grpSoemguide li{font-size:.78rem;color:#333;margin:0 0 4px}
 /* ---------- Forhåndsvisning ---------- */
 #visningVerktoy{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
 #visningVerktoy button{border:1px solid var(--linje);background:#fff;border-radius:6px;padding:5px 10px;font-size:.82rem}
@@ -605,7 +598,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
     <h1>Urtica OpenBagDesigner (M)</h1>
-    <span class="versjon" id="versjonTekst">v0.6.32 · skala 1:1 · 100 % offline</span>
+    <span class="versjon" id="versjonTekst">v0.6.33 · skala 1:1 · 100 % offline</span>
   </div>
   <div class="topp-knapper">
     <div class="topp-gruppe" role="group" aria-label="Velg nivå">
@@ -674,7 +667,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
       <div class="felt" style="margin-bottom:10px">
         <label for="designNavn">Navn på designet (det første du gjør)</label>
         <input type="text" id="designNavn" placeholder="F.eks. «Sommerpose»">
-        <span class="hint">Gi designet ditt et navn først: navnet står på alle symønsterarkene, i oversikten og i filnavnene når du laster ned.</span>
+        <span class="hint">Navnet står på symønsterarkene, i oversikten og i filnavnet når du laster ned.</span>
       </div>
       <div class="gruppe">
         <h3 class="gruppe-tittel">Mål</h3>
@@ -682,7 +675,6 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <div class="felt">
             <label for="fBredde">Bredde</label>
             <div class="maal-boks"><input type="number" id="fBredde" min="1" step="0.1"><span class="enhet">cm</span></div>
-            <span class="hint">Hvor bred vesken blir, målt rett over.</span>
           </div>
           <div class="felt">
             <label for="fHoyde">Høyde</label>
@@ -700,34 +692,33 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
               <option value="boxed">Hjørneutskjæringer (boxed corners)</option>
               <option value="kile">Separat bunn- og sidepanel (kile)</option>
             </select>
-            <span class="hint">«Boxed corners»: det kuttes firkanter i de to nederste hjørnene; når de sys sammen får vesken bunn. «Kile»: egen remse som blir bunn og sider, gir en fyldigere veske. Feltene som hører til en bestemt konstruksjon, vises bare når du velger den – ellers skjules de.</span>
+            <span class="hint" id="hintKonstruksjon"></span>
           </div>
           <div class="felt" id="radDybde">
             <label for="fDybde">Dybde (bunn og sider)</label>
             <div class="maal-boks"><input type="number" id="fDybde" min="0" step="0.1"><span class="enhet">cm</span></div>
-            <span class="hint">Hvor «tykk» vesken blir. Dybden hører til bunnen og sidene, derfor står feltet her ved konstruksjonen: ved bunn- og sidepanel (kile) blir bunnen og sidepanelene så dype, og ved hjørneutskjæringer styrer dybden hvor store hjørnefirkantene blir. Ved flat veske (som et handlenett) skjules feltet – en flat veske har ingen dybde.</span>
+            <span class="hint">Hvor «tykk» vesken blir. Bunnen og sidene får dette målet.</span>
           </div>
           <div class="felt" id="radHjorne">
-            <label for="fHjorne">Hjørner (ved hjørneutskjæringer)</label>
+            <label for="fHjorne">Hjørner</label>
             <select id="fHjorne">
               <option value="strek" selected>Bare strek: hjørnene merkes og sys</option>
               <option value="klipp">Klipp ut hjørnefirkantene</option>
             </select>
-            <span class="hint">«Bare strek» (anbefalt): symønsterdelen blir en enkel firkant, og hjørnesømmen er merket med en grønnstiplet firkant i hvert nederste hjørne. Sy side- og bunnsømmen, brett hjørnet så de to sømmene treffer hverandre, og sy langs firkantens indre sider – de danner da én rett linje. «Klipp ut»: de to nederste hjørnefirkantene klippes bort først, som i klassiske symønstre.</span>
+            <span class="hint" id="hintHjorne"></span>
           </div>
           <div class="felt" id="radHjorneStorrelse">
-            <label for="fHjorneStorrelse">Størrelse på hjørnefirkantene</label>
+            <label for="fHjorneStorrelse">Hjørnefirkantenes størrelse (0 = automatisk)</label>
             <div class="maal-boks"><input type="number" id="fHjorneStorrelse" min="0" step="1" value="0"><span class="enhet mm">mm</span></div>
-            <span class="hint">Sidelengden på firkanten i hvert bunnhjørne, målt på klippebiten. 0 = automatisk: halv dybde når hjørnet klippes ut, og halv dybde pluss sømrom når det bare merkes. Begge gir den dybden du har valgt. Firkanten tegnes stiplet i designvinduet når hjørnene bare merkes, og klippes ut når du velger «Klipp ut hjørnefirkantene». Blir målet for stort for vesken, kortes det automatisk ned. Feltet vises bare ved hjørneutskjæringer – firkantene hører ikke til flat veske eller bunn- og sidepanel.</span>
+            <span class="hint">Automatisk størrelse gir den dybden du har valgt. Skriv et eget mål hvis du vil ha større eller mindre hjørner. Blir målet for stort for vesken, kortes det ned.</span>
           </div>
           <div class="felt" id="radAvrundet">
-            <div class="sjeks" style="margin:0"><input type="checkbox" id="fAvrundetOn"><label for="fAvrundetOn">Avrundet hjørner i bunnen</label></div>
-            <span class="hint">Bunnen av for- og baksiden blir rundet i hjørnene. Du velger selv hvor rundt det blir i feltet under – blir radiusen større enn vesken tillater, kortes den automatisk ned. Ved bunn- og sidepanel (kile) blir bunnen lang nok til å følge de runde hjørnene. Sømlinjen følger rundingen, og stivhetsbiter uten sømrom klippes etter sømlinjen. Passer ikke med hjørneutskjæringer – da skjules feltet, for utskjæringene gir bunnen form.</span>
+            <div class="sjeks" style="margin:0"><input type="checkbox" id="fAvrundetOn"><label for="fAvrundetOn">Avrundede hjørner i bunnen</label></div>
+            <span class="hint" id="hintAvrundet"></span>
           </div>
           <div class="felt" id="radAvrundetRadius">
             <label for="fAvrundetRadius">Radius på avrunding</label>
             <div class="maal-boks"><input type="number" id="fAvrundetRadius" min="5" step="1" value="30"><span class="enhet mm">mm</span></div>
-            <span class="hint">Bestemmer selv hvor rundt bunnen blir: skriv radiusen i den målenheten du har valgt øverst, eller trykk på en av hurtigknappene under. Å skrive i feltet (eller trykke på en knapp) skrur på avrundede hjørner hvis de er av.</span>
             <div class="hurtig">
               <button type="button" id="btnRad10">1 cm</button>
               <button type="button" id="btnRad20">2 cm</button>
@@ -736,7 +727,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </div>
           <div class="felt" id="radKileSammenhengende">
             <div class="sjeks" style="margin:0"><input type="checkbox" id="fKileSammenhengende"><label for="fKileSammenhengende">Bunn og sider i én sammenhengende remse</label></div>
-            <span class="hint">Gjelder ved konstruksjon med bunn- og sidepanel (kile): i stedet for én bunn og to sidepaneler klipper du én lang remse som brettes rundt bunnen. Remasas langside sys rundt for- og baksidene, og de to endene inngår i veskens åpning.</span>
+            <span class="hint">Én lang remse brettes rundt bunnen, i stedet for én bunn og to sidepaneler. Langsidene sys til for- og baksiden, og de to endene blir en del av åpningen.</span>
           </div>
         </div>
       </div>
@@ -750,11 +741,12 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
               <option value="middels" selected>Middels (f.eks. bomullslerret) – standard</option>
               <option value="tykt">Tykt (f.eks. kork eller kunstskinn)</option>
             </select>
+            <span class="hint" id="hintStoff"></span>
           </div>
           <div class="felt">
             <label for="fSoemrom">Sømrom</label>
             <div class="maal-boks"><input type="number" id="fSoemrom" min="1" step="0.5"><span class="enhet mm">mm</span></div>
-            <span class="hint">Avstanden fra klippekanten til sømmen. 1 cm passer de fleste. Sømrommet ligger utenfor de ferdige målene, så vesken holder størrelsen uansett sømrom – klippebitene blir bare større. Sømtypen setter et anbefalt sømrom automatisk.</span>
+            <span class="hint">Avstanden fra klippekanten til sømmen. Sømrommet ligger utenfor de ferdige målene, så vesken blir like stor uansett. Når du bytter sømtype, setter appen et anbefalt sømrom.</span>
             <div class="hurtig">
               <button type="button" id="btnSoem7">0,7 cm</button>
               <button type="button" id="btnSoem10" class="aktiv">1 cm</button>
@@ -768,41 +760,14 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
               <option value="innbrettet">Innbrettet kant – brettes inn to ganger</option>
               <option value="flatfell">Flatfellsøm (engelsk søm) – ekstra sterke sømmer</option>
             </select>
-            <span class="hint">Vanlig: sy langs den stiplede sømlinjen. Fransk søm: sy først langs den korte stiplete linjen midt i sømrommet, brett stoffet, og sy langs sømlinjen – rå kanter blir helt inne. Innbrettet kant: brett kanten inn til den stiplede linjen, brett en gang til, og sy langs sømlinjen. Flatfellsøm: sy først rett mot rett langs den korte stiplete linjen midt i sømrommet, brett det ene sømrommet rundt det andre, og stikk flat fra retten – ekstra slitesterkt; best med minst 1,5 cm sømrom. Sømtypen setter et anbefalt sømrom automatisk: vanlig og innbrettet kant 1 cm, fransk søm og flatfellsøm 1,5 cm.</span>
+            <span class="hint" id="hintSoemtype"></span>
           </div>
         </div>
-      <details class="brett-boks" id="grpSoemguide">
-        <summary>Sømguide: valgene forklart</summary>
-        <p class="brett-forklaring">Guiden forklarer valgene du faktisk har i appen. Mer generelt sømfagstoff (stikning, bise­søm, salsøm og mer) ligger i Hjelp-knappen øverst.</p>
-        <h4>Sømtype (Trinn 1)</h4>
-        <ul>
-          <li><b>Vanlig søm:</b> enklest og passer til det meste. Sy langs den stiplede sømlinjen, med lang sting (se stofftips under), slik at tråden ikke perforerer kraftig stoff.</li>
-          <li><b>Fransk søm:</b> rå kantene kapsles helt inn i en dobbel søm. Best til uforede vesker i tynn bomull eller lin. Sy først langs den korte stiplete linjen midt i sømrommet, vend, og sy langs sømlinjen. Trenger minst 1,2 cm sømrom.</li>
-          <li><b>Innbrettet kant:</b> kanten brettes inn til den ekstra linjen, brettes en gang til og sys – ingen vrending av vesken. Best til tykt stoff, voksduk og skinn. Trenger minst 1 cm sømrom.</li>
-          <li><b>Flatfellsøm (engelsk søm):</b> det ene sømrommet brettes rundt det andre og stikkes flatt fra retten. Ekstra slitesterk – den klassiske sømmen på dongerivesker og ryggsekker. Sy først langs den korte stiplete linjen midt i sømrommet, brett, og stikk langs sømlinjen. Trenger minst 1,5 cm sømrom.</li>
-        </ul>
-        <p id="soemStoffTips" class="brett-forklaring"></p>
-        <h4>Hank og stropper (Trinn 2)</h4>
-        <ul>
-          <li><b>Hanke</b> bæres i hånden; <b>skulderstropp</b> (ca. 70 cm) går over skulderen; <b>justerbar stropp</b> med spenne gir 110–130 cm crossbody-lengde; <b>håndleddsrem</b> er en kort rem som bare går rundt håndleddet – vanlig på lommebøker og småvesker.</li>
-          <li>Teknikker: <b>brett på midten</b> er enklest (to lag). <b>Brett to ganger</b> gjemmer alle rå kanter – best i tykt stoff. <b>Rør og vend</b> gir den rundeste hanken. <b>Brett inn sømrommet og sy fra retten</b> sys flatt med synlig stikning – kraftig, og finest på skinn og kork.</li>
-          <li>Der hankene sys fast: en firkant med kryss inni (bokssøm) fordeler vekten, slik at stoffet ikke revner.</li>
-        </ul>
-        <h4>Lukning og festing (Trinn 2)</h4>
-        <ul>
-          <li><b>Glidelås</b> lukker helt og holder innholdet trygt. <b>Trykknapp</b> er raskest å åpne. <b>Velcrobånd</b> holder godt og justeres. <b>Knapp med løkke</b> er penest – løkken syes fast på motstykket. <b>Snor</b> er sydd fast: en liten stoffhank nederst på klaffen, eller en snorhemm (brettet kanalkant) uten klaff – snoren trekkes gjennom og knyttes.</li>
-          <li>De samme lukkevalgene gjelder lommene: en lomme uten lukking er raskest å bruke, glidelås stenger helt, og trykknapp, velcrobånd eller knapp holder innholdet på plass.</li>
-          <li><b>Løs lomme:</b> hankelokker tar lommen av og på uten å sy i veskekroppen; trykknapper, velcrobånd og vanlige knapper sitter fastere.</li>
-          <li>Med klaff legger lukkingen seg på klaffen og forsiden – appen merker begge steder på arket. Klaffen kan ha rett, avrundet, spiss eller skrå form, og det samme gjelder klaffene på lommene – også innerlommen kan få klaff.</li>
-        </ul>
-      </details>
         <div class="sjeks">
           <input type="checkbox" id="fBrett">
           <label for="fBrett">Klipp mot brett (halve symønsterdeler)</label>
         </div>
-        <details class="veiledning"><summary>Forklaring</summary>
-        <span class="hint" style="display:block;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin-top:2px">Stoffet legges i dobbelt lag med symønsteret på brettekanten. Da blir vesken helt lik på begge sider, og du sparer papir.</span>
-        </details>
+        <p class="hint">Stoffet legges i dobbelt lag med symønsteret på brettekanten. Da blir vesken helt lik på begge sider, og du sparer papir.</p>
       </div>
       </div>
     </section>
@@ -826,16 +791,15 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <option value="justerbar">Justerbar stropp (med spenne)</option>
             <option value="handledd">Håndleddsrem (rundt håndleddet)</option>
           </select>
-          <span class="hint">Hanke: to like hanker sys fast i toppen. Skulderstropp: én lang rem over skulderen – ca. 70 cm passer de fleste. Justerbar stropp: én rem med spenne; merket på arket viser hvor spennen skal sitte – 110–130 cm gir crossbody-lengde. Håndleddsrem: en kort rem som bare går rundt håndleddet – vanlig på lommebøker og småvesker. Juster lengden i feltet under.</span>
+          <span class="hint" id="hintHankType"></span>
         </div>
         <div class="felt">
           <label for="fHankLengde">Hanklengde (over ryggen)</label>
           <div class="maal-boks"><input type="number" id="fHankLengde" min="5" step="0.5"><span class="enhet">cm</span></div>
         </div>
         <div class="felt">
-          <label for="fHankBredde">Hankbredde</label>
+          <label for="fHankBredde">Hankbredde (ferdig mål)</label>
           <div class="maal-boks"><input type="number" id="fHankBredde" min="1" step="0.5"><span class="enhet">cm</span></div>
-          <span class="hint">Ferdig bredde på håndtaket.</span>
         </div>
         <div class="felt">
           <label for="fHankTeknikk">Hank-teknikk</label>
@@ -845,7 +809,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <option value="ror">Sy som rør og vend (med sømrom)</option>
             <option value="innbrett">Brett inn sømrommet og sy fra retten</option>
           </select>
-          <span class="hint">«Brett på midten»: stripen brettes i to og sys langs den åpne kanten – enklest. «Brett to ganger»: kantene brettes mot midten før halvbretting; arket tegner tre brettelinjer, og ingen rå kanter synes – finest til tykt stoff. «Sy som rør og vend»: stripen brettes, sys med sømrom langs åpningen og vendes rett side ut – rundest hank, rå kanter helt skjult. «Brett inn sømrommet og sy fra retten»: de to langkantene brettes inn til de to brettelinjene på arket, og stripen sys flatt fra retten med synlig stikning langs kanten – kraftig hank uten rå kanter, fint til skinn og kork.</span>
+          <span class="hint" id="hintHankTeknikk"></span>
         </div>
       </div>
       </div>
@@ -861,7 +825,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <option value="knapp">Knapp med løkke</option>
           <option value="snor">Snor (sydd snorhank)</option>
         </select>
-        <span class="hint" id="hintLukning">Velg hvordan vesken skal lukkes. Uten klaff markeres lukkingen på for- og baksiden; glidelåsen plasseres der du velger under. Med klaff lukker klaffen seg over forsiden, og merket på klaffen viser lukkingen. Snor betyr sydde snorhenker og en snorhemm (kanal) å trekke snoren gjennom.</span>
+        <span class="hint" id="hintLukning"></span>
       </div>
       <div class="felt" id="radLukningPlass">
         <label for="fLukningPlass">Glidelåsens plassering</label>
@@ -869,12 +833,11 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <option value="topp" selected>I toppkanten (veskens åpning)</option>
           <option value="flyttbar">Flyttbar – skies ned til åpningen</option>
         </select>
-        <span class="hint">Glidelåsen sys alltid i en åpning. Standard er toppkanten (veskens åpning). På små ting som lommebok og penal kan du i stedet velge «Flyttbar» og skyve glidelåsen ned til der åpningen sitter – merket på for- og baksiden viser hvor den skal sys.</span>
+        <span class="hint" id="hintLukningPlass"></span>
       </div>
       <div class="felt" id="radLukningSkyv">
         <label for="fLukningSkyv">Skyv glidelåsen ned: <span class="slider-verdi" id="lukningSkyvVerdi">0 mm under toppkanten</span></label>
         <input type="range" id="fLukningSkyv" min="0" max="300" step="5" value="0">
-        <span class="hint">Skyveren flytter glidelåsen ned fra toppkanten og til der åpningen sitter. Merket på for- og baksiden følger med, og glidelåsen blir alltid stående minst 15 mm over bunnen.</span>
       </div>
       <div class="sjeks">
         <input type="checkbox" id="fKlaffOn">
@@ -883,7 +846,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
       <div class="felt" id="radKlaffHoyde">
         <label for="fKlaffHoyde">Klaffens høyde (ferdig mål)</label>
         <div class="maal-boks"><input type="number" id="fKlaffHoyde" min="3" step="0.5"><span class="enhet">cm</span></div>
-        <span class="hint">Klaffen sys fast i topp-sømmen på baksiden og ligger over forsiden. Klaffen trenger en lukking (trykknapp, velcro, knapp eller snor) – appen minner om det.</span>
+        <span class="hint">Klaffen sys fast i topp-sømmen på baksiden og ligger over forsiden. Den lukkes med det du velger under «Lukning».</span>
       </div>
       <div class="felt" id="radKlaffForm">
         <label for="fKlaffForm">Klaffens form</label>
@@ -893,22 +856,19 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <option value="spiss">Spiss (V-form)</option>
           <option value="skraa">Skrå nederkant</option>
         </select>
-        <span class="hint">Velg om klaffen skal ha rett, avrundet, spiss eller skrå nederkant – formen tegnes på klaffebiten på arket.</span>
       </div>
-      <div class="sjeks" id="radKlaffEttStykke">
-        <input type="checkbox" id="fKlaffEttStykke">
-        <label for="fKlaffEttStykke">Klaff, bakside og forside i ETT stykke (klipp 2)</label>
-        <span class="hint">Lommebok-måten: klaffen henger sammen med baksiden, og baksiden med forsiden – alt klippes som én lang remse, to like stykker. Sy sidene og bunnen, snu rett vei gjennom åpningen ved klaffens feste, brett – og fest lukkingen mellom klaffens frie kant og forsiden. Det ene stykket kan være fôret. Virker med alle klaffformer og lukkinger (knapp, trykknapp, velcro, snor) på flat veske.</span>
+      <div class="felt" id="radKlaffEttStykke">
+        <div class="sjeks" style="margin:0"><input type="checkbox" id="fKlaffEttStykke"><label for="fKlaffEttStykke">Klaff, bakside og forside i ETT stykke (klipp 2)</label></div>
+        <span class="hint">Lommebok-måten: alt klippes som én lang remse, to like stykker. Det ene stykket kan være fôret. Sy sidene og bunnen, vend gjennom åpningen ved klaffen, og brett. Lommer klippes som egne biter, og du velger selv hvor de sys på.</span>
       </div>
       <div class="felt" id="radKlaffAvr">
-        <label for="fKlaffAvr">Klaffens avrunding: <span class="slider-verdi" id="KlaffAvrVerdi">automatisk</span></label>
+        <label for="fKlaffAvr">Klaffens avrunding: <span class="slider-verdi" id="klaffAvrVerdi">automatisk</span></label>
         <input type="range" id="fKlaffAvr" min="0" max="60" step="1" value="0">
         <div class="sjeks"><input type="checkbox" id="fKlaffSym" checked><label for="fKlaffSym">Symmetrisk – begge hjørner like</label></div>
         <div id="radKlaffAvrH">
-          <label for="fKlaffAvrH">Avrunding i høyre hjørne: <span class="slider-verdi" id="KlaffAvrHVerdi">rett hjørne</span></label>
+          <label for="fKlaffAvrH">Avrunding i høyre hjørne: <span class="slider-verdi" id="klaffAvrHVerdi">rett hjørne</span></label>
           <input type="range" id="fKlaffAvrH" min="0" max="60" step="1" value="0">
         </div>
-        <span class="hint">Dra i skyveren for å velge hvor mye klaffens nedre hjørner skal rundes: 0 = automatisk (omtrent en tredjedel av klaffens bredde). Symmetrisk gir like hjørner; tar du av krysset, kan høyre hjørne rundes for seg – 0 = rett hjørne. Blir avrundingen større enn klaffen, kortes den automatisk ned. Skyverne vises bare når klaffen er avrundet.</span>
       </div>
       </div>
       <div class="gruppe">
@@ -918,6 +878,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <label for="fInnerOn">Innerlomme (inne i vesken)</label>
       </div>
       <div class="rute" id="ruteInner">
+        <div class="felt hel"><span class="hint" id="hintInner"></span></div>
         <div class="felt">
           <label for="fInnerB">Innerlomme: bredde (ferdig mål)</label>
           <div class="maal-boks"><input type="number" id="fInnerB" min="5" step="0.5"><span class="enhet">cm</span></div>
@@ -936,28 +897,25 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <option value="knapp">Knapp</option>
             <option value="snor">Snor (sydd snorhank)</option>
           </select>
-          <span class="hint">En lomme er ikke automatisk en glidelåslomme: velg selv hvordan den skal lukkes. Merket på baksiden viser valgt lukking. Lommen bør være mindre enn baksidepanelet – appen advarer hvis den blir for stor.</span>
         </div>
         <div class="felt">
           <label for="fInnerSkyv">Skyv til siden: <span class="slider-verdi" id="InnerSkyvVerdi">midt på</span></label>
           <input type="range" id="fInnerSkyv" min="-25" max="25" step="0.5" value="0">
-          <span class="hint">0 = midt på baksiden (lommen starter i sentrum). Pluss flytter lommen mot høyre, minus mot venstre.</span>
         </div>
         <div class="felt">
           <label for="fInnerOppNed">Skyv opp/ned: <span class="slider-verdi" id="InnerOppNedVerdi">midt på</span></label>
           <input type="range" id="fInnerOppNed" min="-20" max="20" step="0.5" value="0">
-          <span class="hint">0 = midt på (lommen starter i sentrum). Pluss flytter lommen ned mot bunnen, minus opp mot åpningen.</span>
         </div>
         <div class="felt">
-          <label for="fInnerRadius">Avrundede hjørner nederst</label>
+          <label for="fInnerRadius">Avrundede hjørner nederst (0 = rette)</label>
           <div class="maal-boks"><input type="number" id="fInnerRadius" min="0" step="5" value="0"><span class="enhet mm">mm</span></div>
-          <span class="hint">0 = rette hjørner. De to nederste hjørnene på innerlommen rundes av – både på klippebiten og merket på baksiden.</span>
         </div>
         <div class="sjeks">
           <input type="checkbox" id="fInnerKlaffOn">
           <label for="fInnerKlaffOn">Klaff (flapp) over innerlommen</label>
         </div>
         <div class="rute" id="ruteInnerKlaff">
+        <div class="felt hel"><span class="hint">Klaffen sys fast over lommeåpningen inne i vesken. Det klippes to like biter, som sys sammen.</span></div>
           <div class="felt">
             <label for="fInnerKlaffH">Klaffens høyde (ferdig mål)</label>
             <div class="maal-boks"><input type="number" id="fInnerKlaffH" min="2" step="0.5" value="6"><span class="enhet">cm</span></div>
@@ -979,7 +937,6 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
               <label for="fInnerKlaffAvrH">Avrunding i høyre hjørne: <span class="slider-verdi" id="innerKlaffAvrHVerdi">rett hjørne</span></label>
               <input type="range" id="fInnerKlaffAvrH" min="0" max="60" step="1" value="0">
             </div>
-            <span class="hint">Dra i skyveren for å velge hvor mye klaffens nedre hjørner skal rundes: 0 = automatisk (omtrent en tredjedel av klaffens bredde). Symmetrisk gir like hjørner – samme virkemåte som de andre klaffene.</span>
           </div>
           <div class="felt">
             <label for="fInnerKlaffLukking">Klaffens lukking</label>
@@ -990,7 +947,6 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
               <option value="knapp">Knapp</option>
               <option value="snor">Snor (sydd snorhank)</option>
             </select>
-            <span class="hint">Innerlommen kan også få klaff: det klippes to like klaffebiter (én til hver side av vesken), med valgt form og lukking.</span>
           </div>
         </div>
       </div>
@@ -999,6 +955,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <label for="fTelefonOn">Telefonlomme (innvendig)</label>
       </div>
       <div class="rute" id="ruteTelefon">
+        <div class="felt hel"><span class="hint" id="hintTelefon"></span></div>
         <div class="felt">
           <label for="fTelefonB">Telefonlomme: bredde (ferdig mål)</label>
           <div class="maal-boks"><input type="number" id="fTelefonB" min="4" step="0.5"><span class="enhet">cm</span></div>
@@ -1008,17 +965,12 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <div class="maal-boks"><input type="number" id="fTelefonH" min="6" step="0.5"><span class="enhet">cm</span></div>
         </div>
         <div class="felt">
-          <span class="hint">En smal, stående lomme til mobiltelefonen, sys inni vesken på baksiden (på fôr-baksiden når fôret er på). Ligger innerlommen ved siden av, flyttes telefonlommen til høyre for den.</span>
-        </div>
-        <div class="felt">
           <label for="fTelefonSkyv">Skyv til siden: <span class="slider-verdi" id="TelefonSkyvVerdi">midt på</span></label>
           <input type="range" id="fTelefonSkyv" min="-25" max="25" step="0.5" value="0">
-          <span class="hint">0 = midt på baksiden (lommen starter i sentrum, og flytter seg automatisk til siden hvis innerlommen er på). Pluss mot høyre, minus mot venstre.</span>
         </div>
         <div class="felt">
           <label for="fTelefonOppNed">Skyv opp/ned: <span class="slider-verdi" id="TelefonOppNedVerdi">midt på</span></label>
           <input type="range" id="fTelefonOppNed" min="-20" max="20" step="0.5" value="0">
-          <span class="hint">0 = midt på baksiden (lommen starter i sentrum). Pluss ned mot bunnen, minus opp mot åpningen.</span>
         </div>
       </div>
       <div class="sjeks">
@@ -1026,6 +978,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <label for="fNokkelOn">Nøkkelstropp (innvendig)</label>
       </div>
       <div class="rute" id="ruteNokkel">
+        <div class="felt hel"><span class="hint" id="hintNokkel">En smal stripe som sys fast øverst i vesken, med en nøkkelring i enden. Merket på baksiden viser hvor den festes.</span></div>
         <div class="felt">
           <label for="fNokkelL">Nøkkelstropp: lengde (ferdig mål)</label>
           <div class="maal-boks"><input type="number" id="fNokkelL" min="5" step="0.5"><span class="enhet">cm</span></div>
@@ -1035,12 +988,8 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <div class="maal-boks"><input type="number" id="fNokkelB" min="1.5" step="0.5"><span class="enhet">cm</span></div>
         </div>
         <div class="felt">
-          <span class="hint">En smal stripe som sys fast øverst i vesken (nøklene festes i en nøkkelring på enden, så de aldri blir borte i bunnen). Merket på baksiden viser hvor stripen skal festes.</span>
-        </div>
-        <div class="felt">
           <label for="fNokkelSkyv">Skyv til siden: <span class="slider-verdi" id="NokkelSkyvVerdi">midt på</span></label>
           <input type="range" id="fNokkelSkyv" min="-25" max="25" step="0.5" value="0">
-          <span class="hint">0 = standardplassen (oppe i høyre hjørne). Pluss mot høyre, minus mot venstre.</span>
         </div>
       </div>
       </div>
@@ -1051,6 +1000,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <label for="fYterOn">Påsatt lomme (utenpå forsiden)</label>
       </div>
       <div class="rute" id="ruteYter">
+        <div class="felt hel"><span class="hint" id="hintYter"></span></div>
         <div class="felt">
           <label for="fYterB">Påsatt lomme: bredde (ferdig mål)</label>
           <div class="maal-boks"><input type="number" id="fYterB" min="5" step="0.5"><span class="enhet">cm</span></div>
@@ -1060,9 +1010,8 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <div class="maal-boks"><input type="number" id="fYterH" min="5" step="0.5"><span class="enhet">cm</span></div>
         </div>
         <div class="felt">
-          <label for="fYterMonn">Brettemonn øverst</label>
+          <label for="fYterMonn">Brettemonn øverst (brettes bak)</label>
           <div class="maal-boks"><input type="number" id="fYterMonn" min="5" step="1" value="25"><span class="enhet mm">mm</span></div>
-          <span class="hint">Lommedelen klippes med ekstra stoff øverst som brettes bak og sys fast i toppen. De tre andre kantene sys langs plasseringsmerket på forsiden.</span>
         </div>
         <div class="felt">
           <label for="fYterLukking">Lukking</label>
@@ -1074,28 +1023,25 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <option value="knapp">Knapp</option>
             <option value="snor">Snor (sydd snorhank)</option>
           </select>
-          <span class="hint">Velg hvordan yterlommen skal lukkes – merket på forsiden viser valget.</span>
         </div>
         <div class="felt">
           <label for="fYterSkyv">Skyv til siden: <span class="slider-verdi" id="YterSkyvVerdi">midt på</span></label>
           <input type="range" id="fYterSkyv" min="-25" max="25" step="0.5" value="0">
-          <span class="hint">0 = midt på forsiden (lommen starter i sentrum). Pluss mot høyre, minus mot venstre.</span>
         </div>
         <div class="felt">
           <label for="fYterOppNed">Skyv opp/ned: <span class="slider-verdi" id="YterOppNedVerdi">midt på</span></label>
           <input type="range" id="fYterOppNed" min="-20" max="20" step="0.5" value="0">
-          <span class="hint">0 = midt på forsiden (lommen starter i sentrum). Pluss ned mot bunnen, minus opp mot åpningen.</span>
         </div>
         <div class="felt">
-          <label for="fYterRadius">Avrundede hjørner nederst</label>
+          <label for="fYterRadius">Avrundede hjørner nederst (0 = rette)</label>
           <div class="maal-boks"><input type="number" id="fYterRadius" min="0" step="5" value="0"><span class="enhet mm">mm</span></div>
-          <span class="hint">0 = rette hjørner. De to nederste hjørnene på den påsatte lommen rundes av – både på klippebiten og merket på forsiden.</span>
         </div>
         <div class="sjeks">
           <input type="checkbox" id="fYterKlaffOn">
           <label for="fYterKlaffOn">Klaff over lommeåpningen</label>
         </div>
         <div class="rute" id="ruteYterKlaff">
+        <div class="felt hel"><span class="hint">Klaffen klippes som egen bit, sys fast over lommen og legger seg over åpningen.</span></div>
           <div class="felt">
             <label for="fYterKlaffH">Klaffens høyde (ferdig mål)</label>
             <div class="maal-boks"><input type="number" id="fYterKlaffH" min="2" step="0.5" value="6"><span class="enhet">cm</span></div>
@@ -1117,7 +1063,6 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
               <label for="fYterKlaffAvrH">Avrunding i høyre hjørne: <span class="slider-verdi" id="yterKlaffAvrHVerdi">rett hjørne</span></label>
               <input type="range" id="fYterKlaffAvrH" min="0" max="60" step="1" value="0">
             </div>
-            <span class="hint">Dra i skyveren for å velge hvor mye klaffens nedre hjørner skal rundes: 0 = automatisk (omtrent en tredjedel av klaffens bredde). Symmetrisk gir like hjørner – samme virkemåte som de andre klaffene.</span>
           </div>
           <div class="felt">
             <label for="fYterKlaffLukking">Klaffens lukking</label>
@@ -1128,7 +1073,6 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
               <option value="knapp">Knapp med løkke</option>
               <option value="snor">Snor (sydd snorhank)</option>
             </select>
-            <span class="hint">Klaffen klippes som egen bit, sys fast i lommens overkant og legger seg over åpningen – alt merkes på arket.</span>
           </div>
         </div>
       </div>
@@ -1137,6 +1081,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <label for="fFlaskeOn">Flaskelomme (utvendig, drikke)</label>
       </div>
       <div class="rute" id="ruteFlaske">
+        <div class="felt hel"><span class="hint" id="hintFlaske"></span></div>
         <div class="felt">
           <label for="fFlaskeB">Flaskelomme: bredde (ferdig mål)</label>
           <div class="maal-boks"><input type="number" id="fFlaskeB" min="5" step="0.5"><span class="enhet">cm</span></div>
@@ -1146,32 +1091,27 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <div class="maal-boks"><input type="number" id="fFlaskeH" min="8" step="0.5"><span class="enhet">cm</span></div>
         </div>
         <div class="felt">
-          <span class="hint">En dyp lomme utenpå forsiden, til drikkeflaske eller kaffekop. Plasseres midt på forsiden – bruk «Skyv opp/ned» hvis du vil ha den lavere.</span>
-        </div>
-        <div class="felt">
           <label for="fFlaskeSkyv">Skyv til siden: <span class="slider-verdi" id="FlaskeSkyvVerdi">midt på</span></label>
           <input type="range" id="fFlaskeSkyv" min="-25" max="25" step="0.5" value="0">
-          <span class="hint">0 = midt på. Pluss mot høyre, minus mot venstre.</span>
         </div>
         <div class="felt">
           <label for="fFlaskeOppNed">Skyv opp/ned: <span class="slider-verdi" id="FlaskeOppNedVerdi">midt på</span></label>
           <input type="range" id="fFlaskeOppNed" min="-20" max="20" step="0.5" value="0">
-          <span class="hint">0 = midt på. Pluss ned mot bunnen, minus opp mot åpningen.</span>
         </div>
         <div class="felt">
-          <label for="fFlaskeRadius">Avrundede hjørner nederst</label>
+          <label for="fFlaskeRadius">Avrundede hjørner nederst (0 = rette)</label>
           <div class="maal-boks"><input type="number" id="fFlaskeRadius" min="0" step="5" value="0"><span class="enhet mm">mm</span></div>
-          <span class="hint">0 = rette hjørner. De to nederste hjørnene på flaskelommen rundes av – både på klippebiten og merket på forsiden.</span>
         </div>
       </div>
       </div>
       <div class="gruppe">
-        <h3 class="gruppe-tittel">Lommer i sømmen og løse lommer</h3>
-      <div class="sjeks">
+        <h3 class="gruppe-tittel">Andre lommer</h3>
+      <div class="sjeks" id="radSideoem">
         <input type="checkbox" id="fSideoemOn">
         <label for="fSideoemOn">Sidesømslomme (i sidesømmen)</label>
       </div>
       <div class="rute" id="ruteSideoem">
+        <div class="felt hel"><span class="hint" id="hintSideoem">To lommeposer sys inn i sidesømmene, så for- og innsiden forblir fri. Merket på sidepanelet viser hvor åpningen skal sitte.</span></div>
         <div class="felt">
           <label for="fSideoemB">Sidesømslomme: bredde (ferdig mål)</label>
           <div class="maal-boks"><input type="number" id="fSideoemB" min="5" step="0.5"><span class="enhet">cm</span></div>
@@ -1180,15 +1120,13 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <label for="fSideoemH">Sidesømslomme: høyde (ferdig mål)</label>
           <div class="maal-boks"><input type="number" id="fSideoemH" min="6" step="0.5"><span class="enhet">cm</span></div>
         </div>
-        <div class="felt">
-          <span class="hint">En lomme som sys inn i sidesømmen, slik at du får lommeplass uten å dekke forsiden eller innsiden. Krever konstruksjonen «kile» (bunn- og sidepanel) – appen sier ifra hvis du har en annen konstruksjon. To lommeposer klippes, og merket på sidepanelet viser hvor åpningen skal sitte.</span>
-        </div>
       </div>
       <div class="sjeks">
         <input type="checkbox" id="fLosOn">
         <label for="fLosOn">Løs lomme (kan tas av og på)</label>
       </div>
       <div class="rute" id="ruteLos">
+        <div class="felt hel"><span class="hint" id="hintLos"></span></div>
         <div class="felt">
           <label for="fLosB">Løs lomme: bredde (ferdig mål)</label>
           <div class="maal-boks"><input type="number" id="fLosB" min="5" step="0.5"><span class="enhet">cm</span></div>
@@ -1205,23 +1143,21 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <option value="velcro">Velcrobånd</option>
             <option value="knapp">Vanlige knapper</option>
           </select>
-          <span class="hint">En lomme du kan ta av og på: den henger enten i lokker rundt hankene, eller festes med trykknapper, velcrobånd eller vanlige knapper. Alt markeres på arket – både på lommen og der den skal sitte på forsiden.</span>
         </div>
         <div class="felt">
           <label for="fLosSkyv">Skyv til siden: <span class="slider-verdi" id="LosSkyvVerdi">midt på</span></label>
           <input type="range" id="fLosSkyv" min="-25" max="25" step="0.5" value="0">
-          <span class="hint">0 = midt på forsiden (merket starter i sentrum). Pluss mot høyre, minus mot venstre.</span>
         </div>
         <div class="felt">
-          <label for="fLosRadius">Avrundede hjørner nederst</label>
+          <label for="fLosRadius">Avrundede hjørner nederst (0 = rette)</label>
           <div class="maal-boks"><input type="number" id="fLosRadius" min="0" step="5" value="0"><span class="enhet mm">mm</span></div>
-          <span class="hint">0 = rette hjørner. De to nederste hjørnene på den løse lommen rundes av – både på klippebiten og merket på forsiden.</span>
         </div>
         <div class="sjeks">
           <input type="checkbox" id="fLosKlaffOn">
           <label for="fLosKlaffOn">Klaff over lommeåpningen</label>
         </div>
         <div class="rute" id="ruteLosKlaff">
+        <div class="felt hel"><span class="hint">Klaffen klippes som egen bit, sys fast i lommens overkant og legger seg over åpningen.</span></div>
           <div class="felt">
             <label for="fLosKlaffH">Klaffens høyde (ferdig mål)</label>
             <div class="maal-boks"><input type="number" id="fLosKlaffH" min="2" step="0.5" value="6"><span class="enhet">cm</span></div>
@@ -1243,7 +1179,6 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
               <label for="fLosKlaffAvrH">Avrunding i høyre hjørne: <span class="slider-verdi" id="losKlaffAvrHVerdi">rett hjørne</span></label>
               <input type="range" id="fLosKlaffAvrH" min="0" max="60" step="1" value="0">
             </div>
-            <span class="hint">Dra i skyveren for å velge hvor mye klaffens nedre hjørner skal rundes: 0 = automatisk (omtrent en tredjedel av klaffens bredde). Symmetrisk gir like hjørner – samme virkemåte som de andre klaffene.</span>
           </div>
           <div class="felt">
             <label for="fLosKlaffLukking">Klaffens lukking</label>
@@ -1254,12 +1189,11 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
               <option value="knapp">Knapp med løkke</option>
               <option value="snor">Snor (sydd snorhank)</option>
             </select>
-            <span class="hint">Klaffen klippes som egen bit og sys fast i lommens overkant – festes med det du velger her.</span>
           </div>
         </div>
       </div>
       </div>
-      <div class="gruppe">
+      <div class="gruppe" id="ruteDekor">
         <h3 class="gruppe-tittel">Dekorasjonsfelt (trygg sone)</h3>
       <div class="sjeks">
         <input type="checkbox" id="fDekorOn">
@@ -1271,41 +1205,38 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
       </div>
       <div class="sjeks" id="radDekorPaaLommer">
         <input type="checkbox" id="fDekorPaaLommer">
-        <label for="fDekorPaaLommer">Dekorasjonsfelt også på lommene (yterlomme og løs lomme)</label>
+        <label for="fDekorPaaLommer">Dekorasjonsfelt også på lommene (påsatt og løs lomme)</label>
       </div>
       <div class="felt" id="radDekorMargin">
         <label for="fDekorMargin">Indre sikkerhetsmargin</label>
         <div class="maal-boks"><input type="number" id="fDekorMargin" min="5" step="1" value="15"><span class="enhet mm">mm</span></div>
       </div>
-      <details class="veiledning"><summary>Forklaring</summary>
-      <span class="hint" id="hintDekor" style="display:block;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin-top:2px">Et avmerket felt der du trygt kan brodere, trykke eller sette på applikasjon. Feltet holder automatisk avstand til sømmer og bunn.</span>
-      </details>
+      <p class="hint" id="hintDekor">Et avmerket felt der du trygt kan brodere, trykke eller sette på applikasjon. Det holder avstand til sømmer og bunn.</p>
       </div>
       <div class="gruppe" id="ruteStivhet">
         <h3 class="gruppe-tittel">Stivhet og vattering</h3>
-      <div class="felt">
+      <p class="hint" id="hintStivhet"></p>
+      <div class="sjeks" id="radStivForside"><input type="checkbox" id="fStivForside"><label for="fStivForside">Forside</label></div>
+      <div class="sjeks" id="radStivBakside"><input type="checkbox" id="fStivBakside"><label for="fStivBakside">Bakside</label></div>
+      <div class="sjeks" id="radStivKlaff"><input type="checkbox" id="fStivKlaff"><label for="fStivKlaff">Veskeklaff</label></div>
+      <div class="sjeks" id="radStivHank"><input type="checkbox" id="fStivHank"><label for="fStivHank">Hank</label></div>
+      <div class="sjeks" id="radStivYter"><input type="checkbox" id="fStivYter"><label for="fStivYter">Påsatt lomme</label></div>
+      <div class="sjeks" id="radStivLos"><input type="checkbox" id="fStivLos"><label for="fStivLos">Løs lomme</label></div>
+      <div class="sjeks" id="radStivInner"><input type="checkbox" id="fStivInner"><label for="fStivInner">Innerlomme</label></div>
+      <div class="felt" id="radStivhetType">
         <label for="fStivhetType">Type stivhet</label>
         <select id="fStivhetType">
           <option value="stabilisator" selected>Stabilisator (fast, holder formen)</option>
           <option value="vattering">Vattering (myk og lun)</option>
         </select>
-        <span class="hint" id="hintStivhet">Kryss av delene som skal ha stivhet: appen legger til egne klippebiter, merket med hva de er til. Stabilisator sys fast i sømrommet; vattering legges mot hovedstoffet og sys fast med lange sting.</span>
       </div>
-      <div class="felt">
+      <div class="felt" id="radStivhetSoem">
         <label for="fStivhetSoem">Stivhetsbitene klippes</label>
         <select id="fStivhetSoem">
           <option value="med" selected>Med sømrom (sys med i sømmen)</option>
           <option value="uten">Uten sømrom (klippes til sømlinjen)</option>
         </select>
-        <span class="hint" id="hintStivSoem">Stabilisator og vattering er et eget materiale og trenger ikke ligge i sømmen: med «Uten sømrom» klippes bitene nøyaktig til sømlinjen, og du fester dem innenfor, slik at sømmen sys i hovedstoffet alene. Formen følger sømlinjen, også rund runde hjørner.</span>
       </div>
-      <div class="sjeks"><input type="checkbox" id="fStivForside"><label for="fStivForside">Forside</label></div>
-      <div class="sjeks"><input type="checkbox" id="fStivBakside"><label for="fStivBakside">Bakside</label></div>
-      <div class="sjeks"><input type="checkbox" id="fStivKlaff"><label for="fStivKlaff">Veskeklaff</label></div>
-      <div class="sjeks"><input type="checkbox" id="fStivHank"><label for="fStivHank">Hank</label></div>
-      <div class="sjeks"><input type="checkbox" id="fStivYter"><label for="fStivYter">Påsatt lomme</label></div>
-      <div class="sjeks"><input type="checkbox" id="fStivLos"><label for="fStivLos">Løs lomme</label></div>
-      <div class="sjeks"><input type="checkbox" id="fStivInner"><label for="fStivInner">Innerlomme</label></div>
       </div>
       <div class="gruppe" id="ruteFor" style="margin-bottom:0">
         <h3 class="gruppe-tittel">Fôr (foringsstoff)</h3>
@@ -1313,16 +1244,12 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <input type="checkbox" id="fForOn">
         <label for="fForOn">Fôr til for- og bakside</label>
       </div>
-      <details class="veiledning"><summary>Forklaring</summary>
-      <span class="hint" id="hintFoer" style="display:block;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin-top:2px">Forsiden og baksiden klippes én gang til i fôrstoff (samme form, klipp 1 gang hver). Innerlommen tegnes på fôr-baksiden når fôret er på, og fôrforbruket står som eget punkt i stoffberegningen.</span>
-      </details>
+      <p class="hint" id="hintFoer">For- og baksiden klippes én gang til i fôrstoff. Innvendige lommer merkes da på fôret.</p>
       </div>
       <details class="brett-boks" id="grpDelNavn">
         <summary>Navn på symønsterdelene (valgfritt)</summary>
         <div id="delNavnBoks" class="rute"></div>
-        <details class="veiledning"><summary>Forklaring</summary>
-        <span class="hint" style="display:block;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin-top:2px">Gi delene egne navn – de skrives på symønsterarket og i oversikten, sammen med prosjektets navn. Tomt felt: standardnavnet brukes. Avkryssningen ved siden av skrur delen av: den forsvinner da fra symønsterarket, kartet og papir- og stoffanslaget – praktisk når du bare skal klippe én del på nytt. Du kan skru den på igjen når du vil.</span>
-        </details>
+        <p class="hint">Navnet står på arket. Tomt felt gir standardnavnet. Fjern krysset foran en del for å utelate den fra arket og stoffanslaget.</p>
       </details>
       </div>
     </section>
@@ -1336,12 +1263,12 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <div class="felt">
           <label for="eksportNavn">Filnavn for nedlasting (valgfritt)</label>
           <input type="text" id="eksportNavn" placeholder="Automatisk fra designnavnet">
-          <span class="hint">Tomt felt: designnavnet brukes. Dato og klokkeslett legges til automatisk, så hver nedlastet fil får et unikt navn.</span>
+          <span class="hint">Tomt felt: designnavnet brukes. Dato og klokkeslett legges til automatisk.</span>
         </div>
         <div class="felt">
           <label for="fDesignVersjon">Versjonsnavn for designet (valgfritt)</label>
           <input type="text" id="fDesignVersjon" placeholder="F.eks. v1 eller «utkast 2»">
-          <span class="hint">Versjonsnavnet kommer med i filnavnet og på symønsterarket, slik at du holder orden på utgavene av designet.</span>
+          <span class="hint">Kommer med i filnavnet og på symønsterarket.</span>
         </div>
       </div>
       <div class="gruppe">
@@ -1379,22 +1306,18 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <label for="cDashSegmenter">Konverter stiplede linjer til ekte segmenter</label>
         </div>
         <div id="hovedKnapper"></div>
-        <details class="veiledning"><summary>Forklaring</summary>
-        <p class="hint" style="display:block;font-size:.78rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:6px 10px;margin:6px 0">Filen lastes ned til «Nedlastinger». Åpne den og skriv ut i 100 % (på iPad: Filer-appen → Nedlastinger). Den grønne «Last ned PDF»-knappen i verktøylinjen over forhåndsvisningen gjør det samme.</p>
-        </details>
-        <div class="felt" style="margin:8px 0 0">
+        <p class="hint" id="hintUtskrift"></p>
+        <div class="felt" id="radLastNedApp" style="margin:8px 0 0">
           <button type="button" class="nedlast" id="btnLastNedApp" style="width:100%">Last ned programmet (index.html)</button>
-          <span class="hint">Midlertidig testknapp: laster ned selve programmet, slik at du kan prøve det i flere nettlesere (Safari, Chrome, Edge, Firefox). Den nedlastede filen er en kopi av appen slik den står akkurat nå. Knappen fjernes når appen ligger ferdig ute på GitHub.</span>
+          <span class="hint">En kopi av appen slik den står nå, til å prøve i andre nettlesere.</span>
         </div>
       </div>
       <div class="gruppe">
-        <h3 class="gruppe-tittel">Papirsparing for PDF-en</h3>
-        <div class="sjeks"><input type="checkbox" id="cOversiktskart" checked><label for="cOversiktskart">Oversiktskart som side 1 (anbefalt)</label></div>
-        <div class="sjeks"><input type="checkbox" id="cKalibrering" checked><label for="cKalibrering">Kalibreringsside med 50 × 50 mm-kontrollrute til slutt (anbefalt)</label></div>
+        <h3 class="gruppe-tittel">Ark og kontrollrute</h3>
+        <div class="sjeks" id="radOversiktskart"><input type="checkbox" id="cOversiktskart" checked><label for="cOversiktskart">Oversiktskart som side 1 (anbefalt)</label></div>
+        <div class="sjeks" id="radKalibrering"><input type="checkbox" id="cKalibrering" checked><label for="cKalibrering">Kalibreringsside med 50 × 50 mm-kontrollrute til slutt (anbefalt)</label></div>
         <div class="sjeks"><input type="checkbox" id="cKontrollrute" checked><label for="cKontrollrute">Kontrollrute på symønsterarket (tegnes inne i en mønsterdel når den får plass)</label></div>
-        <details class="veiledning"><summary>Forklaring</summary>
-        <span class="hint" style="display:block;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin-top:2px">Appen plasserer delene slik at færrest mulig ark må skrives ut, og bare ark som inneholder symønsterdeler skrives ut. Slår du av kart eller kontrollrute, står beskrivelsen i teksten på oversiktskartet i stedet.</span>
-        </details>
+        <p class="hint" id="hintArk"></p>
       </div>
       <details class="brett-boks" id="grpStoffberegning">
         <summary>Stoffberegning (valgfritt)</summary>
@@ -1412,63 +1335,51 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         </div>
         <div class="sjeks"><input type="checkbox" id="cMonsterretning"><label for="cMonsterretning">Stoffet har mønsterretning (motiv må stå rett vei)</label></div>
         <div id="stoffEstimat"></div>
-        <details class="veiledning"><summary>Forklaring</summary>
-        <span class="hint" style="display:block;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin-top:2px">Her ser du omtrent hvor mye stoff du trenger. Resirkulerte tekstiler er uregelmessige, så anslaget har mer slingringsmonn – mål opp det brukbare arealet av hvert plagg. Husk fôr og vliselin separat.</span>
-        </details>
+        <p class="hint">Et omtrentlig anslag. Vliselin kommer i tillegg.</p>
       </details>
       <details class="brett-boks" id="grpRomSjekk">
         <summary>Passer tingene mine? (valgfritt)</summary>
         <div id="romSjekk"></div>
-        <details class="veiledning"><summary>Forklaring</summary>
-        <span class="hint" style="display:block;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin-top:2px">Listen viser de innerste målene av vesken og om de vanligste tingene dine får plass. «Blir for liten» betyr at vesken er mindre enn tingen – da kan du gjøre den større i Base-trinnet.</span>
-        </details>
+        <p class="hint">Er noe merket «blir for liten», kan du gjøre vesken større under Base.</p>
       </details>
       <details class="brett-boks" id="grpStoffliste">
         <summary>Stoffliste: forbruk per stykke (valgfritt)</summary>
         <div class="rute" style="display:flex;flex-wrap:wrap;gap:6px 10px">
-          <div class="felt"><label for="fStoffForside">Forside</label><select id="fStoffForside"><option value="hoved" selected>Hovedstoff</option><option value="stoff2">Stoff 2</option><option value="stoff3">Stoff 3</option></select></div>
-          <div class="felt"><label for="fStoffBakside">Bakside og klaff</label><select id="fStoffBakside"><option value="hoved" selected>Hovedstoff</option><option value="stoff2">Stoff 2</option><option value="stoff3">Stoff 3</option></select></div>
-          <div class="felt"><label for="fStoffBunn">Bunn og sidepanel</label><select id="fStoffBunn"><option value="hoved" selected>Hovedstoff</option><option value="stoff2">Stoff 2</option><option value="stoff3">Stoff 3</option></select></div>
-          <div class="felt"><label for="fStoffHank">Hank</label><select id="fStoffHank"><option value="hoved" selected>Hovedstoff</option><option value="stoff2">Stoff 2</option><option value="stoff3">Stoff 3</option></select></div>
-          <div class="felt"><label for="fStoffLommer">Lommer</label><select id="fStoffLommer"><option value="hoved" selected>Hovedstoff</option><option value="stoff2">Stoff 2</option><option value="stoff3">Stoff 3</option></select></div>
+          <div class="felt" id="radStoffForside"><label for="fStoffForside" id="merkStoffForside">Forside</label><select id="fStoffForside"><option value="hoved" selected>Hovedstoff</option><option value="stoff2">Stoff 2</option><option value="stoff3">Stoff 3</option></select></div>
+          <div class="felt" id="radStoffBakside"><label for="fStoffBakside" id="merkStoffBakside">Bakside og klaff</label><select id="fStoffBakside"><option value="hoved" selected>Hovedstoff</option><option value="stoff2">Stoff 2</option><option value="stoff3">Stoff 3</option></select></div>
+          <div class="felt" id="radStoffBunn"><label for="fStoffBunn">Bunn og sidepanel</label><select id="fStoffBunn"><option value="hoved" selected>Hovedstoff</option><option value="stoff2">Stoff 2</option><option value="stoff3">Stoff 3</option></select></div>
+          <div class="felt" id="radStoffHank"><label for="fStoffHank">Hank</label><select id="fStoffHank"><option value="hoved" selected>Hovedstoff</option><option value="stoff2">Stoff 2</option><option value="stoff3">Stoff 3</option></select></div>
+          <div class="felt" id="radStoffLommer"><label for="fStoffLommer">Lommer</label><select id="fStoffLommer"><option value="hoved" selected>Hovedstoff</option><option value="stoff2">Stoff 2</option><option value="stoff3">Stoff 3</option></select></div>
         </div>
-        <details class="veiledning"><summary>Forklaring</summary>
-        <span class="hint" style="display:block;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin-top:2px">Delene kan sys i forskjellige stoffer – velg stoff per delgruppe, og listen viser hvert stykke med mål og antall, pluss omtrent hvor mye du trenger av hvert stoff (med 15 % slingringsmonn). Fôr og stivhet telles separat.</span>
-        </details>
+        <p class="hint">Velg stoff for hver del. Listen viser mål, antall og omtrent hvor mye du trenger av hvert stoff, med 15 % ekstra.</p>
         <div id="stofflisteBoks" class="rute"></div>
       </details>
       <details class="brett-boks" id="grpTekstPlass">
         <summary>Tekst på arket (valgfritt)</summary>
-        <p class="brett-forklaring">Navnet på hver mønsterdel står som standard i midten av delens sømområde. Her kan du flytte tekstene, endre størrelsen på skriften og velge skrifttype. Endringene gjelder designvinduet og alle eksportene (SVG, PDF og DXF).</p>
+        <p class="hint">Flytt navnet på delene, og velg størrelse og skrifttype. Det gjelder både tegningen og filene du laster ned. «Merker og småtekst» er plasseringsmerker, sømrom-tekst, mållinjer og kontrollruten.</p>
         <div class="felt">
           <label for="fTekstX">Teksten står: <span class="slider-verdi" id="TekstXVerdi">i midten</span></label>
           <input type="range" id="fTekstX" min="0" max="100" step="1" value="50">
-          <span class="hint">Skyveren flytter teksten fra venstre (0 %) til høyre (100 %) inne i delens sømområde. 50 % betyr midt på.</span>
         </div>
         <div class="felt">
           <label for="fTekstY">... og i høyden: <span class="slider-verdi" id="TekstYVerdi">i midten</span></label>
           <input type="range" id="fTekstY" min="0" max="100" step="1" value="50">
-          <span class="hint">Skyveren flytter teksten fra øverst (0 %) til nederst (100 %) inne i delens sømområde. 50 % betyr midt på.</span>
         </div>
         <div class="felt">
           <label for="fTekstStorrelse">Navn på delene: <span class="slider-verdi" id="TekstStorrelseVerdi">7 mm</span></label>
           <input type="range" id="fTekstStorrelse" min="4" max="14" step="0.5" value="7">
-          <span class="hint">Hvor stor navneskriften på mønsterdelene blir, målt på det ferdige arket.</span>
         </div>
         <div class="felt">
           <label for="fTekstEtikett">Etikett under navnet: <span class="slider-verdi" id="TekstEtikettVerdi">3 mm</span></label>
           <input type="range" id="fTekstEtikett" min="2" max="6" step="0.5" value="3">
-          <span class="hint">Prosjektnavnet og klippantallet på linjen under delnavnet.</span>
         </div>
         <div class="felt">
           <label for="fTekstMerker">Merker og småtekst: <span class="slider-verdi" id="TekstMerkerVerdi">3 mm</span></label>
           <input type="range" id="fTekstMerker" min="2" max="6" step="0.5" value="3">
-          <span class="hint">Plasseringsmerker, sømrom-tekst, mållinjer og kontrollruten.</span>
         </div>
         <div class="felt">
           <label for="fTekstTittel">Tittel på arket: <span class="slider-verdi" id="TekstTittelVerdi">5 mm</span></label>
           <input type="range" id="fTekstTittel" min="3" max="10" step="0.5" value="5">
-          <span class="hint">Den store tittelen øverst på arket.</span>
         </div>
         <div class="felt">
           <label for="fTekstFont" class="felt-liten">Skrifttype</label>
@@ -1477,7 +1388,6 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <option value="serif">Med føtter (serif)</option>
             <option value="monospace">Skrivemaskin (monospace)</option>
           </select>
-          <span class="hint">Velg hvordan skriften på mønsterdelene skal se ut.</span>
         </div>
       </details>
       <details class="brett-boks" id="grpEksportAvansert">
@@ -1510,7 +1420,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </select>
         </label>
         <h4 class="lag-stil-tittel">Farger og linjestil</h4>
-        <p class="brett-forklaring">Velg farge og linjestil for hver linjetype – valgene gjelder designvinduet og utskrift/eksport (SVG, PDF og DXF). «Standard» bruker appens vanlige farge og stil for linjen. Vil du ikke velge linje for linje, trykk på et av forslagene under.</p>
+        <p class="hint">Valgene gjelder både tegningen og filene du laster ned. «Standard» er appens vanlige farge og strek.</p>
         <div class="hurtig" style="margin:6px 0">
           <button type="button" id="btnForslagStandard">Forslag: vanlige farger (anbefalt)</button>
           <button type="button" id="btnForslagPenn">Forslag: alt i svart (penn / svart-hvitt)</button>
@@ -1706,12 +1616,6 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </select>
         </div>
       </details>
-      <details class="veiledning"><summary>Forklaring</summary>
-      <p class="hint" style="display:block;font-size:.75rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:4px 8px;margin-top:6px">Skriv alltid ut i 100 % / faktisk størrelse (skru av «Tilpass til side»). Målesjekken viser bredde (B) og høyde (H) per del i millimeter – mål minst én mållinje og 50 × 50 mm-kontrollruten med linjal før du klipper stoff.</p>
-      </details>
-      <details class="veiledning"><summary>Forklaring</summary>
-      <p class="hint" style="display:block;font-size:.78rem;color:var(--myk);background:var(--gronn-lys);border-radius:6px;padding:6px 10px;margin:6px 0">Hele appen (index.html) laster du ned fra GitHub: <a href="https://github.com/UrticaDesign/Urtica-OpenBagDesigner" target="_blank" rel="noopener">github.com/UrticaDesign/Urtica-OpenBagDesigner</a> – åpne siden og trykk på «Releases». Tilbakemeldinger og feilrapporter sender du via «Issues» på samme side.</p>
-      </details>
       </div>
     </section>
 
@@ -1734,8 +1638,8 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <label class="felt-liten">Valgt del
         <select id="velgDel"><option value="">Ingen (hele designet)</option></select>
       </label>
-        <button type="button" id="btnZoomDel" title="Zoom inn på den valgte mønsterdelen">Zoom til valgt del</button>
-        <button type="button" id="btnVisHele" title="Vis hele designet igjen">Vis hele</button>
+        <button type="button" id="btnZoomDel" class="skjult" title="Zoom inn på den valgte mønsterdelen">Zoom til valgt del</button>
+        <button type="button" id="btnVisHele" class="skjult" title="Vis hele designet igjen">Vis hele</button>
         <div id="ruteValgtDel" class="skjult" style="min-width:190px">
           <input type="text" id="valgtDelNavn" placeholder="Navn på valgt del" style="width:160px">
           <span id="valgtDelInfo" style="display:block;font-size:.75rem;color:var(--myk)"></span>
@@ -1786,31 +1690,19 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
     <h2>Hjelp – slik bruker du appen</h2>
     <h3>Kort om appen</h3>
     <p>Her lager du symønster til vesker – helt uten nett. Alt skjer i nettleseren din, og ingenting sendes noe sted. Designet ditt lagres automatisk i nettleseren, slik at du finner det igjen neste gang.</p>
-    <p>Øverst velger du <b>Nybegynner</b> eller <b>Erfaren</b>. Nybegynner viser en «Forklaring»-knapp under feltene: klikk for å åpne forklaringen, klikk igjen for å lukke; Erfaren viser bare feltene. Feltene i venstresiden ligger i merkte grupper med god avstand, og målene til en hank eller lomme kommer først frem når du krysser den på. Brettboksene (navn på symønsterdelene, flere ark-innstillinger og sømguiden) bestemmer du selv: klikk på tittelen for å åpne eller lukke – appen husker valget ditt, og alle boksene starter lukket. Øverst i venstresiden velger du om feltene skal ligge i én kolonne (full bredde) eller to kolonner – valget lagres med designet.</p>
-    <h3>Trinn 1: Mål og form</h3>
+    <p>Øverst velger du <b>Nybegynner</b> eller <b>Erfaren</b>. Nybegynner viser en «Forklaring»-knapp ved valgene. Den forklarer det du har valgt akkurat nå. Erfaren viser bare feltene.</p>
+    <p>Appen viser det som hører til valgene dine, og alt annet du kan legge til. Verktøy som ikke kan brukes sammen med det du har valgt, er skjult. De kommer tilbake, med de samme målene, når du endrer valget.</p>
+    <h3>Trinn 1 og 2: Vesken</h3>
     <ul>
-      <li>Velg bredde, høyde og dybde i cm. Dybden er hvor tykk vesken blir.</li>
-      <li>Konstruksjon: «flat bunn» er enklest, «kile» gir en fyldigere veske, og «hjørneutskjæringer» lager bunn av firkanter som klippes ut i hjørnene.</li>
-      <li>Sømrom er avstanden fra klippekanten til sømmen. 1 cm passer de fleste.</li>
-      <li>Sømtype: «vanlig» syes langs den stiplede sømlinjen. «Fransk søm» syes først langs den korte stiplede linjen midt i sømrommet, brettes og sys langs sømlinjen – rå kanter blir helt inne. «Innbrettet kant»: brett kanten inn til den stiplede linjen, brett en gang til, og sy langs sømlinjen. «Flatfellsøm»: sy først langs den korte linjen midt i sømrommet, brett det ene sømrommet rundt det andre, og stikk flat fra retten – ekstra sterkt.</li>
-      <li>Åpne «Sømguide: valgene forklart» i Trinn 1. Guiden forklarer valgene du faktisk har: sømtype, stinglengde for valgt stofftykkelse, hanketyper og teknikker, og lukning og festing. Mer sømkunnskap står her i hjelpen, under «Mer om sømmer og teknikker».</li>
-    </ul>
-    <h3>Trinn 2: Detaljer</h3>
-    <ul>
-      <li>Feltene er sortert i grupper med logisk rekkefølge: Hank og stropper, Lukning av vesken, Lommer innvendig, Lommer utvendig, Lommer i sømmen og løse lommer, Dekorasjonsfelt og Fôr – slå på det du vil ha. Hanken kan være to like hanke, skulderstropp (én lang), justerbar stropp med spenne eller håndleddsrem som går rundt håndleddet, og teknikken velger du selv: brett på midten, brett to ganger, rør, eller brett inn sømrommet og sy fra retten.</li>
-      <li>Du har syv lommer: innerlomme og påsatt lomme (uten lukking som standard – velg selv glidelås, trykknapp, velcro, knapp eller snor som lukking), telefonlomme, nøkkelstropp, flaskelomme, sidesømslomme i sidesømmen (krever kile) og løs lomme som kan tas av (hankelokker, trykknapper, velcrobånd eller knapper – alt markeres på arket). Den påsatte lommen, den løse lommen og innerlommen kan få egen klaff – med form (rett, avrundet, spiss eller skrå) og egen lukking – og den løse lommen kan skyves til siden med «Skyv til siden». Innerlommen, den påsatte lommen, flaskelommen og den løse lommen kan få avrundede nederhjørner.</li>
-      <li>Lukning av vesken: åpen, glidelås, trykknapp, velcro, knapp eller snor (sydd snorhank) – med eller uten klaff. Glidelåsen sys alltid i en åpning: som standard i toppkanten, og på små ting som lommebok og penal kan den skyves ned til åpningen med skyveren under plasseringen. Klaffen velger du form på (rett, avrundet, spiss eller skrå); den sys i topp-sømmen på baksiden og legger seg over forsiden, og appen markerer hvor alt skal sitte.</li>
-      <li>Stivhet og vattering: kryss av delene som skal holdes stive eller vatteres, og appen lager egne klippebiter i stabilisator eller vattering, merket med hva de er til. Stivhetsbitene kan klippes med eller uten sømrom: uten sømrom klippes de nøyaktig til sømlinjen, slik at stivhetsmaterialet ikke legger seg i sømmen. Stofflisten (brettboksen nederst i Trinn 2) regner forbruk per stykke – delene kan fordeles på inntil tre stoffer, og fôr og stivhet telles separat.</li>
-      <li>Velg én mønsterdel: klikk på den i designvinduet, eller velg den fra menyen «Valgt del» over vinduet. «Zoom til valgt del» viser bare den delen, og «Vis hele» tar deg tilbake til hele designet. Navnene på delene står store og i fet skrift på arket og kan endres – både i «Navn på symønsterdelene» og i feltet for valgt del. Tipsene øverst i hver gruppe vises bare når detalgen de hører til er slått på.</li>
-      <li>Kryss bare på det du vil ha: målene til hver hank og lomme kommer frem når du krysser den på, og rygger igjen når du krysser den av.</li>
-      <li>De stiplede merkene på for- og baksiden viser hvor lommene skal sitte. Standardplassen er midt på panelet – med «Skyv til siden» flytter du hver lomme mot høyre (pluss) eller venstre (minus), og med «Skyv opp/ned» ned mot bunnen (pluss) eller opp mot åpningen (minus). Merket holdes alltid innenfor sømområdet, og appen sier ifra når det er flyttet langt.</li>
-      <li>Appen advarer deg hvis en lomme blir for stor, eller hvis to lommer dekker hverandre.</li>
+      <li>Trinn 1 er form, mål og søm. Trinn 2 er hank, lukning, lommer, dekorasjonsfelt, stivhet og fôr.</li>
+      <li>Klikk på en mønsterdel i designvinduet, eller velg den i menyen «Valgt del», for å gi den navn, zoome inn på den og finne verktøyet den hører til.</li>
+      <li>De stiplede merkene på for- og baksiden viser hvor lommene skal sitte.</li>
+      <li>Over designvinduet sier appen ifra hvis noe ikke får plass.</li>
     </ul>
     <h3>Trinn 3: Utskrift og eksport</h3>
     <ul>
       <li>Vanlig skriver: PDF-en fordeles (flislegges) over flere A4- eller A3-ark som limes sammen til ett stort ark.</li>
       <li>Penplotter eller skjæremaskin (Cricut, ScanNCut m.m.): velg maskinen din og last ned SVG eller DXF.</li>
-      <li>Viktig: skriv alltid ut i 100 % / faktisk størrelse, og mål kontrollruten (50 × 50 mm) med linjal før du klipper stoff.</li>
     </ul>
     <h3>Forhåndsvisningen</h3>
     <ul>
@@ -1846,7 +1738,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.32';
+var UOBD_VERSJON = 'v0.6.33';
 
 /* v0.6.4: sømtype – 'vanlig' (standard) syes langs den stiplede
    sømlinjen; 'fransk' sys først langs den ekstra korte linjen midt
@@ -1855,7 +1747,7 @@ var UOBD_VERSJON = 'v0.6.32';
    midt i sømrommet, bretter en gang til og sys langs sømlinjen. */
 var SOEMTYPE_VALG = ['vanlig', 'fransk', 'innbrettet', 'flatfell'];
 var SOEMTYPE_NAVN = { vanlig: 'Vanlig søm', fransk: 'Fransk søm', innbrettet: 'Innbrettet kant', flatfell: 'Flatfellsøm' };
-/* v0.6.11: stofftykkelse gir anbefalt stinglengde i sømguiden */
+/* v0.6.11: stofftykkelse gir anbefalt stinglengde */
 var STOFF_NAVN = { tynt: 'Tynt (tynn bomull)', middels: 'Middels (bomullslerret)', tykt: 'Tykt (lær, kork, voksduk)' };
 var STOFF_TIPS = {
   tynt: 'Tynt stoff: stinglengde ca. 2,5–3,0 mm, og kraftigere tråd enn stoffet.',
@@ -2004,8 +1896,23 @@ var MALER = {
 /* Malene (MALER) brukes direkte fra UI: MALER[navn].base / .details flettes inn i state. */
 
 /* ---------- Validering (vennlige advarsler) ---------- */
+/* v0.6.33: valg som ikke er aktuelle sammen med resten av designet,
+   er skjult i skjemaet og skal heller ikke virke på mønsteret.
+   Verdien beholdes, så den er der igjen når valget blir aktuelt. */
+function ettStykkePaa(state) {
+  var b = state.base, l = state.details.lukning;
+  return !!(l && l.klaff && l.ettStykke && l.type !== 'glidelaas' && b.konstruksjon === 'flat' && !b.brett);
+}
+function dekorPaa(state) {
+  return !!(state.details.dekor && state.details.dekor.paa && !state.base.brett);
+}
+function dekorPaaLommer(state) {
+  return dekorPaa(state) && !!state.details.dekor.paaLommer;
+}
+
 function valider(state) {
   var b = state.base, d = state.details, advarsler = [];
+  var ett = ettStykkePaa(state), dekor = dekorPaa(state);
   var W = b.bredde, H = b.hoyde, D = b.dybde, sa = b.soemrom;
 
   if (!(W >= 30 && W <= 1500)) advarsler.push('Bredde må være mellom 3 cm og 150 cm.');
@@ -2019,9 +1926,6 @@ function valider(state) {
     var c = D / 2;
     if (c >= H * 0.4) advarsler.push('Hjørneutskjæringen blir dypere enn anbefalt. Reduser dybden eller øk veskens høyde.');
     if (c >= W * 0.4) advarsler.push('Hjørneutskjæringen blir bredere enn anbefalt. Reduser dybden eller øk veskens bredde.');
-    /* v0.6.18: avrundede hjørner og hjørneutskjæringer kan ikke
-       kombineres – si det tydelig, ikke bare steng feltet */
-    if (b.avrundet && b.avrundet.paa) advarsler.push('Avrundede hjørner i bunnen brukes ikke sammen med hjørneutskjæringer – feltet er låst så lenge du har hjørneutskjæringer. Velg «Flat veske» eller «Separat bunn- og sidepanel (kile)» i Trinn 1 for å bruke avrundede hjørner.');
   }
   if (b.konstruksjon === 'kile' && D >= H) {
     advarsler.push('Dybden på bunn- og sidepanelet bør være mindre enn veskens høyde. Reduser dybden.');
@@ -2036,15 +1940,12 @@ function valider(state) {
     if (!(d.hank.lengde >= 50 && d.hank.lengde <= 2000)) advarsler.push('Hanklengde må være mellom 5 cm og 200 cm.');
     if (!(d.hank.bredde >= 15 && d.hank.bredde <= 120)) advarsler.push('Hankbredde må være mellom 1,5 cm og 12 cm.');
   }
-  if (d.dekor.paa && (W - 2 * (sa + d.dekor.margin) < 30 || H - 2 * (sa + d.dekor.margin) < 30)) {
+  if (dekor && (W - 2 * (sa + d.dekor.margin) < 30 || H - 2 * (sa + d.dekor.margin) < 30)) {
     advarsler.push('Det blir ikke plass til et dekorasjonsfelt med disse målene. Gjør vesken større eller reduser marginen.');
-  }
-  if (b.brett && d.dekor.paa) {
-    advarsler.push('Dekorasjonsfeltet vises foreløpig ikke i «klipp mot brett»-modus (kommer i neste fase). Slå av klipp mot brett for å se feltet.');
   }
   /* v0.6.5: lommer flyttet for langt til siden holdes innenfor
      panelets sømområde – appen sier ifra når det skjer */
-  if (d.lommer) {
+  if (d.lommer && !ett) {
     var panelW2 = W + 2 * sa;
     var lommeNavn = { inner: 'Innerlommen', yter: 'Den påsatte lommen', telefon: 'Telefonlommen', nokkel: 'Nøkkelstroppen', flaske: 'Flaskelommen' };
     ['inner', 'yter', 'telefon', 'nokkel', 'flaske'].forEach(function (k) {
@@ -2077,15 +1978,10 @@ function valider(state) {
     }
   }
   /* v0.6.0: avrundede bunnhjørner */
-  if (b.avrundet && b.avrundet.paa) {
-    if (b.konstruksjon === 'boxed') {
-      advarsler.push('Avrundede hjørner og hjørneutskjæringer passer ikke sammen: hjørnene skal brukes til å lage bunnen. Rundingene brukes derfor ikke ved hjørneutskjæringer.');
-    } else {
-      var r = Number(b.avrundet.radius) || 0;
-      if (r < 10) advarsler.push('En avrunding under 1 cm blir knapt synlig. Prøv 2–4 cm.');
-      if (r > Math.min(W, H) / 2) advarsler.push('Avrundingen er større enn bunnen og sidene tillater: den tilpasses automatisk til ' + (Math.min(W, H) / 2 / 10).toFixed(1).replace('.', ',') + ' cm.');
-      if (b.konstruksjon === 'kile') advarsler.push('Ved bunn- og sidepanel følger bunnen de avrundede hjørnene. Klipp små hakk i sømrommet på bunnen der den bøyes, så legger den seg pent rundt.');
-    }
+  if (b.avrundet && b.avrundet.paa && b.konstruksjon !== 'boxed' && !ett) {
+    var r = Number(b.avrundet.radius) || 0;
+    if (r < 10) advarsler.push('En avrunding under 1 cm blir knapt synlig. Prøv 2–4 cm.');
+    if (r > Math.min(W, H) / 2) advarsler.push('Avrundingen er større enn bunnen og sidene tillater: den tilpasses automatisk til ' + (Math.min(W, H) / 2 / 10).toFixed(1).replace('.', ',') + ' cm.');
   }
   /* v0.6.0: lommer */
   if (d.lommer) {
@@ -2098,7 +1994,7 @@ function valider(state) {
       }
       /* v0.6.5: posisjonsbasert sjekk – ser også brukerens flytting
          («Skyv til siden») og dekker dermed det gamle formel-anslaget */
-      if (d.lommer.inner.paa) {
+      if (d.lommer.inner.paa && !ett) {
         var panelW = W + 2 * sa;
         var mI = lommePlassering(state, 'inner', panelW);
         var mT = lommePlassering(state, 'telefon', panelW);
@@ -2116,7 +2012,7 @@ function valider(state) {
       }
       /* v0.6.5: også flaske/yter-sjekken er nå posisjonsbasert og ser
          brukerens «Skyv til siden» */
-      if (d.lommer.yter.paa) {
+      if (d.lommer.yter.paa && !ett) {
         var mYf = lommePlassering(state, 'yter', W + 2 * sa);
         var mFf = lommePlassering(state, 'flaske', W + 2 * sa);
         mYf.x = lommeKlemX(mYf.x, sa, W + 2 * sa, mYf.w);
@@ -2134,7 +2030,7 @@ function valider(state) {
       /* v0.6.5: merket holdes innenfor panelet – brukeren får beskjed
          når «Skyv til siden» presser lommen for langt ut */
       /* v0.6.5: posisjonsbasert – ser også «Skyv til siden» */
-      if (d.dekor.paa) {
+      if (dekor && !ett) {
         var df2 = dekorFeltPaaForside(state);
         var mY2 = lommePlassering(state, 'yter', W + 2 * sa);
         if (df2 && mY2.x < df2.x + df2.w && mY2.x + mY2.w > df2.x &&
@@ -2145,7 +2041,7 @@ function valider(state) {
     }
     /* v0.6.12: dekorasjonsfeltet holder også avstand til flaskelommen
        og den løse lommens plasseringsmerke (uavhengig av yterlommen) */
-    if (d.dekor.paa && d.lommer.flaske && d.lommer.flaske.paa) {
+    if (dekor && !ett && d.lommer.flaske && d.lommer.flaske.paa) {
       var dfF = dekorFeltPaaForside(state);
       var mF = lommePlassering(state, 'flaske', W + 2 * sa);
       if (dfF && mF.x < dfF.x + dfF.w && mF.x + mF.w > dfF.x &&
@@ -2153,7 +2049,7 @@ function valider(state) {
         advarsler.push('Flaskelommen og dekorasjonsfeltet dekker hverandre på forsiden. Flytt lommen med «Skyv til siden», gjør den mindre, eller slå av dekorasjonsfeltet.');
       }
     }
-    if (d.dekor.paa && d.lommer.los && d.lommer.los.paa) {
+    if (dekor && !ett && d.lommer.los && d.lommer.los.paa) {
       var dfL = dekorFeltPaaForside(state);
       var mL = lommePlassering(state, 'los', W + 2 * sa);
       if (dfL && mL.x < dfL.x + dfL.w && mL.x + mL.w > dfL.x &&
@@ -2162,41 +2058,23 @@ function valider(state) {
       }
     }
     /* v0.6.9: sidesømslomme og løs lomme */
-    if (d.lommer.sidesoem && d.lommer.sidesoem.paa) {
-      if (b.konstruksjon !== 'kile') {
-        advarsler.push('Sidesømslommen sys i sidepanelets søm og trenger konstruksjonen «kile» (bunn- og sidepanel). Bytt konstruksjon i Trinn 1, eller slå sidesømslommen av.');
-      } else {
-        if (d.lommer.sidesoem.w > D) advarsler.push('Sidesømslommen er bredere enn sidepanelet (' + (D / 10).toFixed(1).replace('.', ',') + ' cm). Gjør lommen smalere.');
-        if (d.lommer.sidesoem.h > H - 20) advarsler.push('Sidesømslommen er så høy at det ikke blir plass til å gripe i lommen. Gjør lommen kortere, eller øk veskens høyde.');
-      }
+    if (d.lommer.sidesoem && d.lommer.sidesoem.paa && b.konstruksjon === 'kile') {
+      if (d.lommer.sidesoem.w > D) advarsler.push('Sidesømslommen er bredere enn sidepanelet (' + (D / 10).toFixed(1).replace('.', ',') + ' cm). Gjør lommen smalere.');
+      if (d.lommer.sidesoem.h > H - 20) advarsler.push('Sidesømslommen er så høy at det ikke blir plass til å gripe i lommen. Gjør lommen kortere, eller øk veskens høyde.');
     }
     if (d.lommer.los && d.lommer.los.paa) {
       if (d.lommer.los.w > W - 2 * sa || d.lommer.los.h > H - 2 * sa) {
         advarsler.push('Den løse lommen er større enn forsiden gir plass til. Gjør lommen mindre, eller øk veskens mål.');
-      }
-      if ((LOSFESTING_VALG.indexOf(d.lommer.los.festing) >= 0 ? d.lommer.los.festing : 'hankeloopper') === 'hankeloopper' && !d.hank.paa) {
-        advarsler.push('Den løse lommen skal henge i hankelokker, men hanken er av. Slå hanken på, eller velg trykknapper, velcrobånd eller knapper som festing.');
       }
     }
   }
   /* v0.6.9: lukning av vesken */
   if (d.lukning) {
     if (d.lukning.klaff && (LUKKE_VALG.indexOf(d.lukning.type) >= 0 ? d.lukning.type : 'aapen') === 'aapen') {
-      advarsler.push('Klaffen trenger noe å lukke med: velg glidelås, trykknapp, velcro, knapp eller snor under «Lukning av vesken».');
+      advarsler.push('Klaffen trenger noe å lukke med: velg ett av de andre valgene under «Lukning av vesken».');
     }
     if (d.lukning.klaff && (d.lukning.klaffHoyde || 100) > H) {
       advarsler.push('Klaffen er lengre enn vesken er høy – da blir den for stor. Sett klaffens høyde lavere.');
-    }
-    /* v0.6.31: ett stykke – minn om det som ikke tegnes i modus */
-    if (d.lukning.klaff && d.lukning.ettStykke) {
-      if (state.base.konstruksjon !== 'flat' || state.base.brett) {
-        advarsler.push('Ett stykke virker bare på flat veske uten «Klipp mot brett».');
-      } else {
-        if (d.lukning.type === 'glidelaas') advarsler.push('Glidelås passer dårlig til ett stykke – velg trykknapp, knapp, velcro eller snor på klaffen.');
-        if (d.for && d.for.paa) advarsler.push('Ett stykke med fôr: klipp to like stykker – det ene er fôret, og det sys inn i vesken.');
-        if (d.stivhet && d.stivhet.deler && (d.stivhet.deler.forside || d.stivhet.deler.bakside || d.stivhet.deler.klaff)) advarsler.push('Stivhet på forside, bakside eller klaff tegnes ikke i ett-stykke-modus – legg stivheten løs mellom lagene i stedet.');
-        if (d.lommer && (d.lommer.inner.paa || d.lommer.yter.paa || (d.lommer.telefon && d.lommer.telefon.paa) || (d.lommer.nokkel && d.lommer.nokkel.paa) || (d.lommer.flaske && d.lommer.flaske.paa))) advarsler.push('Lommene klippes som egne brikker – plasseringsmerkene på for- og baksiden tegnes ikke i ett-stykke-modus.');
-      }
     }
   }
   return advarsler;
@@ -2504,7 +2382,7 @@ function byggDelerAlle(state) {
       halvPoly: halvPoly, hjorneUtklipp: (poly && b.konstruksjon === 'boxed') ? hjC : 0,
       soem: { x: sa, y: sa, w: W, h: H },
       /* v0.6.5: dekorasjonsfelt på forsiden, og etter valg også på baksiden */
-      dekorFelt: (d.dekor.paa && (navn === 'Forside' || (navn === 'Bakside' && d.dekor.paaBak))) ? dekorFeltPaaForside(state) : null
+      dekorFelt: (dekorPaa(state) && (navn === 'Forside' || (navn === 'Bakside' && d.dekor.paaBak))) ? dekorFeltPaaForside(state) : null
     });
   }
 
@@ -2560,7 +2438,7 @@ function byggDelerAlle(state) {
        toppen (klaffen) sys ikke, der er snu-åpningen */
     var soemU = [[sa, yA], [sa, totH - sa], [sa + W, totH - sa], [sa + W, yA]];
     var df = null;
-    if (d.dekor.paa) {
+    if (dekorPaa(state)) {
       var mg = d.dekor.margin;
       df = { x: sa + mg, y: yB + mg, w: Math.max(10, W - 2 * mg), h: Math.max(10, H - 2 * mg) };
     }
@@ -2622,7 +2500,7 @@ function byggDelerAlle(state) {
     }
     deler.push(halvFlate('Forside'));
     deler.push(halvFlate('Bakside'));
-  } else if (d.lukning && d.lukning.klaff && d.lukning.ettStykke && b.konstruksjon === 'flat') {
+  } else if (ettStykkePaa(state)) {
     deler.push(ettStykkeFlate());
   } else {
     deler.push(hovedflate('Forside'));
@@ -2820,7 +2698,7 @@ function byggDelerAlle(state) {
         soem: { x: sa, y: ym + sa, w: yw, h: yh },
         brettLinjerHorisontale: [ym], ingenAvPaa: true,
         /* v0.6.12: dekorasjonsfelt kan ligge på lommen */
-        dekorFelt: (d.dekor.paa && d.dekor.paaLommer) ? dekorFeltPaaLomme(yw, yh, ym + sa, sa) : null
+        dekorFelt: dekorPaaLommer(state) ? dekorFeltPaaLomme(yw, yh, ym + sa, sa) : null
       }));
       /* v0.6.12: egen klaffebit over yterlommens åpning */
       if (lm.yter.klaffPaa) {
@@ -2898,7 +2776,7 @@ function byggDelerAlle(state) {
         poly: lPoly, soemPoly: lSoemPoly,
         soem: { x: sa, y: sa, w: lw, h: lh }, ingenAvPaa: true,
         /* v0.6.12: dekorasjonsfelt kan ligge på lommen */
-        dekorFelt: (d.dekor.paa && d.dekor.paaLommer) ? dekorFeltPaaLomme(lw, lh, sa, sa) : null
+        dekorFelt: dekorPaaLommer(state) ? dekorFeltPaaLomme(lw, lh, sa, sa) : null
       }));
       /* v0.6.12: egen klaffebit over den løse lommens åpning */
       if (lm.los.klaffPaa) {
@@ -3037,7 +2915,7 @@ function byggDelerAlle(state) {
   }
   /* v0.6.9: klaff (flapp) over åpningen – i ett-stykke-modus
      (v0.6.31) sitter klaffen fast i remsestykket i stedet */
-  if (d.lukning && d.lukning.klaff && !(d.lukning.ettStykke && b.konstruksjon === 'flat' && !b.brett)) {
+  if (d.lukning && d.lukning.klaff && !ettStykkePaa(state)) {
     var kh = Math.max(30, d.lukning.klaffHoyde || 100);
     /* v0.6.12: klaffens form – rett, rundet eller spiss nederkant */
     var kf = (KLAFFFORM_VALG.indexOf(d.lukning.klaffForm) >= 0) ? d.lukning.klaffForm : 'rett';
@@ -4167,6 +4045,7 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   function fyllSkjema() {
+    alleValgTilbake();
     var e = state.enhet;
     /* v0.6.7: feltvisning i verktøypanelet (én eller to kolonner) */
     $('panel').classList.toggle('en-kolonne', state.ui.panelKolonner === 'en');
@@ -4270,8 +4149,6 @@ if (typeof module !== 'undefined' && module.exports) {
     $('fLukningSkyv').value = String(Math.max(0, Math.min(300, Math.round(lkS.skyvYv || 0))));
     $('fKlaffOn').checked = !!lkS.klaff;
     $('fKlaffEttStykke').checked = !!lkS.ettStykke;
-    /* v0.6.31: ett stykke virker bare på flat veske uten brett */
-    $('fKlaffEttStykke').disabled = !(state.base.konstruksjon === 'flat' && !state.base.brett);
     settMm('fKlaffHoyde', lkS.klaffHoyde || 100, e);
     /* v0.6.12: klaffform, lomme-klaffer, dekor på lommer, stivhet og stoffvalg */
     $('fKlaffForm').value = (KLAFFFORM_VALG.indexOf(lkS.klaffForm) >= 0) ? lkS.klaffForm : 'rett';
@@ -4490,7 +4367,7 @@ if (typeof module !== 'undefined' && module.exports) {
     state.details.lukning.skyvYv = Math.max(0, Math.round(parseFloat($('fLukningSkyv').value) || 0));
     state.details.lukning.klaff = $('fKlaffOn').checked;
     state.details.lukning.klaffHoyde = Math.max(30, feltMm('fKlaffHoyde', 100, e));
-    state.details.lukning.ettStykke = ($('fKlaffEttStykke').checked && state.base.konstruksjon === 'flat' && !state.base.brett);
+    state.details.lukning.ettStykke = $('fKlaffEttStykke').checked;
     /* v0.6.12: klaffform, lomme-klaffer, dekor på lommer, stivhet og stoffvalg */
     state.details.lukning.klaffForm = (KLAFFFORM_VALG.indexOf($('fKlaffForm').value) >= 0) ? $('fKlaffForm').value : 'rett';
     state.details.lukning.klaffAvr = Math.max(0, Math.round(parseFloat($('fKlaffAvr').value) || 0));
@@ -4550,87 +4427,202 @@ if (typeof module !== 'undefined' && module.exports) {
 
   /* v0.6.6: målfelt til hank, dekor og lommer vises bare når
      detaljen er slått på – skjemaet holder seg kort og oversiktlig */
-  function synkSynlighet() {
-    /* v0.6.11: stofftykkelsen gir anbefalt stinglengde i sømguiden –
-       oppdateres ved hver endring, ikke bare ved fyllSkjema */
-    var stoffNaa = STOFF_NAVN[state.base.stofftykkelse] ? state.base.stofftykkelse : 'middels';
-    $('soemStoffTips').textContent = 'Valgt stofftykkelse: ' + STOFF_NAVN[stoffNaa].toLowerCase() + '. ' + STOFF_TIPS[stoffNaa];
-    [
-      ['fHankOn', 'ruteHank'],
-      ['fDekorOn', 'radDekorBak'],
-      ['fDekorOn', 'radDekorMargin'],
-      ['fInnerOn', 'ruteInner'],
-      ['fYterOn', 'ruteYter'],
-      ['fTelefonOn', 'ruteTelefon'],
-      ['fNokkelOn', 'ruteNokkel'],
-      ['fFlaskeOn', 'ruteFlaske'],
-      ['fSideoemOn', 'ruteSideoem'],
-      ['fLosOn', 'ruteLos'],
-      ['fKlaffOn', 'radKlaffHoyde'],
-      ['fKlaffOn', 'radKlaffForm'],
-      ['fKlaffOn', 'radKlaffEttStykke'],
-      ['fYterKlaffOn', 'ruteYterKlaff'],
-      ['fLosKlaffOn', 'ruteLosKlaff'],
-      ['fInnerKlaffOn', 'ruteInnerKlaff'],
-      ['fDekorOn', 'radDekorPaaLommer']
-    ].forEach(function (par) {
-      var boks = $(par[1]);
-      if (boks) boks.classList.toggle('skjult', !$(par[0]).checked);
-    });
-    /* v0.6.13: tipsene øverst i hver gruppe vises bare når
-       detaljen de hører til er slått på eller valgt */
-    function hintPaa(id, paa) { var h = $(id); if (h) h.classList.toggle('skjult', !paa); }
-    hintPaa('hintLukning', state.details.lukning.type !== 'aapen' || state.details.lukning.klaff === true);
-    var stivPaa = false;
-    if (state.details.stivhet && state.details.stivhet.deler) {
-      Object.keys(state.details.stivhet.deler).forEach(function (sk) {
-        if (state.details.stivhet.deler[sk]) stivPaa = true;
-      });
+  /* v0.6.33: forklaringene følger valget. Det står bare én forklaring
+     hvert sted, og den handler om det som er valgt akkurat nå. */
+  var FORKLARING = {
+    konstruksjon: {
+      flat: 'Forside og bakside sys rett sammen, uten bunn og sider. Enklest å sy, som et handlenett.',
+      boxed: 'De to nederste hjørnene sys på tvers, så vesken får bunn og dybde uten ekstra deler.',
+      kile: 'Bunn og sider er egne deler som sys mellom forsiden og baksiden. Gir den fyldigste vesken, og plass til lomme i sidesømmen.'
+    },
+    hjorne: {
+      strek: 'Hjørnet klippes ikke bort. Sy side- og bunnsømmen, brett hjørnet så de to sømmene treffer hverandre, og sy langs firkantens indre sider. De danner da én rett linje.',
+      klipp: 'Firkantene klippes bort først. Sy side- og bunnsømmen, brett hjørnet så sømmene treffer hverandre, og sy kanten sammen.'
+    },
+    soemtype: {
+      vanlig: 'Sy rett mot rett langs den stiplede sømlinjen. Enklest, og passer til det meste. Anbefalt sømrom er 1 cm.',
+      fransk: 'Skjuler rå kanter helt, og er finest i tynt stoff uten fôr. Sy først vrangsidene mot hverandre langs den korte stiplede linjen midt i sømrommet. Vend, og sy langs sømlinjen. Anbefalt sømrom er 1,5 cm.',
+      innbrettet: 'Brett kanten inn til den stiplede linjen, brett en gang til, og sy langs sømlinjen. Fin til tykt stoff og voksduk. Anbefalt sømrom er 1 cm.',
+      flatfell: 'Ekstra sterk, som på dongeribukser. Sy først langs den korte stiplede linjen midt i sømrommet, brett det ene sømrommet rundt det andre, og stikk det flatt langs sømlinjen. Anbefalt sømrom er 1,5 cm.'
+    },
+    hankType: {
+      baer: 'To like hanker sys fast i toppen, én på hver side.',
+      skulder: 'Én lang rem over skulderen. Ca. 70 cm passer de fleste.',
+      justerbar: 'Én rem med spenne. 110–130 cm gir crossbody-lengde. Merket på arket viser hvor spennen skal sitte.',
+      handledd: 'En kort rem rundt håndleddet, vanlig på lommebøker og småvesker.'
+    },
+    hankTeknikk: {
+      enkel: 'Stripen brettes i to og sys langs den åpne kanten. Enklest.',
+      dobbel: 'Kantene brettes mot midten, og så brettes stripen i to. Ingen rå kanter synes.',
+      ror: 'Stripen brettes, sys langs åpningen og vendes. Gir den rundeste hanken.',
+      innbrett: 'Langkantene brettes inn til de to brettelinjene, og stripen sys flatt fra retten. Fin til kork og kunstskinn.'
+    },
+    lukning: {
+      aapen: 'Vesken er åpen øverst.',
+      glidelaas: 'Lukker helt. Merket på for- og baksiden viser hvor den sys.',
+      trykknapp: 'Rask å åpne. Merket viser hvor de to delene skal sitte.',
+      velcro: 'Holder godt og er lett å justere. Merket viser hvor båndene skal sitte.',
+      knapp: 'Knappen sys på den ene siden og løkken på den andre. Merket viser hvor.',
+      snor: 'Kanten brettes til en kanal øverst, og snoren trekkes gjennom.'
+    },
+    lukningPlass: {
+      topp: 'Glidelåsen sys i toppkanten, der vesken åpnes.',
+      flyttbar: 'For lommebok og penal: skyv glidelåsen ned til der åpningen skal være. Den stopper 15 mm over bunnen.'
+    },
+    los: {
+      hankeloopper: 'En lomme du kan ta av og på. Den henger i to løkker rundt hankene.',
+      trykknapp: 'En lomme du kan ta av og på. Den festes til forsiden med trykknapper.',
+      velcro: 'En lomme du kan ta av og på. Den festes til forsiden med velcrobånd.',
+      knapp: 'En lomme du kan ta av og på. Den knappes fast på forsiden.'
+    },
+    stivhet: {
+      stabilisator: { med: 'Stabilisator er fast og holder formen. Bitene er like store som delene og sys med i sømmen.', uten: 'Stabilisator er fast og holder formen. Bitene klippes til sømlinjen og festes innenfor, så sømmen ikke blir tykk.' },
+      vattering: { med: 'Vattering er myk og lun. Bitene er like store som delene og sys med i sømmen.', uten: 'Vattering er myk og lun. Bitene klippes til sømlinjen og festes innenfor, så sømmen ikke blir tykk.' }
+    },
+    utskrift: {
+      a4: 'Skriv ut i 100 % (skru av «Tilpass til side»), og lim arkene sammen etter merkene. På iPad og iPhone ligger filen i Filer-appen, under Nedlastinger.',
+      a3: 'Skriv ut i 100 % (skru av «Tilpass til side»), og lim arkene sammen etter merkene. På iPad og iPhone ligger filen i Filer-appen, under Nedlastinger.',
+      storformat: 'Hele mønsteret på én side i virkelig størrelse. Be trykkeriet skrive ut i 100 %.',
+      idraw: 'Åpne SVG-filen i Inkscape. Den er i virkelig størrelse, så ikke endre målene.',
+      'cameo-basic': 'Åpne DXF-filen i Silhouette Studio. Gratisutgaven leser ikke SVG.',
+      'cameo-designer': 'Åpne SVG-filen i Silhouette Studio. Den er i virkelig størrelse, så ikke endre målene.',
+      cricut: 'Last opp SVG-filen i Design Space, og sjekk at målene er riktige før du skjærer.',
+      scancut: 'Last opp SVG-filen i CanvasWorkspace, og sjekk at målene er riktige før du skjærer.'
     }
-    hintPaa('hintStivhet', stivPaa);
-    hintPaa('hintDekor', !!(state.details.dekor && state.details.dekor.paa));
-    hintPaa('hintFoer', !!(state.details.for && state.details.for.paa));
-    /* v0.6.18: felt som ikke kan virke i den valgte konstruksjonen
-       gråtones og låses, med forklaring i hintet – ingen felt skal
-       ligge å se levende ut uten å endre tegningen */
-    var erFlat = state.base.konstruksjon === 'flat';
-    var erKile = state.base.konstruksjon === 'kile';
-    var erBoxed = state.base.konstruksjon === 'boxed';
-    function laas(wrapperId, feltIder, laasDen) {
-      var w = $(wrapperId);
-      /* v0.6.21: felt som ikke hører til valget, skjules helt –
-         gråtonen og disabled beholdes likevel */
-      if (w) {
-        w.classList.toggle('graatonet', !!laasDen);
-        w.style.display = laasDen ? 'none' : '';
+  };
+  function forklar(id, tekst) {
+    var h = $(id);
+    if (h && h.textContent !== tekst) h.textContent = tekst;
+  }
+  function visRad(id, paa) {
+    var e = $(id);
+    if (e) e.classList.toggle('skjult', !paa);
+  }
+  /* Viser eller skjuler hele feltet rundt en inndata */
+  function visFelt(id, paa) {
+    var e = $(id), f = e && e.closest('.felt');
+    if (f) f.classList.toggle('skjult', !paa);
+  }
+  /* Menyvalg tas ut av listen når de ikke er aktuelle (Safari på iPhone
+     viser menyvalg som bare er skjult). De settes tilbake på samme plass. */
+  var uteValg = [];
+  function valgMulig(selectId, verdi, mulig) {
+    var sel = $(selectId), ute = null;
+    uteValg.forEach(function (u) { if (u.sel === sel && u.o.value === verdi) ute = u; });
+    if (mulig && ute) {
+      sel.insertBefore(ute.o, ute.foer);
+      uteValg.splice(uteValg.indexOf(ute), 1);
+    } else if (!mulig && !ute) {
+      for (var i = 0; i < sel.options.length; i++) {
+        var o = sel.options[i];
+        if (o.value !== verdi) continue;
+        uteValg.push({ sel: sel, o: o, foer: o.nextSibling });
+        sel.removeChild(o);
+        return;
       }
-      feltIder.forEach(function (fid) {
-        var f = $(fid);
-        if (f) f.disabled = !!laasDen;
-      });
     }
-    laas('radDybde', ['fDybde'], erFlat);
-    laas('radHjorne', ['fHjorne'], !erBoxed);
-    laas('radHjorneStorrelse', ['fHjorneStorrelse'], !erBoxed);
-    laas('radAvrundet', ['fAvrundetOn'], erBoxed);
-    laas('radAvrundetRadius', ['fAvrundetRadius', 'btnRad10', 'btnRad20', 'btnRad30'], erBoxed);
-    laas('radKileSammenhengende', ['fKileSammenhengende'], !erKile);
-    /* v0.6.19: glidelås-plasseringen virker bare ved glidelås */
-    laas('radLukningPlass', ['fLukningPlass'], !(state.details.lukning && state.details.lukning.type === 'glidelaas'));
-    /* v0.6.21: skyveren for den flyttbare glidelåsen – bare ved
-       glidelås og «Flyttbar» */
-    laas('radLukningSkyv', ['fLukningSkyv'], !(state.details.lukning && state.details.lukning.type === 'glidelaas' && state.details.lukning.plassering === 'flyttbar'));
-    /* v0.6.21: klaffenes avrunding – skyverne vises bare når klaffen
-       er på og har avrundet form; høyre-skyveren bare ved usymmetri */
-    var lmS2 = state.details.lommer;
-    laas('radKlaffAvr', ['fKlaffAvr', 'fKlaffSym'], !(state.details.lukning.klaff === true && state.details.lukning.klaffForm === 'rundet'));
-    laas('radKlaffAvrH', ['fKlaffAvrH'], !(state.details.lukning.klaff === true && state.details.lukning.klaffForm === 'rundet' && state.details.lukning.klaffSym === false));
-    laas('radInnerKlaffAvr', ['fInnerKlaffAvr', 'fInnerKlaffSym'], !(lmS2.inner.paa && lmS2.inner.klaffPaa && lmS2.inner.klaffForm === 'rundet'));
-    laas('radInnerKlaffAvrH', ['fInnerKlaffAvrH'], !(lmS2.inner.paa && lmS2.inner.klaffPaa && lmS2.inner.klaffForm === 'rundet' && lmS2.inner.klaffSym === false));
-    laas('radYterKlaffAvr', ['fYterKlaffAvr', 'fYterKlaffSym'], !(lmS2.yter.paa && lmS2.yter.klaffPaa && lmS2.yter.klaffForm === 'rundet'));
-    laas('radYterKlaffAvrH', ['fYterKlaffAvrH'], !(lmS2.yter.paa && lmS2.yter.klaffPaa && lmS2.yter.klaffForm === 'rundet' && lmS2.yter.klaffSym === false));
-    laas('radLosKlaffAvr', ['fLosKlaffAvr', 'fLosKlaffSym'], !(lmS2.los.paa && lmS2.los.klaffPaa && lmS2.los.klaffForm === 'rundet'));
-    laas('radLosKlaffAvrH', ['fLosKlaffAvrH'], !(lmS2.los.paa && lmS2.los.klaffPaa && lmS2.los.klaffForm === 'rundet' && lmS2.los.klaffSym === false));
+  }
+  function alleValgTilbake() {
+    uteValg.slice().forEach(function (u) { valgMulig(u.sel.id, u.o.value, true); });
+  }
+
+  /* v0.6.33: skjemaet viser det som hører til valgene, og alt annet som
+     er mulig å velge. Bare det som er avhengig av noe som ikke er valgt,
+     eller som ikke går sammen med valget, skjules. Skjulte valg virker
+     heller ikke på mønsteret (se ettStykkePaa og dekorPaa). */
+  function synkSynlighet() {
+    var b = state.base, d = state.details, lk = d.lukning, lmS2 = d.lommer;
+    var flat = b.konstruksjon === 'flat', kile = b.konstruksjon === 'kile', boxed = b.konstruksjon === 'boxed';
+    var ett = ettStykkePaa(state), hank = d.hank.paa, klaff = lk.klaff === true;
+
+    /* Trinn 1 */
+    visRad('radDybde', !flat);
+    visRad('radHjorne', boxed);
+    visRad('radHjorneStorrelse', boxed);
+    visRad('radAvrundet', !boxed && !ett);
+    visRad('radAvrundetRadius', !boxed && !ett && b.avrundet.paa);
+    visRad('radKileSammenhengende', kile);
+
+    /* Hank, lukning og klaff */
+    visRad('ruteHank', hank);
+    visRad('radLukningPlass', lk.type === 'glidelaas');
+    visRad('radLukningSkyv', lk.type === 'glidelaas' && lk.plassering === 'flyttbar');
+    visRad('radKlaffHoyde', klaff);
+    visRad('radKlaffForm', klaff);
+    visRad('radKlaffEttStykke', klaff && flat && !b.brett && lk.type !== 'glidelaas');
+    valgMulig('velgLukning', 'glidelaas', !ett);
+    visRad('radKlaffAvr', klaff && lk.klaffForm === 'rundet');
+    visRad('radKlaffAvrH', lk.klaffSym === false);
+
+    /* Lommer. I ett stykke tegnes ikke plasseringen av lommene. */
+    visRad('ruteInner', lmS2.inner.paa);
+    visRad('ruteTelefon', lmS2.telefon.paa);
+    visRad('ruteNokkel', lmS2.nokkel.paa);
+    visRad('ruteYter', lmS2.yter.paa);
+    visRad('ruteFlaske', lmS2.flaske.paa);
+    visRad('radSideoem', kile);
+    visRad('ruteSideoem', kile && lmS2.sidesoem.paa);
+    visRad('ruteLos', lmS2.los.paa);
+    ['fInnerSkyv', 'fInnerOppNed', 'fTelefonSkyv', 'fTelefonOppNed', 'fNokkelSkyv', 'fYterSkyv', 'fYterOppNed',
+      'fFlaskeSkyv', 'fFlaskeOppNed', 'fLosSkyv'].forEach(function (id) { visFelt(id, !ett); });
+    [['Inner', lmS2.inner], ['Yter', lmS2.yter], ['Los', lmS2.los]].forEach(function (par) {
+      visRad('rute' + par[0] + 'Klaff', par[1].klaffPaa);
+      visRad('rad' + par[0] + 'KlaffAvr', par[1].klaffForm === 'rundet');
+      visRad('rad' + par[0] + 'KlaffAvrH', par[1].klaffSym === false);
+    });
+    /* Hankelokker trenger en hank å henge i */
+    if (lmS2.los.paa && !hank && lmS2.los.festing === 'hankeloopper') {
+      lmS2.los.festing = 'trykknapp';
+      $('fLosFesting').value = 'trykknapp';
+    }
+    valgMulig('fLosFesting', 'hankeloopper', hank || !lmS2.los.paa);
+
+    /* Dekorasjonsfelt, fôr og stivhet */
+    var dekor = dekorPaa(state);
+    visRad('ruteDekor', !b.brett);
+    visRad('radDekorBak', dekor && !ett);
+    visRad('radDekorMargin', dekor);
+    visRad('radDekorPaaLommer', dekor && (lmS2.yter.paa || lmS2.los.paa));
+    visRad('ruteFor', !ett);
+    var stiv = { Forside: !ett, Bakside: !ett, Klaff: klaff && !ett, Hank: hank, Yter: lmS2.yter.paa, Los: lmS2.los.paa, Inner: lmS2.inner.paa };
+    var stivMulig = false, stivValgt = false;
+    Object.keys(stiv).forEach(function (k) {
+      visRad('radStiv' + k, stiv[k]);
+      if (stiv[k]) stivMulig = true;
+      if (stiv[k] && d.stivhet.deler[k.toLowerCase()]) stivValgt = true;
+    });
+    visRad('ruteStivhet', stivMulig);
+    visRad('radStivhetType', stivValgt);
+    visRad('radStivhetSoem', stivValgt);
+
+    /* Stofflisten: bare deler som finnes */
+    visRad('radStoffBakside', !ett);
+    $('merkStoffForside').textContent = ett ? 'Vesken (ett stykke)' : 'Forside';
+    $('merkStoffBakside').textContent = klaff ? 'Bakside og klaff' : 'Bakside';
+    visRad('radStoffBunn', kile);
+    visRad('radStoffHank', hank);
+    visRad('radStoffLommer', lmS2.inner.paa || lmS2.telefon.paa || lmS2.nokkel.paa || lmS2.yter.paa || lmS2.flaske.paa || lmS2.los.paa || (kile && lmS2.sidesoem.paa));
+
+    /* Forklaringene */
+    var F = FORKLARING;
+    var merke = function (tekst, panel) { return ett ? tekst : tekst + ' Merket på ' + panel + ' viser hvor den skal sitte.'; };
+    var inni = (d.for && d.for.paa && !ett) ? 'fôret' : 'baksiden';
+    forklar('hintKonstruksjon', F.konstruksjon[b.konstruksjon] || '');
+    forklar('hintHjorne', F.hjorne[b.hjornemerking] || F.hjorne.strek);
+    forklar('hintAvrundet', kile ? 'Bunnen følger rundingen. Klipp små hakk i sømrommet på bunnen der den bøyes, så legger den seg pent rundt.' : 'De nederste hjørnene på for- og baksiden blir runde.');
+    forklar('hintStoff', STOFF_TIPS[b.stofftykkelse] || STOFF_TIPS.middels);
+    forklar('hintSoemtype', F.soemtype[b.soemtype] || F.soemtype.vanlig);
+    forklar('hintHankType', F.hankType[d.hank.type] || F.hankType.baer);
+    forklar('hintHankTeknikk', F.hankTeknikk[d.hank.teknikk] || F.hankTeknikk.enkel);
+    forklar('hintLukning', (klaff && lk.type === 'snor') ? 'En sydd snorhank nederst på klaffen holder snoren.' : (F.lukning[lk.type] || F.lukning.aapen));
+    forklar('hintLukningPlass', F.lukningPlass[lk.plassering] || F.lukningPlass.topp);
+    forklar('hintInner', merke('Lommen sys inni vesken.', inni));
+    forklar('hintTelefon', merke('En smal, stående lomme inni vesken.', inni));
+    forklar('hintYter', merke('Lommen sys utenpå forsiden. Brettemonnet øverst brettes bak og sys fast.', 'forsiden'));
+    forklar('hintFlaske', merke('En dyp lomme utenpå forsiden, til drikkeflaske eller kaffekopp.', 'forsiden'));
+    forklar('hintLos', F.los[lmS2.los.festing] || F.los.hankeloopper);
+    forklar('hintStivhet', stivValgt ? F.stivhet[d.stivhet.type === 'vattering' ? 'vattering' : 'stabilisator'][d.stivhet.soemrom === 'uten' ? 'uten' : 'med'] : 'Kryss av delene som skal være stive eller vatterte. Appen lager egne klippebiter til dem.');
+
     function klaffVerdiTekst(id, verdi, autoTekst) {
       var e2 = $(id);
       /* v0.6.31: klaff-avhandlingene vises i valgt målenhet */
@@ -4649,19 +4641,19 @@ if (typeof module !== 'undefined' && module.exports) {
     /* v0.6.28: lommenes plasserings-skyvere – merkelappen sier
        hvor lommen havner, i den målenheten du har valgt */
     var eSkyv = state.enhet || 'cm';
-    function skyvVerdiTekst(id, mm, siderett) {
+    function skyvVerdiTekst(id, mm, siderett, nullTekst) {
       var elS = $(id);
       if (!elS) return;
       var v = Math.round(mmTilEnhet(mm || 0, eSkyv) * 10) / 10;
-      if (v === 0) { elS.textContent = 'midt på'; return; }
+      if (v === 0) { elS.textContent = nullTekst || 'midt på'; return; }
       if (siderett) elS.textContent = (v > 0 ? v + ' ' + eSkyv + ' mot høyre' : (-v) + ' ' + eSkyv + ' mot venstre');
       else elS.textContent = (v > 0 ? v + ' ' + eSkyv + ' ned' : (-v) + ' ' + eSkyv + ' opp');
     }
     skyvVerdiTekst('InnerSkyvVerdi', lmS2.inner && lmS2.inner.skyv, true);
     skyvVerdiTekst('InnerOppNedVerdi', lmS2.inner && lmS2.inner.skyvY, false);
-    skyvVerdiTekst('TelefonSkyvVerdi', lmS2.telefon && lmS2.telefon.skyv, true);
+    skyvVerdiTekst('TelefonSkyvVerdi', lmS2.telefon && lmS2.telefon.skyv, true, lmS2.inner.paa ? 'ved siden av innerlommen' : '');
     skyvVerdiTekst('TelefonOppNedVerdi', lmS2.telefon && lmS2.telefon.skyvY, false);
-    skyvVerdiTekst('NokkelSkyvVerdi', lmS2.nokkel && lmS2.nokkel.skyv, true);
+    skyvVerdiTekst('NokkelSkyvVerdi', lmS2.nokkel && lmS2.nokkel.skyv, true, 'oppe til høyre');
     skyvVerdiTekst('YterSkyvVerdi', lmS2.yter && lmS2.yter.skyv, true);
     skyvVerdiTekst('YterOppNedVerdi', lmS2.yter && lmS2.yter.skyvY, false);
     skyvVerdiTekst('FlaskeSkyvVerdi', lmS2.flaske && lmS2.flaske.skyv, true);
@@ -4670,9 +4662,9 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   /* v0.6.10: brettboksene er brukerstyrt – nivået blander seg ikke
-     lenger inn. Alle boksene (også sømguiden) starter lukket, og
+     lenger inn. Alle boksene starter lukket, og
      appen husker hva du valgte sist (state.ui.brettAapn). */
-  var BRETT_BOKSER = ['grpDelNavn', 'grpTekstPlass', 'grpEksportAvansert', 'grpSoemguide', 'grpStoffberegning', 'grpRomSjekk', 'grpStoffliste'];
+  var BRETT_BOKSER = ['grpDelNavn', 'grpTekstPlass', 'grpEksportAvansert', 'grpStoffberegning', 'grpRomSjekk', 'grpStoffliste'];
   function synkBrettBokser() {
     BRETT_BOKSER.forEach(function (id) {
       var boks = $(id);
@@ -4764,21 +4756,21 @@ if (typeof module !== 'undefined' && module.exports) {
       knapp.setAttribute('aria-expanded', aapen ? 'false' : 'true');
     }
   }
+  /* v0.6.33: nøyaktig én knapp per forklaring. Skjemaet fylles på nytt
+     ved mange valg, og før kom det en ekstra knapp for hver gang. */
   function lagHintVipper() {
-    var felter = document.querySelectorAll('.felt');
-    for (var i = 0; i < felter.length; i++) {
-      var tips = felter[i].querySelectorAll('.hint');
-      for (var j = 0; j < tips.length; j++) (function (h) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'hint-vippe';
-        b.textContent = 'Forklaring';
-        b.addEventListener('click', function () { vippHint(b, h); });
-        if (h.parentNode && typeof h.parentNode.insertBefore === 'function') {
-          h.parentNode.insertBefore(b, h);
-        }
-      })(tips[j]);
-    }
+    var tips = document.querySelectorAll('#panel .hint');
+    for (var j = 0; j < tips.length; j++) (function (h) {
+      if (h.dataset.vippe) return;
+      h.dataset.vippe = '1';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hint-vippe';
+      b.textContent = 'Forklaring';
+      b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', function () { vippHint(b, h); });
+      h.parentNode.insertBefore(b, h);
+    })(tips[j]);
   }
   try { window.lagHintVipper = lagHintVipper; window.vippHint = vippHint; } catch (e) {}
   try { window.lupeBeregn = lupeBeregn; window.lupeVis = lupeVis; window.lupeSkjul = lupeSkjul; window.oppdaterLupeKlone = oppdaterLupeKlone; } catch (e) {}
@@ -4982,6 +4974,8 @@ if (typeof module !== 'undefined' && module.exports) {
     if (velg.value !== naverende) velg.value = naverende;
     var rute = $('ruteValgtDel');
     rute.classList.toggle('skjult', !naverende);
+    $('btnZoomDel').classList.toggle('skjult', !naverende);
+    $('btnVisHele').classList.toggle('skjult', !naverende);
     var navnFelt = $('valgtDelNavn');
     navnFelt.dataset.del = naverende || '';
     var del = null;
@@ -5060,8 +5054,8 @@ if (typeof module !== 'undefined' && module.exports) {
     estBoks.appendChild(lagEl('div', null, 'Estimert stoffbehov (ytterstoff): ' + est.tekst +
       (state.ui.monsterretning ? ' (med mønsterretning, ingen rotering av deler)' : '')));
     estBoks.appendChild(lagEl('div', null, est.resirkulert
-      ? 'Resirkulerte tekstiler: anslag med 25 % slingringsmonn og bredere kantmargin, fordi gjenbruksplagg er uregelmessige. Mål opp det brukbare arealet av hvert plagg (unngå sömmer, gnestrekk og flekker), og legg symønsterdelene ut på plagget før du klipper. Husk fôr og vliselin separat.'
-      : 'Anslag med 10 % slingringsmonn. Husk fôr og vliselin separat.'));
+      ? '25 % ekstra er lagt til, fordi gjenbruksplagg er uregelmessige. Legg symønsterdelene ut på plagget før du klipper, og unngå sømmer, slitasje og flekker.'
+      : '10 % ekstra er lagt til.'));
     if (forDeler.length) {
       var fest = stoffEstimat(state, forDeler);
       estBoks.appendChild(lagEl('div', null, 'Fôr (foringsstoff) separat: ' + fest.tekst));
@@ -5333,7 +5327,13 @@ if (typeof module !== 'undefined' && module.exports) {
     var p = state.ui.profilPlotter;
     var matteMaskiner = (p === 'cricut' || p === 'scancut' || p === 'cameo-basic' || p === 'cameo-designer');
     $('matteRad').style.display = (!skriver && matteMaskiner) ? '' : 'none';
-    $('dashRad').style.display = skriver ? 'none' : '';
+    /* Cricut og ScanNCut må ha segmenter, så der er det ikke noe valg */
+    $('dashRad').style.display = (skriver || p === 'cricut' || p === 'scancut') ? 'none' : '';
+    var flislagt = skriver && state.ui.profilSkriver !== 'storformat';
+    visRad('radOversiktskart', flislagt);
+    visRad('radKalibrering', flislagt);
+    forklar('hintArk', flislagt ? 'Appen legger delene slik at det blir færrest mulig ark, og hopper over tomme ark. Mål kontrollruten med linjal før du klipper: den skal være 50 × 50 mm.' : 'Mål kontrollruten før du klipper: den skal være 50 × 50 mm.');
+    forklar('hintUtskrift', FORKLARING.utskrift[skriver ? state.ui.profilSkriver : p]);
     $('maalSjekkRad').style.display = skriver ? '' : 'none';
     if (!skriver && (p === 'cricut' || p === 'scancut')) {
       state.ui.dashSegmenter = true;
@@ -5357,7 +5357,7 @@ if (typeof module !== 'undefined' && module.exports) {
     ];
     /* I penplotter-modus er PDF-en til plotterbruk: hel side 1:1,
        ikke flislagt utskriftspapir. */
-    if (!skriver) knapper = knapper.filter(function (k) { return k.id !== 'flis'; });
+    if (primar !== 'flis') knapper = knapper.filter(function (k) { return k.id !== 'flis'; });
     knapper.forEach(function (k) {
       /* v0.2.9: alle nedlastingsknapper er like store (full bredde,
          samme tekststørrelse) – CSS i #hovedKnapper styrer utseendet. */
