@@ -2,6 +2,24 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.32 (desember 2026)
+
+Feilrettinger. Har du skrevet ut et mønster med hjørneutskjæringer, kile med runde hjørner, «klipp mot brett» eller hank som rør i en eldre versjon, bør du skrive det ut på nytt.
+
+- SVG-filene er gyldige igjen, også med tekst på arket.
+- «Klipp ut hjørnefirkantene» klipper nå firkanter, ikke skrå hjørner, og gir nøyaktig den dybden du har valgt.
+- Hjørner som bare merkes: skråstreken er borte. Sy langs firkantens indre sider.
+- Kile med runde hjørner: bunnen er lang nok til å følge rundingen, og appen måler at sømlengdene faktisk passer sammen.
+- Runde bunnhjørner er like på begge sider. Før ble bunnlinjen litt skjev ved venstre hjørne.
+- Flaskevesken er 13 cm bred (var 10 cm), slik at en halvlitersflaske får plass. «Passer tingene mine?» regner med omkretsen til flasken.
+- Hank som sys som rør får den bredden du har valgt (ble før ett sømrom for bred).
+- «Klipp mot brett»: lomme- og lukkemerker står riktig i forhold til bretten, og stoffanslaget regner med dobbelt stoff.
+- Fôret har samme sømlinje og hjørnemerker som ytterstoffet.
+- En ny mal arver ikke lenger klaff, rem og lommer fra den forrige. Sømrom, sømtype og stoffvalg beholdes.
+- Tomme målfelt bruker standardmålet, og bytte av målenhet endrer ikke lenger målene. Tommer vises med to desimaler.
+- «Hele designet (auto)» og «Tilpass til vindu» viser hele designet, og «100 %» er virkelig størrelse.
+- Stabilisator og vattering regnes for seg i stoffanslaget, og for- og bakside telles ikke lenger også som «Bunn og sidepanel» i stofflisten.
+
 ## v0.2.9 (desember 2026)
 
 - Skillelinje mellom verktøykolonnen og designvinduet: dra med musen (eller fingeren), juster med piltastene, nullstill med dobbeltklikk. Bredden lagres.

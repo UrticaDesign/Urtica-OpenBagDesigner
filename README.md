@@ -4,7 +4,7 @@ Gratis symønstergenerator for vesker, som **én enkelt HTML-fil**.
 
 Last ned `index.html`, åpne den i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
 
-**Nåværende versjon: v0.2.9** (versjonsnummeret står øverst i appen).
+**Nåværende versjon: v0.6.32** (versjonsnummeret står øverst i appen).
 
 ## Kom i gang
 
