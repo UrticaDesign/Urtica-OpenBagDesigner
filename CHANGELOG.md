@@ -2,6 +2,73 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.37 (desember 2026)
+
+- Vesken kan ha flere lommer av samme slag, opptil seks av hver. Trykk «Én til» i kortet til lommen. Hver lomme har sin egen type, størrelse og plassering.
+- Appen finner ledig plass til den nye lommen. Er det trangt, gjør den den nye lommen mindre, og den sier ifra hvis lommer dekker hverandre.
+- Helt like lommer deler mønsterdel, så det går mindre papir. Arket viser hvor mange du skal klippe.
+- Egne navn på lommer og klaffer kommer nå med på arket.
+- Tykke stoffer er møbelstoff, kanvas og denim. Lær og kork er tatt bort.
+- Nøkkelstroppen er med i stofflisten.
+- «Last ned PDF» står i øverste linje, også på mobil.
+
+## v0.6.36 (desember 2026)
+
+- Voksduk er tatt bort fra stofftipsene. Lagrede design virker som før.
+
+## v0.6.35 (desember 2026)
+
+- Fôr står øverst i trinn 2. Innerlomme og telefonlomme sys på fôret, og vises når du har valgt fôr. Eldre design med innerlomme uten fôr får fôr når de åpnes, så lommen blir med videre.
+- Lommene velges samlet øverst i lommeavdelingen. Hver lomme du velger, får sitt eget kort med type, størrelse og plassering, og bare ett kort er åpent om gangen.
+- Alle lommene har flere typer:
+  - Påsatt lomme: flat, med belg, med legg, med strikk eller innfelt med glidelås.
+  - Innerlomme: flat, med belg, med strikk eller innfelt med glidelås.
+  - Telefonlomme: åpen, med strikk eller med klaff.
+  - Flaskelomme: flat, med belg eller med strikk.
+  - Løs lomme: ett lag, pose med for- og bakside eller pose med belg.
+  - Sidesømslomme: rett pose eller pose med rund bunn.
+  - Nøkkelstropp: med ring, med karabinkrok eller som stoffløkke.
+- Åtte nye maler: skulderveske med klaff, postveske, PC-veske, strandveske, matveske, gympose, toalettveske og stelleveske. Handlenettet har fått nye mål. Lommebok og penal er tatt bort.
+- Veske i ett stykke kan ha fôr. Da klippes det ene av de to stykkene i fôrstoff.
+- Brettelinjen øverst på den påsatte lommen lå ett sømrom for høyt, så lommen ble litt høyere enn målet. Den er flyttet.
+- Kunstskinn er tatt bort som stofforslag. Lagrede design virker som før.
+
+## v0.6.34 (desember 2026)
+
+- Filnavnet du skriver i Trinn 3, står stort øverst på hver mønsterdel, over delnavnet og malens navn. Du velger høyden med en slider, fra 0,5 til 4 cm. På små deler krymper det, så det får plass.
+- Malens navn på delene kan også gjøres større, opptil 2 cm.
+- Kontrollruten på 5 × 5 cm får ny plass når mønsterdelene endres. Hele ruten ligger på ett ark, og bare på et ark som skrives ut uansett. Den krever derfor aldri ekstra papir.
+- Du kan dra kontrollruten dit du vil i tegningen, eller velge mønsterdel og flytte den med slidere.
+
+## v0.6.33 (desember 2026)
+
+- Bare én forklaring hvert sted, og den handler om det du har valgt akkurat nå. Før kom det en ny «Forklaring»-knapp hver gang du endret noen av valgene.
+- Skjemaet viser det som hører til valgene dine og alt annet som er mulig. Bare det som ikke er aktuelt, skjules, og skjulte valg virker ikke på mønsteret.
+- Runde hjørner i bunnen styres med én slider, fra rette hjørner til helt rund bunn. De tre knappene er borte. Dekorasjonsfeltet følger rundingen, og appen sier ifra hvis en lomme stikker utenfor.
+- Slidere under målene for vesken, hanken, klaffene og lommene. Du kan fortsatt skrive tallet selv.
+- Fôr og stabilisator eller vattering kan bruke samme mønsterdel som ytterstoffet. Da blir det færre deler på arket. Du velger det for hver av dem.
+- Innerlommen og den påsatte lommen kan deles i inntil åtte rom, like brede eller smale rom til penner og ett stort.
+- To hanker med stabilisator får to stabilisatorbiter, ikke én.
+- Knappen «Last ned PDF» over tegningen var hvit med hvit tekst. Den er grønn igjen.
+
+## v0.6.32 (desember 2026)
+
+Feilrettinger. Har du skrevet ut et mønster med hjørneutskjæringer, kile med runde hjørner, «klipp mot brett» eller hank som rør i en eldre versjon, bør du skrive det ut på nytt.
+
+- SVG-filene er gyldige igjen, også med tekst på arket.
+- «Klipp ut hjørnefirkantene» klipper nå firkanter, ikke skrå hjørner, og gir nøyaktig den dybden du har valgt.
+- Hjørner som bare merkes: skråstreken er borte. Sy langs firkantens indre sider.
+- Kile med runde hjørner: bunnen er lang nok til å følge rundingen, og appen måler at sømlengdene faktisk passer sammen.
+- Runde bunnhjørner er like på begge sider. Før ble bunnlinjen litt skjev ved venstre hjørne.
+- Flaskevesken er 13 cm bred (var 10 cm), slik at en halvlitersflaske får plass. «Passer tingene mine?» regner med omkretsen til flasken.
+- Hank som sys som rør får den bredden du har valgt (ble før ett sømrom for bred).
+- «Klipp mot brett»: lomme- og lukkemerker står riktig i forhold til bretten, og stoffanslaget regner med dobbelt stoff.
+- Fôret har samme sømlinje og hjørnemerker som ytterstoffet.
+- En ny mal arver ikke lenger klaff, rem og lommer fra den forrige. Sømrom, sømtype og stoffvalg beholdes.
+- Tomme målfelt bruker standardmålet, og bytte av målenhet endrer ikke lenger målene. Tommer vises med to desimaler.
+- «Hele designet (auto)» og «Tilpass til vindu» viser hele designet, og «100 %» er virkelig størrelse.
+- Stabilisator og vattering regnes for seg i stoffanslaget, og for- og bakside telles ikke lenger også som «Bunn og sidepanel» i stofflisten.
+
 ## v0.2.9 (desember 2026)
 
 - Skillelinje mellom verktøykolonnen og designvinduet: dra med musen (eller fingeren), juster med piltastene, nullstill med dobbeltklikk. Bredden lagres.
