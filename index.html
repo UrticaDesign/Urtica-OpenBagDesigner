@@ -6,7 +6,9 @@
 <title>Urtica OpenBagDesigner (M)</title>
 <!--
   ============================================================
-  Urtica OpenBagDesigner v0.6.35
+  Urtica OpenBagDesigner v0.6.36
+  ------------------------------------------------------------
+  Nytt i v0.6.36: voksduk er tatt ut av stofftipsene.
   ------------------------------------------------------------
   Nytt i v0.6.35: fôr står øverst i trinn 2, og innerlomme og
   telefonlomme kommer når vesken har fôr. Lommene velges samlet, og
@@ -627,7 +629,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
     <h1>Urtica OpenBagDesigner (M)</h1>
-    <span class="versjon" id="versjonTekst">v0.6.35 · skala 1:1 · 100 % offline</span>
+    <span class="versjon" id="versjonTekst">v0.6.36 · skala 1:1 · 100 % offline</span>
   </div>
   <div class="topp-knapper">
     <div class="topp-gruppe" role="group" aria-label="Velg nivå">
@@ -1915,7 +1917,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.35';
+var UOBD_VERSJON = 'v0.6.36';
 
 /* v0.6.4: sømtype – 'vanlig' (standard) syes langs den stiplede
    sømlinjen; 'fransk' sys først langs den ekstra korte linjen midt
@@ -1925,11 +1927,11 @@ var UOBD_VERSJON = 'v0.6.35';
 var SOEMTYPE_VALG = ['vanlig', 'fransk', 'innbrettet', 'flatfell'];
 var SOEMTYPE_NAVN = { vanlig: 'Vanlig søm', fransk: 'Fransk søm', innbrettet: 'Innbrettet kant', flatfell: 'Flatfellsøm' };
 /* v0.6.11: stofftykkelse gir anbefalt stinglengde */
-var STOFF_NAVN = { tynt: 'Tynt (tynn bomull)', middels: 'Middels (bomullslerret)', tykt: 'Tykt (lær, kork, voksduk)' };
+var STOFF_NAVN = { tynt: 'Tynt (tynn bomull)', middels: 'Middels (bomullslerret)', tykt: 'Tykt (lær, kork, dongeri)' };
 var STOFF_TIPS = {
   tynt: 'Tynt stoff: stinglengde ca. 2,5–3,0 mm, og kraftigere tråd enn stoffet.',
   middels: 'Middels stoff: stinglengde ca. 3,0–3,5 mm – passe til de fleste vesker.',
-  tykt: 'Tykt stoff (lær, kork, voksduk): stinglengde ca. 3,5–4,0 mm og kraftig tråd.'
+  tykt: 'Tykt stoff (lær, kork, dongeri): stinglengde ca. 3,5–4,0 mm og kraftig tråd.'
 };
 
 /* v0.6.9: lukkevalg – gjelder både lommene og selve vesken.
@@ -4902,7 +4904,7 @@ if (typeof module !== 'undefined' && module.exports) {
     soemtype: {
       vanlig: 'Sy rett mot rett langs den stiplede sømlinjen. Enklest, og passer til det meste. Anbefalt sømrom er 1 cm.',
       fransk: 'Skjuler rå kanter helt, og er finest i tynt stoff uten fôr. Sy først vrangsidene mot hverandre langs den korte stiplede linjen midt i sømrommet. Vend, og sy langs sømlinjen. Anbefalt sømrom er 1,5 cm.',
-      innbrettet: 'Brett kanten inn til den stiplede linjen, brett en gang til, og sy langs sømlinjen. Fin til tykt stoff og voksduk. Anbefalt sømrom er 1 cm.',
+      innbrettet: 'Brett kanten inn til den stiplede linjen, brett en gang til, og sy langs sømlinjen. Fin til tykt stoff. Anbefalt sømrom er 1 cm.',
       flatfell: 'Ekstra sterk, som på dongeribukser. Sy først langs den korte stiplede linjen midt i sømrommet, brett det ene sømrommet rundt det andre, og stikk det flatt langs sømlinjen. Anbefalt sømrom er 1,5 cm.'
     },
     hankType: {

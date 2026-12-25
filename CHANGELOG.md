@@ -2,6 +2,10 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.36 (desember 2026)
+
+- Voksduk er tatt bort fra stofftipsene. Lagrede design virker som før.
+
 ## v0.6.35 (desember 2026)
 
 - Fôr står øverst i trinn 2. Innerlomme og telefonlomme sys på fôret, og vises når du har valgt fôr. Eldre design med innerlomme uten fôr får fôr når de åpnes, så lommen blir med videre.
