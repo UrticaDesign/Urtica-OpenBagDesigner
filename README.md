@@ -4,14 +4,14 @@ Gratis symønstergenerator for vesker, som **én enkelt HTML-fil**.
 
 Last ned `index.html`, åpne den i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
 
-**Nåværende versjon: v0.6.36** (versjonsnummeret står øverst i appen).
+**Nåværende versjon: v0.6.37** (versjonsnummeret står øverst i appen).
 
-**[Åpne appen i nettleseren](https://claude.ai/artifact/CPWFviyjdS6VMtLvsr1gSQ)** (nettutgave på claude.ai – lagring av DXF krever den nedlastede filen)
+**[Åpne appen i nettleseren](https://urticadesign.github.io/Urtica-OpenBagDesigner/)** – uten å laste ned noe. Hold inne lenken (eller Ctrl/Cmd-klikk) for å åpne den i ny fane.
 
 ## Kom i gang
 
-1. Last ned `index.html` fra denne siden (grønn «Code»-knapp → «Download file», eller klikk på filen og Last ned).
-2. Åpne filen i en vanlig nettleser, f.eks. Firefox, Chrome, Edge eller Safari – også på iPad.
+1. Åpne appen med lenken over, eller last ned `index.html` fra denne siden (grønn «Code»-knapp → «Download file», eller klikk på filen og Last ned).
+2. Har du lastet den ned: åpne filen i en vanlig nettleser, f.eks. Firefox, Chrome, Edge eller Safari – også på iPad.
 3. Skriv inn målene dine, se mønsteret tegne seg live, og last ned mønsteret som PDF (flislagt A4/A3 eller hel side til storformat/penplotter), SVG eller DXF til skjæremaskin.
 4. Skriv alltid ut i 100 % / faktisk størrelse, og mål kontrollruten (50 × 50 mm) med linjal før du klipper stoff.
 
@@ -23,7 +23,7 @@ Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
 - Hjørner som merkes med strek (anbefalt, sparer stoff) eller klassiske hjørneutklipp
 - Hank i tre teknikker: brettes på midten, brettes to ganger (ingen rå kanter synlige) eller sys som rør og vendes
 - Ferdige maler, for eksempel handlenett, skulderveske, postveske, PC-veske, strandveske og stelleveske
-- Sju slags lommer og stropper i flere typer: flate, med belg, legg eller strikk, og innfelt med glidelås. Fôr gir plass til innerlomme og telefonlomme
+- Sju slags lommer og stropper i flere typer: flate, med belg, legg eller strikk, og innfelt med glidelås. Vesken kan ha opptil seks av samme slag. Fôr gir plass til innerlomme og telefonlomme
 - Dekorasjonsfelt (trygg sone) som holder avstand til søm og bunn
 - Målesjekk med B- og H-mål per del, kontrollrute 50 × 50 mm og kalibreringsside
 - Bærekraftig utskrift: delene pakkes for færrest mulig ark, og bare ark med mønsterdeler skrives ut; oversiktskart, kalibreringsside og kontrollrute kan slås av

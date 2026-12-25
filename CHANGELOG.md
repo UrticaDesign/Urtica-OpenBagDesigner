@@ -2,6 +2,16 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.37 (desember 2026)
+
+- Vesken kan ha flere lommer av samme slag, opptil seks av hver. Trykk «Én til» i kortet til lommen. Hver lomme har sin egen type, størrelse og plassering.
+- Appen finner ledig plass til den nye lommen. Er det trangt, gjør den den nye lommen mindre, og den sier ifra hvis lommer dekker hverandre.
+- Helt like lommer deler mønsterdel, så det går mindre papir. Arket viser hvor mange du skal klippe.
+- Egne navn på lommer og klaffer kommer nå med på arket.
+- Tykke stoffer er møbelstoff, kanvas og denim. Lær og kork er tatt bort.
+- Nøkkelstroppen er med i stofflisten.
+- «Last ned PDF» står i øverste linje, også på mobil.
+
 ## v0.6.36 (desember 2026)
 
 - Voksduk er tatt bort fra stofftipsene. Lagrede design virker som før.

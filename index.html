@@ -6,7 +6,12 @@
 <title>Urtica OpenBagDesigner (M)</title>
 <!--
   ============================================================
-  Urtica OpenBagDesigner v0.6.36
+  Urtica OpenBagDesigner v0.6.37
+  ------------------------------------------------------------
+  Nytt i v0.6.37: vesken kan ha flere lommer av samme slag, opptil
+  seks av hver, med egen type, størrelse og plassering. Tykke
+  stoffer er møbelstoff, kanvas og denim, ikke lær og kork.
+  «Last ned PDF» står i øverste linje.
   ------------------------------------------------------------
   Nytt i v0.6.36: voksduk er tatt ut av stofftipsene.
   ------------------------------------------------------------
@@ -433,6 +438,10 @@ header .brand svg{display:block}
 .nivaa-gruppe button.aktiv{background:var(--gronn);color:#fff}
 /* v0.6.6: øverst er knappene samlet i merkte grupper */
 .topp-knapper{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto;align-items:stretch}
+/* v0.6.37: «Last ned PDF» står i øverste linje, også på mobil */
+header #navLastNed{margin-left:auto;order:1;padding:8px 16px;min-height:40px;font-size:.9rem;border-radius:8px}
+header .topp-knapper{order:2;margin-left:0}
+@media (max-width:740px){header{gap:10px}header .tittel{flex:1;min-width:0}header h1{font-size:1rem}header #navLastNed{padding:8px 12px;font-size:.85rem}header .topp-knapper{width:100%}}
 .topp-gruppe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--linje);border-radius:10px;background:#fbfcfd}
 .topp-gruppe-merke{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--myk);font-weight:700;margin-right:2px}
 /* v0.6.7: feltvisning i verktøypanelet er et brukervalg */
@@ -519,6 +528,13 @@ body.erfaren .steg-merkelapp{display:none}
 .lomme-kort[open]{border-color:var(--gronn)}
 .lomme-navn{font-weight:600}
 .lomme-info{margin-left:auto;text-align:right;color:var(--myk);font-size:.76rem}
+.lomme-rader{display:contents}
+.lomme-rad{display:flex;width:100%;align-items:center;gap:8px;min-height:44px;padding:4px 10px;margin:6px 0;border:1px solid var(--linje);border-radius:8px;background:#fff;color:inherit;font:inherit;font-size:.88rem;text-align:left;cursor:pointer}
+.lomme-rad::before{content:"▸";color:var(--gronn)}
+.lomme-knapper{flex-direction:row;flex-wrap:wrap;gap:8px}
+.lomme-knapper button{min-height:40px;padding:4px 12px;border:1px solid var(--gronn);border-radius:8px;background:#fff;color:var(--gronn);font-size:.85rem;font-weight:600}
+.lomme-knapper button:first-child{background:var(--gronn);color:#fff}
+.lomme-knapper button:disabled{opacity:.5}
 .lomme-kort>.rute{padding:2px 10px 10px}
 .rute>.felt-hel{grid-column:1/-1}
 details.brett-boks{border:1px dashed var(--gronn-mid);border-radius:10px;padding:8px 12px;margin:10px 0 4px;background:#fbfdfc}
@@ -541,10 +557,6 @@ details.brett-boks[open] summary{margin-bottom:6px}
 .verktoy-gruppe .felt-liten{gap:8px}
 .verktoy-innstillinger{margin-left:auto}
 #visningVerktoy select{min-width:200px;max-width:100%}
-/* v0.6.8: «Last ned PDF» bor i verktøylinjen over forhåndsvisningen,
-   der du ser designet – grønn, med nedlastingsikon */
-.verktoy-nedlasting{flex:none}
-#visningVerktoy .verktoy-nedlasting #navLastNed{background:#0e7a5f;color:#fff;border:none;padding:7px 16px;font-size:.9rem;border-radius:8px}
 #svgWrap{position:relative;flex:1;min-height:320px;background:#fff;border:1px solid var(--linje);border-radius:10px;overflow:hidden;cursor:grab;contain:paint;touch-action:none}
 #svgWrap:active{cursor:grabbing}
 #svgInnhold{position:absolute;top:0;left:0;transform-origin:0 0}
@@ -629,8 +641,9 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
     <h1>Urtica OpenBagDesigner (M)</h1>
-    <span class="versjon" id="versjonTekst">v0.6.36 · skala 1:1 · 100 % offline</span>
+    <span class="versjon" id="versjonTekst">v0.6.37 · skala 1:1 · 100 % offline</span>
   </div>
+  <button type="button" id="navLastNed" class="nedlast">Last ned PDF</button>
   <div class="topp-knapper">
     <div class="topp-gruppe" role="group" aria-label="Velg nivå">
       <span class="topp-gruppe-merke">Nivå</span>
@@ -776,7 +789,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <select id="fStoff">
               <option value="tynt">Tynt (f.eks. tynn bomull)</option>
               <option value="middels" selected>Middels (f.eks. bomullslerret) – standard</option>
-              <option value="tykt">Tykt (f.eks. kork eller kraftig dongeri)</option>
+              <option value="tykt">Tykt (f.eks. møbelstoff eller kanvas)</option>
             </select>
             <span class="hint" id="hintStoff"></span>
           </div>
@@ -925,21 +938,26 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <p class="hint" id="hintLommer"></p>
         <div class="lomme-del">Utenpå vesken</div>
         <div class="lomme-velger">
-        <label class="lomme-brikke"><input type="checkbox" id="fYterOn"><span>Påsatt lomme</span></label>
-        <label class="lomme-brikke"><input type="checkbox" id="fFlaskeOn"><span>Flaskelomme</span></label>
+        <label class="lomme-brikke"><input type="checkbox" id="fYterOn"><span id="merkYterOn">Påsatt lomme</span></label>
+        <label class="lomme-brikke"><input type="checkbox" id="fFlaskeOn"><span id="merkFlaskeOn">Flaskelomme</span></label>
         <label class="lomme-brikke" id="radSideoem"><input type="checkbox" id="fSideoemOn"><span>Sidesømslomme</span></label>
-        <label class="lomme-brikke"><input type="checkbox" id="fLosOn"><span>Løs lomme</span></label>
+        <label class="lomme-brikke"><input type="checkbox" id="fLosOn"><span id="merkLosOn">Løs lomme</span></label>
         </div>
         <div class="lomme-del">Inni vesken</div>
         <div class="lomme-velger">
-        <label class="lomme-brikke" id="radInner"><input type="checkbox" id="fInnerOn"><span>Innerlomme</span></label>
-        <label class="lomme-brikke" id="radTelefon"><input type="checkbox" id="fTelefonOn"><span>Telefonlomme</span></label>
-        <label class="lomme-brikke"><input type="checkbox" id="fNokkelOn"><span>Nøkkelstropp</span></label>
+        <label class="lomme-brikke" id="radInner"><input type="checkbox" id="fInnerOn"><span id="merkInnerOn">Innerlomme</span></label>
+        <label class="lomme-brikke" id="radTelefon"><input type="checkbox" id="fTelefonOn"><span id="merkTelefonOn">Telefonlomme</span></label>
+        <label class="lomme-brikke"><input type="checkbox" id="fNokkelOn"><span id="merkNokkelOn">Nøkkelstropp</span></label>
         </div>
         <div class="lomme-del" id="titDineLommer">Dine lommer – trykk for å endre</div>
+      <div class="lomme-rader" id="forYter"></div>
       <details class="lomme-kort" id="kortYter">
         <summary><span class="lomme-navn">Påsatt lomme</span><span class="lomme-info" id="infoYter"></span></summary>
         <div class="rute" id="ruteYter">
+          <div class="felt hel lomme-knapper">
+            <button type="button" id="btnFlerYter">＋ Én påsatt lomme til</button>
+            <button type="button" id="btnBortYter">Ta bort denne</button>
+          </div>
           <div class="felt hel">
             <label for="fYterType">Type lomme</label>
             <select id="fYterType">
@@ -1048,9 +1066,15 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </div>
           </div>
       </details>
+      <div class="lomme-rader" id="etterYter"></div>
+      <div class="lomme-rader" id="forFlaske"></div>
       <details class="lomme-kort" id="kortFlaske">
         <summary><span class="lomme-navn">Flaskelomme</span><span class="lomme-info" id="infoFlaske"></span></summary>
         <div class="rute" id="ruteFlaske">
+          <div class="felt hel lomme-knapper">
+            <button type="button" id="btnFlerFlaske">＋ Én flaskelomme til</button>
+            <button type="button" id="btnBortFlaske">Ta bort denne</button>
+          </div>
           <div class="felt hel">
             <label for="fFlaskeType">Type lomme</label>
             <select id="fFlaskeType">
@@ -1088,6 +1112,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </div>
         </div>
       </details>
+      <div class="lomme-rader" id="etterFlaske"></div>
       <details class="lomme-kort" id="kortSideoem">
         <summary><span class="lomme-navn">Sidesømslomme</span><span class="lomme-info" id="infoSideoem"></span></summary>
         <div class="rute" id="ruteSideoem">
@@ -1110,9 +1135,14 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </div>
         </div>
       </details>
+      <div class="lomme-rader" id="forLos"></div>
       <details class="lomme-kort" id="kortLos">
         <summary><span class="lomme-navn">Løs lomme</span><span class="lomme-info" id="infoLos"></span></summary>
         <div class="rute" id="ruteLos">
+          <div class="felt hel lomme-knapper">
+            <button type="button" id="btnFlerLos">＋ Én løs lomme til</button>
+            <button type="button" id="btnBortLos">Ta bort denne</button>
+          </div>
           <div class="felt hel">
             <label for="fLosType">Type lomme</label>
             <select id="fLosType">
@@ -1193,9 +1223,15 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </div>
           </div>
       </details>
+      <div class="lomme-rader" id="etterLos"></div>
+      <div class="lomme-rader" id="forInner"></div>
       <details class="lomme-kort" id="kortInner">
         <summary><span class="lomme-navn">Innerlomme</span><span class="lomme-info" id="infoInner"></span></summary>
         <div class="rute" id="ruteInner">
+          <div class="felt hel lomme-knapper">
+            <button type="button" id="btnFlerInner">＋ Én innerlomme til</button>
+            <button type="button" id="btnBortInner">Ta bort denne</button>
+          </div>
           <div class="felt hel">
             <label for="fInnerType">Type lomme</label>
             <select id="fInnerType">
@@ -1299,9 +1335,15 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </div>
           </div>
       </details>
+      <div class="lomme-rader" id="etterInner"></div>
+      <div class="lomme-rader" id="forTelefon"></div>
       <details class="lomme-kort" id="kortTelefon">
         <summary><span class="lomme-navn">Telefonlomme</span><span class="lomme-info" id="infoTelefon"></span></summary>
         <div class="rute" id="ruteTelefon">
+          <div class="felt hel lomme-knapper">
+            <button type="button" id="btnFlerTelefon">＋ Én telefonlomme til</button>
+            <button type="button" id="btnBortTelefon">Ta bort denne</button>
+          </div>
           <div class="felt hel">
             <label for="fTelefonType">Type lomme</label>
             <select id="fTelefonType">
@@ -1331,9 +1373,15 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </div>
         </div>
       </details>
+      <div class="lomme-rader" id="etterTelefon"></div>
+      <div class="lomme-rader" id="forNokkel"></div>
       <details class="lomme-kort" id="kortNokkel">
         <summary><span class="lomme-navn">Nøkkelstropp</span><span class="lomme-info" id="infoNokkel"></span></summary>
         <div class="rute" id="ruteNokkel">
+          <div class="felt hel lomme-knapper">
+            <button type="button" id="btnFlerNokkel">＋ Én nøkkelstropp til</button>
+            <button type="button" id="btnBortNokkel">Ta bort denne</button>
+          </div>
           <div class="felt hel">
             <label for="fNokkelType">Type stropp</label>
             <select id="fNokkelType">
@@ -1359,6 +1407,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </div>
         </div>
       </details>
+      <div class="lomme-rader" id="etterNokkel"></div>
       </div>
       <div class="gruppe" id="ruteDekor">
         <h3 class="gruppe-tittel">Dekorasjonsfelt (trygg sone)</h3>
@@ -1844,9 +1893,6 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         </select>
       </label>
       </div>
-      <div class="verktoy-gruppe verktoy-nedlasting">
-        <button type="button" id="navLastNed" class="nedlast">Last ned PDF</button>
-      </div>
     </div>
     <div id="visningAdvarsel" aria-live="polite"></div>
     <div id="svgWrap"><div id="svgInnhold"></div><div id="lupeLins"><div id="lupeInnhold"></div></div></div>
@@ -1895,7 +1941,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
       <li><b>Kantstikning:</b> som stikning, men helt inntil bretten eller kanten (1–2 mm). Brukes ofte langs glidelåser, klaffer og skulderstropper.</li>
       <li><b>Bisesøm:</b> et snorbånd sys inn mellom to stoffstykker. Dekorativ og forsterkende – hjelper vesken med å holde en stiv og tydelig fasong langs kantene.</li>
       <li><b>Kantbåndssøm:</b> råkanter på innsiden dekkes med skråbånd eller kantebånd. Brukes mye i vesker med skumvatt eller stivt innlegg, der det er vanskelig å vrenge hele vesken.</li>
-      <li><b>Salsøm:</b> en håndsøm med to nåler, brukt på lær og tykt skinn. Sterkere enn maskinsøm – sømmen rakner ikke selv om én tråd skulle ryke.</li>
+      <li><b>Salsøm:</b> en håndsøm med to nåler, brukt på svært tykt stoff. Sterkere enn maskinsøm – sømmen rakner ikke selv om én tråd skulle ryke.</li>
       <li><b>Kryss- og bokssøm:</b> en firkant med et kryss inni, sydd der stropper og hank festes til veskekroppen. Fordeler vekten over et større område, slik at stoffet ikke revner.</li>
     </ul>
     <h3>Vanlige spørsmål</h3>
@@ -1917,7 +1963,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.36';
+var UOBD_VERSJON = 'v0.6.37';
 
 /* v0.6.4: sømtype – 'vanlig' (standard) syes langs den stiplede
    sømlinjen; 'fransk' sys først langs den ekstra korte linjen midt
@@ -1927,11 +1973,11 @@ var UOBD_VERSJON = 'v0.6.36';
 var SOEMTYPE_VALG = ['vanlig', 'fransk', 'innbrettet', 'flatfell'];
 var SOEMTYPE_NAVN = { vanlig: 'Vanlig søm', fransk: 'Fransk søm', innbrettet: 'Innbrettet kant', flatfell: 'Flatfellsøm' };
 /* v0.6.11: stofftykkelse gir anbefalt stinglengde */
-var STOFF_NAVN = { tynt: 'Tynt (tynn bomull)', middels: 'Middels (bomullslerret)', tykt: 'Tykt (lær, kork, dongeri)' };
+var STOFF_NAVN = { tynt: 'Tynt (tynn bomull)', middels: 'Middels (bomullslerret)', tykt: 'Tykt (møbelstoff, kanvas, denim)' };
 var STOFF_TIPS = {
   tynt: 'Tynt stoff: stinglengde ca. 2,5–3,0 mm, og kraftigere tråd enn stoffet.',
   middels: 'Middels stoff: stinglengde ca. 3,0–3,5 mm – passe til de fleste vesker.',
-  tykt: 'Tykt stoff (lær, kork, dongeri): stinglengde ca. 3,5–4,0 mm og kraftig tråd.'
+  tykt: 'Tykt stoff (møbelstoff, kanvas, denim): stinglengde ca. 3,5–4,0 mm og kraftig tråd.'
 };
 
 /* v0.6.9: lukkevalg – gjelder både lommene og selve vesken.
@@ -1992,6 +2038,8 @@ function standardState() {
       dekor: { paa: true, margin: 15, paaBak: false, paaLommer: false },
       /* v0.6.0: lommer (av som standard) og fôr */
       lommer: {
+        /* v0.6.37: flere lommer av samme slag, se lommeListe */
+        flere: {}, nr: {},
         /* v0.6.9: lukking per lomme – 'aapen' er standard; en lomme
            er ikke automatisk en glidelåslomme lenger */
         /* v0.6.19: radius = avrundede nederhjørner i mm (0 = rette) */
@@ -2088,8 +2136,9 @@ var MALER = {
       lommer: { inner: { paa: true, type: 'strikk', w: 140, h: 80, skyvY: -20 } } } },
   stelleveske: { navn: 'Stelleveske', base: { bredde: 400, hoyde: 320, dybde: 150, konstruksjon: 'kile' },
     details: { hank: { paa: true, lengde: 750, bredde: 40, type: 'skulder' }, for: { paa: true }, lukning: { type: 'trykknapp' }, dekor: { paa: false },
-      lommer: { yter: { paa: true, type: 'belg', w: 170, h: 170, dybde: 30, skyv: -80 }, flaske: { paa: true, type: 'strikk', w: 100, h: 180, skyv: 90 },
-        inner: { paa: true, type: 'strikk', w: 180, h: 160, skyv: -70 }, telefon: { paa: true, w: 90, h: 160, skyv: -40 }, nokkel: { paa: true, type: 'karabin' } } } },
+      lommer: { yter: { paa: true, type: 'belg', w: 120, h: 160, dybde: 30, skyv: -125 }, flaske: { paa: true, type: 'strikk', w: 100, h: 180, skyv: 125 },
+        inner: { paa: true, type: 'strikk', w: 180, h: 160, skyv: -70 }, telefon: { paa: true, w: 90, h: 160, skyv: -40 }, nokkel: { paa: true, type: 'karabin' } } },
+    flere: { yter: [{ type: 'belg', w: 120, h: 160, dybde: 30, skyv: 0 }] } },
   boksveske: { navn: 'Flat veske', base: { bredde: 300, hoyde: 280, dybde: 100, konstruksjon: 'flat' },
     details: { hank: { paa: true, lengde: 600, bredde: 50 } } },
   boxed: { navn: 'Veske med bunn', base: { bredde: 250, hoyde: 220, dybde: 100, konstruksjon: 'boxed' },
@@ -2112,6 +2161,123 @@ function lommePaa(state, k) {
   if (k === 'inner' || k === 'telefon') return !!(d.for && d.for.paa);
   if (k === 'sidesoem') return state.base.konstruksjon === 'kile';
   return true;
+}
+/* v0.6.37: vesken kan ha flere lommer av samme slag. lommer[k] er den
+   som redigeres i skjemaet, lommer.flere[k] er de andre, og
+   lommer.nr[k] sier hvilken plass den redigerte har i rekken. */
+var LOMMENAVN = { inner: 'Innerlomme', yter: 'Påsatt lomme', telefon: 'Telefonlomme', flaske: 'Flaskelomme', los: 'Løs lomme', nokkel: 'Nøkkelstropp', sidesoem: 'Sidesømslomme' };
+var MAKS_LOMMER = 6;
+function lommeListe(state, k) {
+  var lm = state.details.lommer, ut = ((lm.flere && lm.flere[k]) || []).slice();
+  ut.splice(Math.min((lm.nr && lm.nr[k]) || 0, ut.length), 0, lm[k]);
+  return ut;
+}
+/* Designet sett med bare én lomme: k er slaget, i er plassen i rekken */
+function medLomme(state, k, i) {
+  var liste = lommeListe(state, k), lm = {}, inner = lommePaa(state, 'inner') ? lommeListe(state, 'inner')[0] : null;
+  Object.keys(LOMMENAVN).forEach(function (n) {
+    lm[n] = n === k ? Object.assign({}, liste[i], { paa: lommePaa(state, k) }) : Object.assign({}, state.details.lommer[n], { paa: false });
+  });
+  lm.foersteInner = inner;
+  lm.nrTekst = liste.length > 1 ? ' ' + (i + 1) : '';
+  return Object.assign({}, state, { details: Object.assign({}, state.details, { lommer: lm }) });
+}
+/* Alle lommene som er på, som [slag, plass, designet med bare den] */
+function alleLommer(state) {
+  var ut = [];
+  if (state.details.lommer) Object.keys(LOMMENAVN).forEach(function (k) {
+    if (lommePaa(state, k)) lommeListe(state, k).forEach(function (l, i) { ut.push({ k: k, i: i, l: l, state: medLomme(state, k, i) }); });
+  });
+  return ut;
+}
+/* Der lommene sitter på vesken */
+function lommeRuter(state) {
+  var b = state.base, sa = b.soemrom, pb = b.bredde + 2 * sa;
+  return alleLommer(state).filter(function (v) { return v.k !== 'sidesoem'; }).map(function (v) {
+    var p = lommePlassering(v.state, v.k, pb);
+    return { k: v.k, i: v.i, l: v.l, navn: LOMMENAVN[v.k] + v.state.details.lommer.nrTekst,
+             foran: v.k === 'yter' || v.k === 'flaske' || v.k === 'los',
+             x: lommeKlemX(p.x, sa, pb, p.w), y: v.k === 'nokkel' ? p.y : lommeKlemY(p.y, sa, b.hoyde + 2 * sa, p.h), w: p.w, h: p.h };
+  });
+}
+/* En løs lomme og en nøkkelstropp kan henge over de andre lommene,
+   men ikke over en av samme slag */
+function lommerDekker(a, b2, luft) {
+  if (a.foran !== b2.foran) return false;
+  if (a.k !== b2.k && [a.k, b2.k].some(function (k) { return k === 'los' || k === 'nokkel'; })) return false;
+  return a.x < b2.x + b2.w + luft && b2.x < a.x + a.w + luft && a.y < b2.y + b2.h + luft && b2.y < a.y + a.h + luft;
+}
+/* Ny lomme: finn ledig plass. Er de andre av samme slag aldri flyttet,
+   kan de rykke sammen. Går ikke det, gjøres den nye mindre. */
+function plasserNyLomme(state, k) {
+  var b = state.base, sa = b.soemrom, W = b.bredde, H = b.hoyde, lm = state.details.lommer, l = lm[k];
+  var liste = lommeListe(state, k), mitt = liste.indexOf(l), andre = lommeRuter(state).filter(function (q) { return !(q.k === k && q.i === mitt); });
+  /* Nøkkelstropp og løs lomme har fast høyde på panelet */
+  var bareSide = k === 'nokkel' || k === 'los';
+  var hj = b.konstruksjon === 'boxed' ? hjorneSide(state) : 0;
+  function ledig(p, mot) {
+    if (p.x < sa || p.y < sa || p.x + p.w > sa + W + 0.1 || p.y + p.h > sa + H + 0.1) return false;
+    if (hj && p.y + p.h > sa + H - hj && (p.x < sa + hj || p.x + p.w > sa + W - hj)) return false;
+    if (stikkerUtRund(state, p, 0)) return false;
+    return !mot.some(function (q) { return lommerDekker(p, q, 10); });
+  }
+  function rute(o) {
+    var uten = Object.assign({}, o, { skyv: 0, skyvY: 0 }), i = liste.indexOf(o);
+    var st = medLomme(state, k, i); st.details.lommer[k] = Object.assign(uten, { paa: true });
+    var p = lommePlassering(st, k, W + 2 * sa);
+    return { k: k, foran: k === 'yter' || k === 'flaske' || k === 'los', x0: p.x, y0: p.y, x: p.x, y: p.y, w: p.w, h: p.h };
+  }
+  function flytt(o, p) { o.skyv = Math.round(p.x - p.x0); o.skyvY = bareSide ? 0 : Math.round(p.y - p.y0); }
+  function finn() {
+    var p = rute(l), best = null, naer = andre.filter(function (q) { return q.k === k; })[0] || p;
+    for (var y = sa; y <= sa + H - p.h; y += 5) {
+      if (bareSide) y = p.y0;
+      for (var x = sa; x <= sa + W - p.w; x += 5) {
+        var q = { k: k, foran: p.foran, x0: p.x0, y0: p.y0, x: x, y: y, w: p.w, h: p.h };
+        if (Math.abs(x - p.x0) > 250 || Math.abs(y - p.y0) > 200 || !ledig(q, andre)) continue;
+        q.avstand = Math.abs(y - naer.y) + Math.abs(x - naer.x) / 2;
+        if (!best || q.avstand < best.avstand) best = q;
+      }
+      if (bareSide) break;
+    }
+    if (best) flytt(l, best);
+    return !!best;
+  }
+  /* Alle av samme slag i rader, midtstilt på panelet */
+  function rykkSammen() {
+    if (k === 'nokkel' || k === 'telefon' || !liste.every(function (o) { return !o.skyv && !o.skyvY; })) return false;
+    var n = liste.length, fremmede = andre.filter(function (q) { return q.k !== k; }), alle = liste.map(rute);
+    for (var kol = n; kol >= (bareSide ? n : 1); kol--) {
+      var rader = [], hoyde = 0, passer = true;
+      for (var i = 0; i < n; i += kol) {
+        var rad = alle.slice(i, i + kol);
+        rad.w = rad.reduce(function (sum, q) { return sum + q.w; }, 0);
+        rad.h = Math.max.apply(null, rad.map(function (q) { return q.h; }));
+        rad.luft = Math.min(30, (W - rad.w) / (rad.length + 1));
+        if (rad.luft < 10) passer = false;
+        hoyde += rad.h;
+        rader.push(rad);
+      }
+      var ly = Math.min(30, (H - hoyde) / (rader.length + 1));
+      if (!passer || ly < 10) continue;
+      var y = sa + (H - hoyde - (rader.length - 1) * ly) / 2;
+      rader.forEach(function (rad) {
+        var x = sa + (W - rad.w - (rad.length - 1) * rad.luft) / 2;
+        rad.forEach(function (q) { q.x = x; q.y = bareSide ? q.y0 : y; x += q.w + rad.luft; });
+        y += rad.h + ly;
+      });
+      if (alle.every(function (q) { return ledig(q, fremmede); })) { alle.forEach(function (q, i) { flytt(liste[i], q); }); return true; }
+    }
+    return false;
+  }
+  if (finn() || rykkSammen() || k === 'nokkel') return;
+  var w0 = l.w, h0 = l.h;
+  for (var f = 0.9; f > 0.3; f -= 0.1) {
+    l.w = Math.max(k === 'inner' || k === 'yter' ? 40 : 50, Math.round(w0 * f / 5) * 5);
+    l.h = Math.max(k === 'flaske' ? 80 : 60, Math.round(h0 * f / 5) * 5);
+    if (finn() || rykkSammen()) return;
+  }
+  l.w = w0; l.h = h0;
 }
 function ettStykkePaa(state) {
   var b = state.base, l = state.details.lukning;
@@ -2201,103 +2367,31 @@ function valider(state) {
       if (paa.side === false) advarsler.push('Sidepanelene er skrudd av – kilevesken trenger dem for å bli ferdig.');
     }
   }
-  /* v0.6.33: rund bunn tar plass fra lommer nederst på panelet */
-  if (soemRadius(state) > 0 && d.lommer) {
-    var rundNavn = { inner: 'Innerlommen', yter: 'Den påsatte lommen', telefon: 'Telefonlommen', flaske: 'Flaskelommen', los: 'Den løse lommen' };
-    Object.keys(rundNavn).forEach(function (k) {
-      if (!lommePaa(state, k)) return;
-      var mk = lommePlassering(state, k, W + 2 * sa);
-      mk.x = lommeKlemX(mk.x, sa, W + 2 * sa, mk.w);
-      mk.y = lommeKlemY(mk.y, sa, H + 2 * sa, mk.h);
-      if (stikkerUtRund(state, mk, lommeRund(d.lommer[k]) ? Math.max(0, (d.lommer[k].radius || 0) - sa) : 0)) {
-        advarsler.push(rundNavn[k] + ' stikker utenfor den runde bunnen. ' + (k === 'los' ? 'Gjør lommen mindre' : 'Flytt lommen opp, gjør den mindre') + ', eller gjør bunnen mindre rund.');
-      }
+  /* v0.6.37: alle lommene sjekkes, også når det er flere av samme slag */
+  var ruter = d.lommer ? lommeRuter(state) : [], dekorRute = dekor && !ett ? dekorFeltPaaForside(state) : null;
+  ruter.forEach(function (q, i) {
+    if (q.k === 'nokkel') return;
+    var side = q.foran ? 'forsiden' : 'baksiden';
+    if (q.w > W - 2 * sa || q.h > H - 2 * sa - (q.k === 'yter' || q.k === 'flaske' ? 30 : 0)) {
+      advarsler.push(q.navn + ' er større enn det er plass til på ' + side + '. Gjør lommen mindre, eller øk veskens mål.');
+    }
+    if (soemRadius(state) > 0 && stikkerUtRund(state, q, lommeRund(q.l) ? Math.max(0, (q.l.radius || 0) - sa) : 0)) {
+      advarsler.push(q.navn + ' stikker utenfor den runde bunnen. ' + (q.k === 'los' ? 'Gjør lommen mindre' : 'Flytt lommen opp, gjør den mindre') + ', eller gjør bunnen mindre rund.');
+    }
+    if (q.foran && dekorRute && lommerDekker(Object.assign({}, q, { k: 'yter' }), { k: 'yter', foran: true, x: dekorRute.x, y: dekorRute.y, w: dekorRute.w, h: dekorRute.h }, 0)) {
+      advarsler.push(q.navn + ' og dekorasjonsfeltet dekker hverandre på forsiden. Flytt lommen, gjør den mindre, eller slå av dekorasjonsfeltet.');
+    }
+  });
+  var dekker = [];
+  if (!ett) ruter.forEach(function (q, i) {
+    ruter.slice(i + 1).forEach(function (q2) {
+      if (lommerDekker(q, q2, 0)) dekker.push(q.navn + ' og ' + q2.navn.charAt(0).toLowerCase() + q2.navn.slice(1) + ' dekker hverandre på ' + (q.foran ? 'forsiden' : 'baksiden') + '. Gjør en av dem mindre, eller flytt dem fra hverandre.');
     });
-  }
-  /* v0.6.0: lommer */
-  if (d.lommer) {
-    if (lommePaa(state, 'inner') && (d.lommer.inner.w > W - 2 * sa || d.lommer.inner.h > H - 2 * sa)) {
-      advarsler.push('Innerlommen er større enn det blir plass til på baksiden. Gjør lommen mindre, eller øk veskens mål.');
-    }
-    if (lommePaa(state, 'telefon')) {
-      if (d.lommer.telefon.w > W - 2 * sa || d.lommer.telefon.h > H - 2 * sa) {
-        advarsler.push('Telefonlommen er større enn det blir plass til på baksiden. Gjør lommen mindre, eller øk veskens mål.');
-      }
-      /* v0.6.5: posisjonsbasert sjekk – ser også brukerens flytting
-         («Skyv til siden») og dekker dermed det gamle formel-anslaget */
-      if (lommePaa(state, 'inner') && !ett) {
-        var panelW = W + 2 * sa;
-        var mI = lommePlassering(state, 'inner', panelW);
-        var mT = lommePlassering(state, 'telefon', panelW);
-        mI.x = lommeKlemX(mI.x, sa, panelW, mI.w);
-        mT.x = lommeKlemX(mT.x, sa, panelW, mT.w);
-        if (mI.x < mT.x + mT.w && mT.x < mI.x + mI.w &&
-            mI.y < mT.y + mT.h && mT.y < mI.y + mI.h) {
-          advarsler.push('Telefonlommen og innerlommen får ikke plass side om side på baksiden. Gjør lommene mindre, flytt dem fra hverandre med «Skyv til siden», eller slå av den ene.');
-        }
-      }
-    }
-    if (lommePaa(state, 'flaske')) {
-      if (d.lommer.flaske.w > W - 2 * sa || d.lommer.flaske.h > H - 2 * sa - 30) {
-        advarsler.push('Flaskelommen blir for stor for forsiden. Gjør lommen mindre, eller øk veskens mål.');
-      }
-      /* v0.6.5: også flaske/yter-sjekken er nå posisjonsbasert og ser
-         brukerens «Skyv til siden» */
-      if (lommePaa(state, 'yter') && !ett) {
-        var mYf = lommePlassering(state, 'yter', W + 2 * sa);
-        var mFf = lommePlassering(state, 'flaske', W + 2 * sa);
-        mYf.x = lommeKlemX(mYf.x, sa, W + 2 * sa, mYf.w);
-        mFf.x = lommeKlemX(mFf.x, sa, W + 2 * sa, mFf.w);
-        if (mFf.x < mYf.x + mYf.w && mYf.x < mFf.x + mFf.w &&
-            mFf.y < mYf.y + mYf.h && mYf.y < mFf.y + mFf.h) {
-          advarsler.push('Flaskelommen og yterlommen dekker hverandre på forsiden. Gjør lommene mindre, flytt dem fra hverandre med «Skyv til siden», eller slå av den ene.');
-        }
-      }
-    }
-    if (lommePaa(state, 'yter')) {
-      if (d.lommer.yter.w > W - 2 * sa || d.lommer.yter.h > H - 2 * sa - 30) {
-        advarsler.push('Den påsatte lommen blir for stor for forsiden. Gjør lommen mindre, eller øk veskens mål.');
-      }
-      /* v0.6.5: merket holdes innenfor panelet – brukeren får beskjed
-         når «Skyv til siden» presser lommen for langt ut */
-      /* v0.6.5: posisjonsbasert – ser også «Skyv til siden» */
-      if (dekor && !ett) {
-        var df2 = dekorFeltPaaForside(state);
-        var mY2 = lommePlassering(state, 'yter', W + 2 * sa);
-        if (df2 && mY2.x < df2.x + df2.w && mY2.x + mY2.w > df2.x &&
-            mY2.y < df2.y + df2.h && mY2.y + mY2.h > df2.y) {
-          advarsler.push('Den påsatte lommen og dekorasjonsfeltet dekker hverandre på forsiden. Gjør lommen mindre, flytt lommen med «Skyv til siden», eller slå av dekorasjonsfeltet.');
-        }
-      }
-    }
-    /* v0.6.12: dekorasjonsfeltet holder også avstand til flaskelommen
-       og den løse lommens plasseringsmerke (uavhengig av yterlommen) */
-    if (dekor && !ett && lommePaa(state, 'flaske')) {
-      var dfF = dekorFeltPaaForside(state);
-      var mF = lommePlassering(state, 'flaske', W + 2 * sa);
-      if (dfF && mF.x < dfF.x + dfF.w && mF.x + mF.w > dfF.x &&
-          mF.y < dfF.y + dfF.h && mF.y + mF.h > dfF.y) {
-        advarsler.push('Flaskelommen og dekorasjonsfeltet dekker hverandre på forsiden. Flytt lommen med «Skyv til siden», gjør den mindre, eller slå av dekorasjonsfeltet.');
-      }
-    }
-    if (dekor && !ett && lommePaa(state, 'los')) {
-      var dfL = dekorFeltPaaForside(state);
-      var mL = lommePlassering(state, 'los', W + 2 * sa);
-      if (dfL && mL.x < dfL.x + dfL.w && mL.x + mL.w > dfL.x &&
-          mL.y < dfL.y + dfL.h && mL.y + mL.h > dfL.y) {
-        advarsler.push('Den løse lommens plasseringsmerke og dekorasjonsfeltet dekker hverandre på forsiden. Flytt lommen med «Skyv til siden», eller slå av dekorasjonsfeltet.');
-      }
-    }
-    /* v0.6.9: sidesømslomme og løs lomme */
-    if (lommePaa(state, 'sidesoem')) {
-      if (d.lommer.sidesoem.w > D) advarsler.push('Sidesømslommen er bredere enn sidepanelet (' + (D / 10).toFixed(1).replace('.', ',') + ' cm). Gjør lommen smalere.');
-      if (d.lommer.sidesoem.h > kileMaal(state).side - 20) advarsler.push('Sidesømslommen er så høy at det ikke blir plass til å gripe i lommen. Gjør lommen kortere, eller øk veskens høyde.');
-    }
-    if (lommePaa(state, 'los')) {
-      if (d.lommer.los.w > W - 2 * sa || d.lommer.los.h > H - 2 * sa) {
-        advarsler.push('Den løse lommen er større enn forsiden gir plass til. Gjør lommen mindre, eller øk veskens mål.');
-      }
-    }
+  });
+  advarsler = advarsler.concat(dekker.length > 3 ? ['Det er ikke plass til alle lommene: flere av dem dekker hverandre. Gjør lommene mindre, flytt dem, eller ta bort noen.'] : dekker);
+  if (d.lommer && lommePaa(state, 'sidesoem')) {
+    if (d.lommer.sidesoem.w > D) advarsler.push('Sidesømslommen er bredere enn sidepanelet (' + (D / 10).toFixed(1).replace('.', ',') + ' cm). Gjør lommen smalere.');
+    if (d.lommer.sidesoem.h > kileMaal(state).side - 20) advarsler.push('Sidesømslommen er så høy at det ikke blir plass til å gripe i lommen. Gjør lommen kortere, eller øk veskens høyde.');
   }
   /* v0.6.9: lukning av vesken */
   if (d.lukning) {
@@ -2895,8 +2989,11 @@ function byggDelerAlle(state) {
   /* v0.6.0: lommer – egne klippebiter og plasseringsmerker.
      Innerlommen sys inni vesken (på baksiden, eller på fôr-baksiden
      når fôret er på); yterlommen er en påsatt lomme på forsiden. */
-  var lm = d.lommer;
-  if (lm) {
+  /* v0.6.37: hver lomme bygges for seg. Helt like lommer deler
+     mønsterdel, og antallet som skal klippes økes i stedet. */
+  var grunnDeler = deler.slice(), lommeGrupper = [];
+  function byggLomme(state, deler) {
+    var lm = state.details.lommer;
     if (lommePaa(state, 'inner')) {
       var iw = Math.max(30, lm.inner.w), ih = Math.max(30, lm.inner.h);
       var iluk = (LUKKE_VALG.indexOf(lm.inner.lukking) >= 0) ? lm.inner.lukking : ((lm.inner.glidelass !== false && lm.inner.lukking === undefined) ? 'glidelaas' : 'aapen');
@@ -3053,17 +3150,17 @@ function byggDelerAlle(state) {
     var forsidePanel = deler.filter(function (x) { return x.id.indexOf('Forside') === 0 && !/-for$/.test(x.id); })[0];
     /* Det som sitter inni vesken, merkes på fôret når vesken har fôr */
     var innePanel = deler.filter(function (x) { return x.id.indexOf('Bakside') === 0 && /-for$/.test(x.id) === !!(d.for && d.for.paa); })[0];
-    if (lommePaa(state, 'inner') && innePanel) lommeMerker(innePanel, state, 'inner', panelB, 'Innerlomme', lm.inner.lukking);
-    if (lommePaa(state, 'yter') && forsidePanel) lommeMerker(forsidePanel, state, 'yter', panelB, 'Påsatt lomme', lm.yter.lukking);
-    if (lommePaa(state, 'telefon') && innePanel) lommeMerker(innePanel, state, 'telefon', panelB, 'Telefonlomme', lommeType('telefon', lm.telefon) === 'klaff' ? 'trykknapp' : null);
+    if (lommePaa(state, 'inner') && innePanel) lommeMerker(innePanel, state, 'inner', panelB, 'Innerlomme' + lm.nrTekst, lm.inner.lukking);
+    if (lommePaa(state, 'yter') && forsidePanel) lommeMerker(forsidePanel, state, 'yter', panelB, 'Påsatt lomme' + lm.nrTekst, lm.yter.lukking);
+    if (lommePaa(state, 'telefon') && innePanel) lommeMerker(innePanel, state, 'telefon', panelB, 'Telefonlomme' + lm.nrTekst, lommeType('telefon', lm.telefon) === 'klaff' ? 'trykknapp' : null);
     if (lommePaa(state, 'nokkel') && innePanel) {
       var pN = lommePlassering(state, 'nokkel', panelB);
       innePanel.merkelapper.push({
         x: lommeKlemX(pN.x, sa, panelB, pN.w), y: pN.y, w: pN.w, h: pN.h,
-        tekst: (lommeType('nokkel', lm.nokkel) === 'loekke' ? 'Nøkkelløkke' : 'Nøkkelstropp') + ' festes her (overkanten)'
+        tekst: (lommeType('nokkel', lm.nokkel) === 'loekke' ? 'Nøkkelløkke' : 'Nøkkelstropp') + lm.nrTekst + ' festes her (overkanten)'
       });
     }
-    if (lommePaa(state, 'flaske') && forsidePanel) lommeMerker(forsidePanel, state, 'flaske', panelB, 'Flaskelomme', null);
+    if (lommePaa(state, 'flaske') && forsidePanel) lommeMerker(forsidePanel, state, 'flaske', panelB, 'Flaskelomme' + lm.nrTekst, null);
     /* v0.6.9: sidesømslomme – åpningsmerke øverst på sidepanelet */
     if (lommePaa(state, 'sidesoem') && !b.kileSammenhengende) {
       var spS = deler.filter(function (x) { return x.id === 'side'; })[0];
@@ -3094,17 +3191,35 @@ function byggDelerAlle(state) {
       }
       var fsL = deler.filter(function (x) { return x.id.indexOf('Forside') === 0 && !/-for$/.test(x.id); })[0];
       if (fsL) {
-        var festTekstL = { hankeloopper: 'henger i hankene', trykknapp: 'trykknapper', velcro: 'velcrobånd', knapp: 'knapper' }[festL];
+        var festTekstL = { hankeloopper: 'henger i hankene', trykknapp: 'festes med trykknapper', velcro: 'festes med velcrobånd', knapp: 'festes med knapper' }[festL];
         fsL.merkelapper.push({
           /* v0.6.12: merket følger «Skyv til siden» */
           x: lommeKlemX((panelB - lwL) / 2 + (Number(lm.los.skyv) || 0), sa, panelB, lwL), y: sa,
           w: lwL, h: Math.min(lhL, 80), lukking: 'aapen',
           radius: Math.max(0, Math.min(lm.los.radius || 0, lwL / 2, lhL / 2) - sa),
-          tekst: 'Løs lomme her (festes med ' + festTekstL + ')'
+          tekst: 'Løs lomme' + lm.nrTekst + ' her (' + festTekstL + ')'
         });
       }
     }
+    return deler.slice(grunnDeler.length);
   }
+  alleLommer(state).forEach(function (v) {
+    var nye = byggLomme(v.state, grunnDeler.slice());
+    var form = JSON.stringify(nye), lik = lommeGrupper.filter(function (g) { return g.k === v.k && g.form === form; })[0];
+    if (lik) { lik.nr.push(v.i + 1); return; }
+    lommeGrupper.push({ k: v.k, form: form, deler: nye, nr: [v.i + 1] });
+  });
+  lommeGrupper.forEach(function (g) {
+    var flere = lommeListe(state, g.k).length > 1, nr = g.nr.slice(0, -1).join(', ') + (g.nr.length > 1 ? ' og ' : '') + g.nr[g.nr.length - 1];
+    g.deler.forEach(function (x) {
+      if (g.nr[0] > 1) x.id += '-' + g.nr[0];
+      if (flere) x.navn += ' – nr. ' + nr;
+      x.klippAntall *= g.nr.length;
+      x.antallLommer = g.nr.length;
+      x.lommeType = lommeListe(state, g.k)[g.nr[0] - 1].type;
+      deler.push(x);
+    });
+  });
   /* v0.6.9: klaff (flapp) over åpningen – i ett-stykke-modus
      (v0.6.31) sitter klaffen fast i remsestykket i stedet */
   if (d.lukning && d.lukning.klaff && !ettStykkePaa(state)) {
@@ -3194,6 +3309,11 @@ function byggDelerAlle(state) {
   deler.forEach(function (d2) {
     if (brettFaktor(d2) === 2) d2.merkelapper = d2.merkelapper.map(function (m) { return merkePaaHalvdel(m, panelB / 2); });
   });
+  /* v0.6.37: navn brukeren har skrevet på lommer og klaff */
+  deler.forEach(function (del) {
+    var egetNavn = state.delerNavn && state.delerNavn[del.id];
+    if (egetNavn && String(egetNavn).trim()) del.navn = String(egetNavn).trim();
+  });
   /* v0.6.12: stivhet – egne klippebiter i stabilisator eller vattering
      for delene brukeren krysser på. Biten arver formen fra hoveddelen,
      uten dekorasjonsfelt, og navnet forteller hva den er til. */
@@ -3204,11 +3324,14 @@ function byggDelerAlle(state) {
     stivSjekk.forEach(function (par) {
       if (!d.stivhet.deler[par[0]]) return;
       if (par[0] === 'klaff' && !(d.lukning && d.lukning.klaff)) return;
-      if ((par[0] === 'yter' || par[0] === 'inner') && !lommeAapning(lm[par[0]])) return;
-      var basis = deler.filter(function (x) { return x.id === par[1]; })[0] ||
+      var hovedDel = deler.filter(function (x) { return x.id === par[1]; })[0] ||
         deler.filter(function (x) { return x.id.indexOf(par[1]) === 0 && !/-for$/.test(x.id) && !/-stiv$/.test(x.id); })[0];
-      if (!basis) return;
-      var stivAntall = (basis.id === 'hank') ? basis.klippAntall : 1; /* én til hver hank */
+      /* v0.6.37: alle lommene av samme slag får stivhet */
+      var basiser = /^(yter|los|inner)$/.test(par[0]) ? deler.filter(function (x) {
+        return x.id.replace(/-\d$/, '') === par[1] && (par[0] === 'los' || lommeAapning({ type: x.lommeType }));
+      }) : (hovedDel ? [hovedDel] : []);
+      basiser.forEach(function (basis) {
+      var stivAntall = (basis.id === 'hank') ? basis.klippAntall : (basis.antallLommer || 1); /* én til hver hank og lomme */
       var stiv;
       if (d.stivhet.soemrom === 'uten' && basis.soem) {
         /* v0.6.16: stivhetsbit uten sømrom – klippes nøyaktig til
@@ -3242,6 +3365,7 @@ function byggDelerAlle(state) {
         stiv.merkelapper.push({ x: 10, y: 10, w: 40, h: 30, tekst: (stivType === 'vattering') ? 'Vattering: legg mot hovedstoffet og sy fast med lange sting' : 'Stabilisator: sys fast i sømrommet' });
       }
       deler.push(stiv);
+      });
     });
   }
   return deler;
@@ -3435,7 +3559,8 @@ function lommePlassering(state, type, panelBredde) {
     var tw = Math.max(40, lm.telefon.w), th = Math.max(60, lm.telefon.h);
     /* Innerlommen på: telefonlommen plasseres HELT til høyre for
        den (25 mm mellomrom), ikke delvis oppå den */
-    var skyvI = lommePaa(state, 'inner') ? (Math.max(30, lm.inner.w) + tw) / 2 + 25 : 0;
+    var fI = lm.foersteInner !== undefined ? lm.foersteInner : (lommePaa(state, 'inner') ? lommeListe(state, 'inner')[0] : null);
+    var skyvI = fI ? (Math.max(30, fI.w) + tw) / 2 + 25 : 0;
     return { x: (panelBredde - tw) / 2 + skyvI + sk(lm.telefon), y: sa + Math.max(0, (H - th) / 2) + skY(lm.telefon), w: tw, h: th };
   }
   if (type === 'nokkel') {
@@ -4334,6 +4459,7 @@ if (typeof module !== 'undefined' && module.exports) {
               }
             });
           }
+          if (s.details.lommer && !s.details.lommer.flere) { s.details.lommer.flere = {}; s.details.lommer.nr = {}; }
           /* v0.6.35: lommetyper. Innerlommer trenger fôr, så eldre design
              med innerlomme får fôr – da blir lommen med videre. */
           if (s.details.lommer && s.details.lommer.inner && s.details.lommer.inner.type === undefined) {
@@ -4483,6 +4609,66 @@ if (typeof module !== 'undefined' && module.exports) {
   var LOMMEKORT = [['Yter', 'yter'], ['Flaske', 'flaske'], ['Sideoem', 'sidesoem'], ['Los', 'los'], ['Inner', 'inner'], ['Telefon', 'telefon'], ['Nokkel', 'nokkel']];
   function aapneLommekort(k) {
     LOMMEKORT.forEach(function (p) { $('kort' + p[0]).open = (p[0] === k); });
+  }
+
+  /* v0.6.37: flere lommer av samme slag. Skjemaet redigerer én om gangen;
+     de andre står som rader over og under kortet. */
+  function settLommer(k, liste, nr) {
+    var lm = state.details.lommer;
+    lm[k] = liste[nr];
+    lm[k].paa = true;
+    if (!lm.flere) lm.flere = {};
+    if (!lm.nr) lm.nr = {};
+    lm.flere[k] = liste.filter(function (l, i) { return i !== nr; });
+    lm.nr[k] = nr;
+  }
+  function byttLomme(p, nr) {
+    settLommer(p[1], lommeListe(state, p[1]), nr);
+    fyllSkjema();
+    aapneLommekort(p[0]);
+  }
+  function nyLomme(p) {
+    var liste = lommeListe(state, p[1]);
+    if (liste.length >= MAKS_LOMMER) return;
+    liste.push(JSON.parse(JSON.stringify(state.details.lommer[p[1]])));
+    settLommer(p[1], liste, liste.length - 1);
+    plasserNyLomme(state, p[1]);
+    fyllSkjema();
+    aapneLommekort(p[0]);
+    oppdater();
+  }
+  function fjernLomme(p) {
+    var liste = lommeListe(state, p[1]), nr = liste.indexOf(state.details.lommer[p[1]]);
+    if (liste.length < 2) { $('f' + p[0] + 'On').checked = false; oppdater(); return; }
+    liste.splice(nr, 1);
+    settLommer(p[1], liste, Math.max(0, nr - 1));
+    fyllSkjema();
+    aapneLommekort(p[0]);
+    oppdater();
+  }
+  function lommeInfo(p, l) {
+    return formatMm(l.w || l.lengde, state.enhet) + ' × ' + formatMm(l.h || l.bredde, state.enhet) + (LOMMETYPE_NAVN[lommeType(p[1], l)] ? ' · ' + LOMMETYPE_NAVN[lommeType(p[1], l)] : '');
+  }
+  function synkLommerader(p, paa) {
+    var liste = lommeListe(state, p[1]), aktiv = liste.indexOf(state.details.lommer[p[1]]), navn = LOMMENAVN[p[1]];
+    $('info' + p[0]).textContent = lommeInfo(p, state.details.lommer[p[1]]);
+    if (!$('for' + p[0])) return;
+    $('kort' + p[0]).querySelector('.lomme-navn').textContent = navn + (liste.length > 1 ? ' ' + (aktiv + 1) : '');
+    $('merk' + p[0] + 'On').textContent = navn + (paa && liste.length > 1 ? ' (' + liste.length + ')' : '');
+    $('btnFler' + p[0]).disabled = liste.length >= MAKS_LOMMER;
+    ['for', 'etter'].forEach(function (sted) {
+      var boks = $(sted + p[0]);
+      while (boks.firstChild) boks.removeChild(boks.firstChild);
+      if (paa) liste.forEach(function (l, i) {
+        if (sted === 'for' ? i >= aktiv : i <= aktiv) return;
+        var rad = lagEl('button', 'lomme-rad');
+        rad.type = 'button';
+        rad.appendChild(lagEl('span', 'lomme-navn', navn + ' ' + (i + 1)));
+        rad.appendChild(lagEl('span', 'lomme-info', lommeInfo(p, l)));
+        rad.addEventListener('click', function () { byttLomme(p, i); oppdater(); $('kort' + p[0]).querySelector('summary').focus({ preventScroll: true }); });
+        boks.appendChild(rad);
+      });
+    });
   }
 
   function fyllSkjema() {
@@ -4905,7 +5091,7 @@ if (typeof module !== 'undefined' && module.exports) {
       vanlig: 'Sy rett mot rett langs den stiplede sømlinjen. Enklest, og passer til det meste. Anbefalt sømrom er 1 cm.',
       fransk: 'Skjuler rå kanter helt, og er finest i tynt stoff uten fôr. Sy først vrangsidene mot hverandre langs den korte stiplede linjen midt i sømrommet. Vend, og sy langs sømlinjen. Anbefalt sømrom er 1,5 cm.',
       innbrettet: 'Brett kanten inn til den stiplede linjen, brett en gang til, og sy langs sømlinjen. Fin til tykt stoff. Anbefalt sømrom er 1 cm.',
-      flatfell: 'Ekstra sterk, som på dongeribukser. Sy først langs den korte stiplede linjen midt i sømrommet, brett det ene sømrommet rundt det andre, og stikk det flatt langs sømlinjen. Anbefalt sømrom er 1,5 cm.'
+      flatfell: 'Ekstra sterk, som på bukser i denim. Sy først langs den korte stiplede linjen midt i sømrommet, brett det ene sømrommet rundt det andre, og stikk det flatt langs sømlinjen. Anbefalt sømrom er 1,5 cm.'
     },
     hankType: {
       baer: 'To like hanker sys fast i toppen, én på hver side.',
@@ -4917,7 +5103,7 @@ if (typeof module !== 'undefined' && module.exports) {
       enkel: 'Stripen brettes i to og sys langs den åpne kanten. Enklest.',
       dobbel: 'Kantene brettes mot midten, og så brettes stripen i to. Ingen rå kanter synes.',
       ror: 'Stripen brettes, sys langs åpningen og vendes. Gir den rundeste hanken.',
-      innbrett: 'Langkantene brettes inn til de to brettelinjene, og stripen sys flatt fra retten. Fin til kork og andre tykke stoffer.'
+      innbrett: 'Langkantene brettes inn til de to brettelinjene, og stripen sys flatt fra retten. Fin til møbelstoff og kanvas.'
     },
     lukning: {
       aapen: 'Vesken er åpen øverst.',
@@ -5047,7 +5233,7 @@ if (typeof module !== 'undefined' && module.exports) {
         $('merk' + p[0] + 'Dybde').textContent = type === 'legg' ? 'Bredde på legget' : 'Hvor dyp lommen er';
         $(p[1] + 'DybdeVerdi').textContent = formatMm(dy, state.enhet);
       }
-      $('info' + p[0]).textContent = formatMm(l.w || l.lengde, state.enhet) + ' × ' + formatMm(l.h || l.bredde, state.enhet) + (LOMMETYPE_NAVN[type] ? ' · ' + LOMMETYPE_NAVN[type] : '');
+      synkLommerader(p, paa[p[1]]);
       visRad('rad' + p[0] + 'Radius', lommeRund(l));
       visRad('rad' + p[0] + 'Lukking', lommeAapning(l));
       visRad('rad' + p[0] + 'Rom', type === 'flat');
@@ -5077,6 +5263,9 @@ if (typeof module !== 'undefined' && module.exports) {
       $(p[1] + 'PennVerdi').textContent = formatMm(Math.min(l.pennB || 25, maksPenn(l)), state.enhet);
     });
     /* Hankelokker trenger en hank å henge i */
+    if (!hank) lommeListe(state, 'los').forEach(function (l) {
+      if (l !== lmS2.los && l.festing === 'hankeloopper') l.festing = 'trykknapp';
+    });
     if (lmS2.los.paa && !hank && lmS2.los.festing === 'hankeloopper') {
       lmS2.los.festing = 'trykknapp';
       $('fLosFesting').value = 'trykknapp';
@@ -5088,8 +5277,8 @@ if (typeof module !== 'undefined' && module.exports) {
     visRad('ruteDekor', !b.brett);
     visRad('radDekorBak', dekor && !ett);
     visRad('radDekorMargin', dekor);
-    visRad('radDekorPaaLommer', dekor && (paa.los || (paa.yter && (lmS2.yter.type === 'flat' || lmS2.yter.type === 'belg'))));
-    var stiv = { Forside: !ett, Bakside: !ett, Klaff: klaff && !ett, Hank: hank, Yter: paa.yter && lommeAapning(lmS2.yter), Los: paa.los, Inner: paa.inner && lommeAapning(lmS2.inner) };
+    visRad('radDekorPaaLommer', dekor && (paa.los || (paa.yter && lommeListe(state, 'yter').some(function (l) { return l.type === 'flat' || l.type === 'belg'; }))));
+    var stiv = { Forside: !ett, Bakside: !ett, Klaff: klaff && !ett, Hank: hank, Yter: paa.yter && lommeListe(state, 'yter').some(lommeAapning), Los: paa.los, Inner: paa.inner && lommeListe(state, 'inner').some(lommeAapning) };
     var stivMulig = false, stivValgt = false;
     Object.keys(stiv).forEach(function (k) {
       visRad('radStiv' + k, stiv[k]);
@@ -5125,7 +5314,7 @@ if (typeof module !== 'undefined' && module.exports) {
     forklar('hintHankTeknikk', F.hankTeknikk[d.hank.teknikk] || F.hankTeknikk.enkel);
     forklar('hintLukning', (klaff && lk.type === 'snor') ? 'En sydd snorhank nederst på klaffen holder snoren.' : (F.lukning[lk.type] || F.lukning.aapen));
     forklar('hintLukningPlass', F.lukningPlass[lk.plassering] || F.lukningPlass.topp);
-    forklar('hintLommer', 'Kryss av lommene du vil ha. Hver lomme får sitt eget kort under, der du velger type og størrelse.' + (d.for.paa ? '' : ' Innerlomme og telefonlomme sys på fôret, og kommer hit når du velger fôr øverst i trinn 2.'));
+    forklar('hintLommer', 'Kryss av lommene du vil ha. Hver lomme får sitt eget kort under, der du velger type og størrelse, og kan legge til flere av samme slag.' + (d.for.paa ? '' : ' Innerlomme og telefonlomme sys på fôret, og kommer hit når du velger fôr øverst i trinn 2.'));
     forklar('hintInner', merke(LT[lommeType('inner', lmS2.inner)], inni) + romTips(lmS2.inner));
     forklar('hintTelefon', merke(lmS2.telefon.type === 'klaff' ? 'Klaffen sys over åpningen og lukkes med en trykknapp. Det klippes to like klaffebiter, som sys sammen.' : (lmS2.telefon.type === 'strikk' ? LT.strikk : 'En smal, stående lomme inni vesken.'), inni));
     forklar('hintNokkel', LT[lommeType('nokkel', lmS2.nokkel)] + (ett ? '' : ' Merket på ' + inni + ' viser hvor den festes.'));
@@ -5244,7 +5433,9 @@ if (typeof module !== 'undefined' && module.exports) {
     sistVerktoyEl = null;
     var m = null;
     if (v) {
-      if (DEL_VERKTOY[v]) m = DEL_VERKTOY[v];
+      /* v0.6.37: «yterlomme-2» er påsatt lomme nummer 2 */
+      var grunnId = v.replace(/-\d$/, '');
+      if (DEL_VERKTOY[grunnId]) m = DEL_VERKTOY[grunnId];
       else if (v.length > 5 && v.slice(-4) === '-for') m = ['detaljer', 'ruteFor'];
       else if (v.length > 6 && v.slice(-5) === '-stiv') m = ['detaljer', 'ruteStivhet'];
     }
@@ -5254,7 +5445,11 @@ if (typeof module !== 'undefined' && module.exports) {
       var elem = $(m[1]);
       if (elem) {
         var kort = elem.closest('.lomme-kort');
-        if (kort) aapneLommekort(kort.id.slice(4));
+        if (kort) {
+          var kp = LOMMEKORT.filter(function (p) { return p[0] === kort.id.slice(4); })[0], lnr = grunnId === v ? 0 : Number(v.slice(-1)) - 1;
+          if (lommeListe(state, kp[1]).length > lnr) { byttLomme(kp, lnr); synkSynlighet(); }
+          aapneLommekort(kp[0]);
+        }
         elem.classList.add('verktoy-fokus');
         sistVerktoyEl = elem;
         if (typeof elem.scrollIntoView === 'function') {
@@ -5334,6 +5529,10 @@ if (typeof module !== 'undefined' && module.exports) {
         else til[k] = fra[k];
       });
     })(state.details, mal.details || {});
+    /* Flere lommer av samme slag: det malen ikke nevner, er standard */
+    Object.keys(mal.flere || {}).forEach(function (k) {
+      state.details.lommer.flere[k] = mal.flere[k].map(function (l) { return Object.assign({}, standardState().details.lommer[k], l, { paa: true }); });
+    });
     aapneLommekort(null);
     fyllSkjema();
     oppdater();
@@ -5718,7 +5917,7 @@ if (typeof module !== 'undefined' && module.exports) {
       { tittel: 'Bakside og klaff', stoff: sv.bakside, matcher: function (x) { return (x.id.indexOf('Bakside') === 0 && !/-for$/.test(x.id) && !/-stiv$/.test(x.id)) || x.id === 'klaff'; } },
       { tittel: 'Bunn og sidepanel', stoff: sv.bunn, matcher: function (x) { return /^(bunn|bunn-halv|bunnside|side)$/.test(x.id); } },
       { tittel: 'Hank', stoff: sv.hank, matcher: function (x) { return x.id.indexOf('hank') === 0 && !/-stiv$/.test(x.id); } },
-      { tittel: 'Lommer', stoff: sv.lommer, matcher: function (x) { return /lomme|klaff/i.test(x.id) && x.id !== 'klaff' && !/-for$/.test(x.id) && !/-stiv$/.test(x.id); } }
+      { tittel: 'Lommer', stoff: sv.lommer, matcher: function (x) { return /lomme|klaff|nokkel/i.test(x.id) && x.id !== 'klaff' && !/-for$/.test(x.id) && !/-stiv$/.test(x.id); } }
     ];
     var brukt = {};
     var html = '';
@@ -6004,6 +6203,10 @@ if (typeof module !== 'undefined' && module.exports) {
       var kort = $('kort' + p[0]);
       /* en lomme du krysser av, åpner kortet sitt */
       $('f' + p[0] + 'On').addEventListener('change', function () { if (this.checked) aapneLommekort(p[0]); });
+      if ($('btnFler' + p[0])) {
+        $('btnFler' + p[0]).addEventListener('click', function () { nyLomme(p); });
+        $('btnBort' + p[0]).addEventListener('click', function () { fjernLomme(p); });
+      }
       kort.addEventListener('toggle', function () { if (kort.open) aapneLommekort(p[0]); });
     });
     var feltIds = ['fInnerType', 'fYterType', 'fTelefonType', 'fNokkelType', 'fFlaskeType', 'fSideoemType', 'fLosType', 'fInnerDybde', 'fYterDybde', 'fFlaskeDybde', 'fLosDybde', 'fBredde', 'fHoyde', 'fDybde', 'fKonstruksjon', 'fStoff', 'fHjorne', 'fHjorneStorrelse', 'fSoemrom', 'fSoemtype',
