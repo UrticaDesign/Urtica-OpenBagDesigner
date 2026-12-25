@@ -30,7 +30,7 @@ Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
 
 ## Om Urtica
 
-Urtica Design er et lite, uavhengig designprosjekt med tro på åpen kildekode, ærlig kreditering og retten til å lage ting med egne hender. Navnet kommer fra nesle (*Urtica*), en plante som er robust, naturlig og full av bruksområder, akkurat som en god veske.
+Urtica Design er et lite, uavhengig designfirma med tro på åpen kildekode, ærlig kreditering og retten til å lage ting med egne hender. Navnet kommer fra nesle (*Urtica*), en plante som er robust, naturlig og full av bruksområder, akkurat som en god veske.
 
 **Våre prinsipper:**
 
