@@ -6,7 +6,10 @@
 <title>Urtica OpenBagDesigner (M)</title>
 <!--
   ============================================================
-  Urtica OpenBagDesigner v0.6.40
+  Urtica OpenBagDesigner v0.6.41
+  ------------------------------------------------------------
+  Nytt i v0.6.41: mal for japansk rispose (komebukuro), snor gjennom
+  stoffløkker, og en grense på 2 meter for mål som skrives inn.
   ------------------------------------------------------------
   Nytt i v0.6.40: oversiktskartet i PDF-en viser bare arkene som
   skrives ut, med navn på delene og arkmerker som sitter midt i
@@ -657,7 +660,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
     <h1>Urtica OpenBagDesigner (M)</h1>
-    <span class="versjon" id="versjonTekst">v0.6.40 · skala 1:1 · 100 % offline</span>
+    <span class="versjon" id="versjonTekst">v0.6.41 · skala 1:1 · 100 % offline</span>
   </div>
   <button type="button" id="navLastNed" class="nedlast">Last ned PDF</button>
   <div class="topp-knapper">
@@ -685,6 +688,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <option value="matveske">Matveske, isolert</option>
             <option value="flaskeveske">Flaskeveske, 0,5 liter</option>
             <option value="gympose">Gympose med snor</option>
+            <option value="rispose">Japansk rispose (komebukuro)</option>
           </optgroup>
           <optgroup label="Oppbevaring og familie">
             <option value="toalettveske">Toalettveske med glidelås</option>
@@ -925,8 +929,13 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <option value="velcro">Velcrobånd</option>
           <option value="knapp">Knapp med løkke</option>
           <option value="snor">Snor (sydd snorhank)</option>
+          <option value="lokker">Snor gjennom stoffløkker</option>
         </select>
         <span class="hint" id="hintLukning"></span>
+      </div>
+      <div class="felt" id="radLokkeAntall">
+        <label for="fLokkeAntall">Antall stoffløkker: <span class="slider-verdi" id="lokkeAntallVerdi">8</span></label>
+        <input type="range" id="fLokkeAntall" min="4" max="16" step="2" value="8">
       </div>
       <div class="felt" id="radLukningPlass">
         <label for="fLukningPlass">Glidelåsens plassering</label>
@@ -2009,6 +2018,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
       <li><b>Skjermen ser tom ut?</b> Da ser du appen i en forhåndsvisning der skript er blokkert. Last ned filen og åpne den direkte i nettleseren din.</li>
       <li><b>Stemmer ikke målene?</b> Husk å skru av «tilpass til side» når du skriver ut, og mål etter kontrollruten.</li>
       <li><b>Hvor finner jeg designet mitt igjen?</b> Det lagres automatisk i nettleseren – på samme enhet og i samme nettleser.</li>
+      <li><b>Hvor kommer veskene fra?</b> Historien bak risposen, handlenettet, postvesken, ryggsekken og toalettvesken står i <a href="https://github.com/UrticaDesign/Urtica-OpenBagDesigner/wiki#6-historien-bak-veskene" target="_blank" rel="noopener">veiledningen på GitHub</a>.</li>
       <li><b>Funnet noe som ikke virker?</b> Se feilrapporten på GitHub-siden: <a href="https://github.com/UrticaDesign/Urtica-OpenBagDesigner/issues" target="_blank" rel="noopener">github.com/UrticaDesign/Urtica-OpenBagDesigner (Issues)</a>.</li>
     </ul>
     <p style="text-align:right;margin:14px 0 0"><button type="button" class="sekundaer" id="btnLukkHjelp">Lukk</button></p>
@@ -2023,7 +2033,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.40';
+var UOBD_VERSJON = 'v0.6.41';
 
 /* v0.6.4: sømtype – 'vanlig' (standard) syes langs den stiplede
    sømlinjen; 'fransk' sys først langs den ekstra korte linjen midt
@@ -2043,8 +2053,8 @@ var STOFF_TIPS = {
 /* v0.6.9: lukkevalg – gjelder både lommene og selve vesken.
    'aapen' er standard for lommene (en lomme er ikke automatisk
    en glidelåslomme); vesken er åpen som standard. */
-var LUKKE_VALG = ['aapen', 'glidelaas', 'trykknapp', 'velcro', 'knapp', 'snor'];
-var LUKKE_NAVN = { aapen: 'Åpen', glidelaas: 'Glidelås', trykknapp: 'Trykknapp', velcro: 'Velcrobånd', knapp: 'Knapp', snor: 'Snor (sydd snorhank)' };
+var LUKKE_VALG = ['aapen', 'glidelaas', 'trykknapp', 'velcro', 'knapp', 'snor', 'lokker'];
+var LUKKE_NAVN = { aapen: 'Åpen', glidelaas: 'Glidelås', trykknapp: 'Trykknapp', velcro: 'Velcrobånd', knapp: 'Knapp', snor: 'Snor (sydd snorhank)', lokker: 'Snor gjennom stoffløkker' };
 /* v0.6.12: klaffens form og stoffvalg per delgruppe */
 var KLAFFFORM_VALG = ['rett', 'rundet', 'spiss', 'skraa'];
 var KLAFFFORM_NAVN = { rett: 'Rett', rundet: 'Avrundet', spiss: 'Spiss (V-form)', skraa: 'Skrå' };
@@ -2115,7 +2125,7 @@ function standardState() {
         los: { paa: false, type: 'enkel', dybde: 30, w: 150, h: 200, festing: 'hankeloopper', skyv: 0, skyvY: 0, klaffPaa: false, klaffH: 60, klaffForm: 'rett', klaffLukking: 'aapen', klaffAvr: 0, klaffSym: true, klaffAvrHoyre: 0, radius: 0 }
       },
       /* v0.6.9: lukning av vesken, med valgfri klaff (flapp) */
-      lukning: { type: 'aapen', klaff: false, klaffHoyde: 100, klaffForm: 'rett', plassering: 'topp', skyvYv: 0, klaffAvr: 0, klaffSym: true, klaffAvrHoyre: 0, ettStykke: false },
+      lukning: { type: 'aapen', klaff: false, klaffHoyde: 100, klaffForm: 'rett', plassering: 'topp', skyvYv: 0, lokkeAntall: 8, klaffAvr: 0, klaffSym: true, klaffAvrHoyre: 0, ettStykke: false },
       /* v0.6.12: stivhet (stabilisator/vattering) per del og stoffvalg */
       stivhet: { type: 'stabilisator', soemrom: 'med', sammen: false, deler: { forside: false, bakside: false, klaff: false, hank: false, yter: false, los: false, inner: false } },
       stoffvelg: { forside: 'hoved', bakside: 'hoved', bunn: 'hoved', hank: 'hoved', lommer: 'hoved' },
@@ -2206,6 +2216,10 @@ var MALER = {
     details: { hank: { paa: true, lengde: 200, bredde: 40 } } },
   gympose: { navn: 'Gympose', base: { bredde: 340, hoyde: 420, konstruksjon: 'flat' },
     details: { hank: { paa: false }, lukning: { type: 'snor' } } },
+  /* v0.6.41: japansk rispose (komebukuro). Fire like sider og en kvadratisk
+     bunn, fôr, og snor gjennom stoffløkker rundt åpningen. */
+  rispose: { navn: 'Japansk rispose (komebukuro)', base: { bredde: 170, hoyde: 210, dybde: 170, konstruksjon: 'kile' },
+    details: { hank: { paa: false }, for: { paa: true }, lukning: { type: 'lokker', lokkeAntall: 8 }, dekor: { paa: false } } },
   toalettveske: { navn: 'Toalettveske', base: { bredde: 260, hoyde: 180, dybde: 90, konstruksjon: 'boxed' },
     details: { hank: { paa: true, lengde: 180, bredde: 25, type: 'handledd' }, for: { paa: true }, lukning: { type: 'glidelaas' }, dekor: { paa: false },
       lommer: { inner: { paa: true, type: 'strikk', w: 140, h: 80, skyvY: -20 } } } },
@@ -2221,6 +2235,28 @@ var MALER = {
   kileveske: { navn: 'Veske med bunn og sider', base: { bredde: 300, hoyde: 200, dybde: 100, konstruksjon: 'kile' },
     details: { hank: { paa: true, lengde: 500, bredde: 40 } } }
 };
+
+/* v0.6.41: snor gjennom stoffløkker (som på en japansk rispose).
+   Løkkene står jevnt rundt hele åpningen. Regnet fra forsidens venstre
+   hjørne og rundt vesken: forside, side, bakside, side. Baksiden får
+   da samme plasser som forsiden, og de to sidene blir like. */
+var LOKKE_BREDDE = 25, LOKKE_LENGDE = 80;
+function lokkerPaa(state) { var l = state.details.lukning; return !!l && l.type === 'lokker'; }
+function lokkeAntall(state) {
+  var n = Math.round(Number(state.details.lukning.lokkeAntall) / 2) * 2;
+  return Math.max(4, Math.min(16, n || 8));
+}
+function lokkePlasser(state) {
+  var W = state.base.bredde, D = state.base.konstruksjon === 'kile' ? state.base.dybde : 0;
+  var n = lokkeAntall(state), rundt = 2 * W + 2 * D, steg = rundt / n, ut = { forside: [], side: [], rundt: rundt };
+  for (var i = 0; i < n / 2; i++) {
+    var p = steg / 2 + i * steg;
+    if (p < W) ut.forside.push(p); else ut.side.push(p - W);
+  }
+  return ut;
+}
+/* Hver snor går hele veien rundt, og får 30 cm til knute og tak */
+function lokkeSnor(state) { return Math.ceil((lokkePlasser(state).rundt + 300) / 50) * 50; }
 
 /* Malene (MALER) brukes direkte fra UI: MALER[navn].base / .details flettes inn i state. */
 
@@ -2618,6 +2654,9 @@ function valider(state) {
   if (d.lukning) {
     if (d.lukning.klaff && (LUKKE_VALG.indexOf(d.lukning.type) >= 0 ? d.lukning.type : 'aapen') === 'aapen') {
       advarsler.push('Klaffen trenger noe å lukke med: velg ett av de andre valgene under «Åpning og lukning».');
+    }
+    if (lokkerPaa(state) && lokkePlasser(state).rundt / lokkeAntall(state) < LOKKE_BREDDE + 15) {
+      advarsler.push('Stoffløkkene står for tett til at snoren kan trekkes sammen. Velg færre løkker.');
     }
     if (d.lukning.klaff && (d.lukning.klaffHoyde || 100) > H + klaffOver(state)) {
       advarsler.push('Klaffen er lengre enn vesken er høy – da blir den for stor. Sett klaffens høyde lavere.');
@@ -3200,6 +3239,16 @@ function byggDelerAlle(state) {
       ingenAvPaa: true
     }));
   }
+  if (lokkerPaa(state)) {
+    /* Stripen brettes to ganger på langs, som en hank, og så på midten */
+    deler.push(lagBrikke({
+      id: 'snorlokke', navn: 'Stoffløkke til snoren (brettes to ganger)', klippAntall: lokkeAntall(state),
+      b: { x: 0, y: 0, w: 4 * LOKKE_BREDDE, h: LOKKE_LENGDE },
+      soem: { x: LOKKE_BREDDE, y: 0, w: LOKKE_BREDDE, h: LOKKE_LENGDE }, brettAxe: 'x',
+      brettLinjer: [LOKKE_BREDDE, 2 * LOKKE_BREDDE, 3 * LOKKE_BREDDE],
+      brettLinjerHorisontale: [LOKKE_LENGDE / 2], ingenAvPaa: true
+    }));
+  }
   /* Egne delnavn fra brukeren (state.delerNavn) overstyrer standardnavnene */
   if (state.delerNavn) {
     deler.forEach(function (del) {
@@ -3548,7 +3597,7 @@ function byggDelerAlle(state) {
       if (bkLk) bkLk.merkelapper.push({ x: sa, y: sa, w: W, h: 15, lukking: 'aapen', tekst: aapn === 'soem' || aapn === 'belegg' ? 'Klaffen sys her (i topp-sømmen)' : 'Klaffen sys utenpå her' });
       var klaffB = deler.filter(function (x) { return x.id === 'klaff'; })[0];
       /* v0.6.12: alle klaffelukninger (også snor) merkes her */
-      if (klaffB && lt !== 'aapen' && lt !== 'glidelaas') klaffLukkeMerke(klaffB, lt, W, sa);
+      if (klaffB && lt !== 'aapen' && lt !== 'glidelaas' && lt !== 'lokker') klaffLukkeMerke(klaffB, lt, W, sa);
       if (fsLk && (lt === 'trykknapp' || lt === 'velcro' || lt === 'knapp')) {
         /* v0.6.38: med bunn og sider går klaffen først over dybden */
         var mLukY = sa + Math.max(20, khM - 20 - klaffOver(state));
@@ -3556,7 +3605,17 @@ function byggDelerAlle(state) {
         else fsLk.merkelapper.push({ x: sa + W / 2 - 20, y: mLukY, w: 40, h: 50, lukking: lt, tekst: (lt === 'trykknapp' ? 'Trykknapp' : 'Knapp') + ' her (mot klaffen)' });
       }
     }
-    if (lt === 'glidelaas' && !toppstykkePaa(state)) {
+    if (lt === 'lokker') {
+      /* v0.6.41: ett merke for hver stoffløkke, rundt hele åpningen */
+      var lp2 = lokkePlasser(state), lokkeMerke = function (del, x, nede) {
+        del.merkelapper.push({ x: sa + x - LOKKE_BREDDE / 2, y: nede ? del.b.h - sa - 15 : sa, w: LOKKE_BREDDE, h: 15, lukking: 'aapen', tekst: 'Løkke' });
+      };
+      [fsLk, bkLk].forEach(function (p) { if (p) lp2.forside.forEach(function (x) { lokkeMerke(p, x); }); });
+      deler.forEach(function (p) {
+        if (p.id === 'side') lp2.side.forEach(function (x) { lokkeMerke(p, x); });
+        if (p.id === 'bunnside') lp2.side.forEach(function (x) { lokkeMerke(p, x); lokkeMerke(p, x, true); });
+      });
+    } else if (lt === 'glidelaas' && !toppstykkePaa(state)) {
       /* v0.6.21: glidelåsen sys alltid i en åpning – i toppkanten
          som standard, eller flyttbar ned til der åpningen sitter
          (lommebok og penal). Gamle valg tegnes fortsatt som før. */
@@ -4744,6 +4803,7 @@ if (typeof module !== 'undefined' && module.exports) {
   var PX_PER_MM = 96 / 25.4; /* skjermpiksler per mm ved 100 % */
   var zoom = 1, panX = 0, panY = 0;
   var LAGRINGS_NOKKEL = 'uobd-state-v0.1-fase1';
+  var MAKS_MAAL = 2000; /* mm: største bredde, høyde og dybde appen regner på */
 
   function $(id) { return document.getElementById(id); }
   function lagEl(tag, klasse, tekst) {
@@ -4969,7 +5029,8 @@ if (typeof module !== 'undefined' && module.exports) {
     var el = $(id);
     if (el.value !== '' && el.value === el.dataset.vist) return Number(el.dataset.mm) || reserveMm;
     var v = parseFloat(el.value);
-    return v ? enhetTilMm(v, e) : reserveMm;
+    /* v0.6.41: ingen mål over 2 meter, så en tastefeil ikke får appen til å henge */
+    return v ? Math.min(MAKS_MAAL, enhetTilMm(v, e)) : reserveMm;
   }
 
   /* v0.6.33: avrundingen er én slider. Den viser radien på den ferdige
@@ -5059,11 +5120,12 @@ if (typeof module !== 'undefined' && module.exports) {
   ];
   function lagMaalSlidere() {
     MAAL_SLIDERE.forEach(function (m) {
-      var felt = $(m.id), boks = felt.closest('.maal-boks'), sl = document.createElement('input');
+      /* v0.6.41: en nedlastet kopi av appen har slideren fra før, og skal ikke få to */
+      var felt = $(m.id), boks = felt.closest('.maal-boks'), sl = $(m.id + 'Slider') || document.createElement('input');
       sl.type = 'range';
       sl.id = m.id + 'Slider';
       sl.setAttribute('aria-label', felt.closest('.felt').querySelector('label').textContent);
-      boks.parentNode.insertBefore(sl, boks.nextSibling);
+      if (!sl.parentNode) boks.parentNode.insertBefore(sl, boks.nextSibling);
       sl.addEventListener('input', function () {
         settMm(m.id, Number(sl.value), state.enhet);
         oppdater();
@@ -5262,6 +5324,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('velgLukning').value = (LUKKE_VALG.indexOf(lkS.type) >= 0) ? lkS.type : 'aapen';
     $('fLukningPlass').value = /^(flyttbar|toppstykke)$/.test(lkS.plassering) ? lkS.plassering : 'topp';
     $('fLukningSkyv').value = String(Math.max(0, Math.round(lkS.skyvYv || 0)));
+    $('fLokkeAntall').value = String(lkS.lokkeAntall || 8);
     $('fKlaffOn').checked = !!lkS.klaff;
     $('fKlaffEttStykke').checked = !!lkS.ettStykke;
     settMm('fKlaffHoyde', lkS.klaffHoyde || 100, e);
@@ -5365,9 +5428,11 @@ if (typeof module !== 'undefined' && module.exports) {
       font: $('fTekstFont').value, retning: $('fTekstRetning').value };
     state.ui.tekstPlass = tekstInnstillinger(state);
     oppdaterTekstVerdier();
-    state.base.bredde = Math.max(1, feltMm('fBredde', 0, e));
-    state.base.hoyde = Math.max(1, feltMm('fHoyde', 0, e));
-    state.base.dybde = Math.max(0, feltMm('fDybde', 0, e));
+    /* v0.6.41: et tastefeil-mål (f.eks. 3000 cm) skal ikke få appen til å
+       henge. Advarslene sier fortsatt fra om mål utenfor det anbefalte. */
+    state.base.bredde = Math.min(MAKS_MAAL, Math.max(1, feltMm('fBredde', 0, e)));
+    state.base.hoyde = Math.min(MAKS_MAAL, Math.max(1, feltMm('fHoyde', 0, e)));
+    state.base.dybde = Math.min(MAKS_MAAL, Math.max(0, feltMm('fDybde', 0, e)));
     state.base.konstruksjon = $('fKonstruksjon').value;
     state.base.stofftykkelse = $('fStoff').value;
     state.base.hjornemerking = ($('fHjorne').value === 'klipp') ? 'klipp' : 'strek';
@@ -5409,14 +5474,14 @@ if (typeof module !== 'undefined' && module.exports) {
       state.delerPaa[delPaaFelter[dp].dataset.paa] = delPaaFelter[dp].checked;
     }
     state.ui.designVersjon = $('fDesignVersjon').value.trim();
-    state.base.soemrom = Math.max(1, feltMm('fSoemrom', 10, e));
+    state.base.soemrom = Math.min(100, Math.max(1, feltMm('fSoemrom', 10, e)));
     /* v0.6.4: sømtype – kun gyldige valg tas inn */
     var soemtypeVal = $('fSoemtype').value;
     state.base.soemtype = (SOEMTYPE_VALG.indexOf(soemtypeVal) >= 0) ? soemtypeVal : 'vanlig';
     state.base.brett = $('fBrett').checked;
     state.details.hank.paa = $('fHankOn').checked;
-    state.details.hank.lengde = Math.max(1, feltMm('fHankLengde', 0, e));
-    state.details.hank.bredde = Math.max(1, feltMm('fHankBredde', 0, e));
+    state.details.hank.lengde = Math.min(2 * MAKS_MAAL, Math.max(1, feltMm('fHankLengde', 0, e)));
+    state.details.hank.bredde = Math.min(300, Math.max(1, feltMm('fHankBredde', 0, e)));
     state.details.hank.teknikk = $('fHankTeknikk').value;
     state.details.hank.kurve = Number($('fHankKurve').value) || 0;
     state.details.hank.type = (HANKTYPE_VALG.indexOf($('fHankType').value) >= 0) ? $('fHankType').value : 'baer';
@@ -5496,6 +5561,7 @@ if (typeof module !== 'undefined' && module.exports) {
     state.details.lukning.type = (LUKKE_VALG.indexOf($('velgLukning').value) >= 0) ? $('velgLukning').value : 'aapen';
     state.details.lukning.plassering = $('fLukningPlass').value || 'topp';
     state.details.lukning.skyvYv = Math.max(0, Math.round(parseFloat($('fLukningSkyv').value) || 0));
+    state.details.lukning.lokkeAntall = Number($('fLokkeAntall').value) || 8;
     state.details.lukning.klaff = $('fKlaffOn').checked;
     state.details.lukning.klaffHoyde = Math.max(30, feltMm('fKlaffHoyde', 100, e));
     state.details.lukning.ettStykke = $('fKlaffEttStykke').checked;
@@ -5598,7 +5664,8 @@ if (typeof module !== 'undefined' && module.exports) {
       trykknapp: 'Rask å åpne. Merket viser hvor de to delene skal sitte.',
       velcro: 'Holder godt og er lett å justere. Merket viser hvor båndene skal sitte.',
       knapp: 'Knappen sys på den ene siden og løkken på den andre. Merket viser hvor.',
-      snor: 'Kanten brettes til en kanal øverst, og snoren trekkes gjennom.'
+      snor: 'Kanten brettes til en kanal øverst, og snoren trekkes gjennom.',
+      lokker: 'Brett hver løkke på midten og sy den fast i kanten rundt åpningen, med bretten ned mot vesken. Merkene viser hvor. Trekk én snor gjennom alle løkkene fra hver side, og knyt endene.'
     },
     aapning: {
       med: {
@@ -5718,6 +5785,8 @@ if (typeof module !== 'undefined' && module.exports) {
     /* en buet stropp kan ikke brettes, så teknikken gjelder bare rette */
     visFelt('fHankTeknikk', !kurve);
     visRad('radLukningPlass', lk.type === 'glidelaas');
+    visRad('radLokkeAntall', lk.type === 'lokker');
+    $('lokkeAntallVerdi').textContent = String(lokkeAntall(state));
     visRad('radLukningSkyv', lk.type === 'glidelaas' && lk.plassering === 'flyttbar');
     visRad('radKlaffHoyde', klaff);
     visRad('radKlaffForm', klaff);
@@ -5824,7 +5893,8 @@ if (typeof module !== 'undefined' && module.exports) {
     forklar('hintSoemtype', F.soemtype[b.soemtype] || F.soemtype.vanlig);
     forklar('hintHankType', (F.hankType[d.hank.type] || F.hankType.baer) + (kurveF ? ' Sy to og to buede biter sammen, rett mot rett, og vend dem.' : ''));
     forklar('hintHankTeknikk', F.hankTeknikk[d.hank.teknikk] || F.hankTeknikk.enkel);
-    forklar('hintLukning', (klaff && lk.type === 'snor') ? 'En sydd snorhank nederst på klaffen holder snoren.' : (F.lukning[lk.type] || F.lukning.aapen));
+    forklar('hintLukning', (klaff && lk.type === 'snor') ? 'En sydd snorhank nederst på klaffen holder snoren.' : (F.lukning[lk.type] || F.lukning.aapen) +
+      (lk.type === 'lokker' ? ' Du trenger to snorer på ' + formatMm(lokkeSnor(state), state.enhet) + '.' : ''));
     forklar('hintLukningPlass', F.lukningPlass[lk.plassering] || F.lukningPlass.topp);
     forklar('hintLommer', 'Kryss av lommene du vil ha. Hver lomme får sitt eget kort under, der du velger type og størrelse, og kan legge til flere av samme slag.' + (d.for.paa ? '' : ' Innerlomme og telefonlomme sys på fôret, og kommer hit når du velger fôr øverst i trinn 2.'));
     forklar('hintInner', merke(LT[lommeType('inner', lmS2.inner)], inni) + romTips(lmS2.inner));
@@ -5924,7 +5994,7 @@ if (typeof module !== 'undefined' && module.exports) {
     'nokkelstropp': ['detaljer', 'ruteNokkel'],
     'flaskelomme': ['detaljer', 'ruteFlaske'],
     'sidesomslomme': ['detaljer', 'ruteSideoem'], 'sidelomme': ['detaljer', 'ruteSideoem'],
-    'toppstykke': ['detaljer', 'radLukningPlass'],
+    'toppstykke': ['detaljer', 'radLukningPlass'], 'snorlokke': ['detaljer', 'radLokkeAntall'],
     'loslomme': ['detaljer', 'ruteLos'],
     'loslomme-bak': ['detaljer', 'ruteLos'],
     'telefonklaff': ['detaljer', 'ruteTelefon'],
@@ -6768,7 +6838,7 @@ if (typeof module !== 'undefined' && module.exports) {
       'fYterOn', 'fYterB', 'fYterH', 'fYterMonn', 'fYterLukking', 'fYterSkyv', 'fYterOppNed', 'fYterRadius',
       'fYterKlaffOn', 'fYterKlaffH', 'fYterKlaffForm', 'fYterKlaffAvr', 'fYterKlaffSym', 'fYterKlaffAvrH', 'fYterKlaffLukking',
       'fSideoemOn', 'fSideoemB', 'fSideoemH', 'fLosOn', 'fLosB', 'fLosH', 'fLosFesting', 'fLosSkyv', 'fLosRadius',
-      'fLosKlaffOn', 'fLosKlaffH', 'fLosKlaffForm', 'fLosKlaffAvr', 'fLosKlaffSym', 'fLosKlaffAvrH', 'fLosKlaffLukking', 'velgLukning', 'fLukningPlass', 'fLukningSkyv', 'fKlaffOn', 'fKlaffHoyde', 'fKlaffForm', 'fKlaffEttStykke', 'fKlaffAvr', 'fKlaffSym', 'fKlaffAvrH',
+      'fLosKlaffOn', 'fLosKlaffH', 'fLosKlaffForm', 'fLosKlaffAvr', 'fLosKlaffSym', 'fLosKlaffAvrH', 'fLosKlaffLukking', 'velgLukning', 'fLukningPlass', 'fLukningSkyv', 'fLokkeAntall', 'fKlaffOn', 'fKlaffHoyde', 'fKlaffForm', 'fKlaffEttStykke', 'fKlaffAvr', 'fKlaffSym', 'fKlaffAvrH',
       'fTelefonOn', 'fTelefonB', 'fTelefonH', 'fTelefonSkyv', 'fTelefonOppNed', 'fNokkelOn', 'fNokkelL', 'fNokkelB', 'fNokkelSkyv', 'fFlaskeOn', 'fFlaskeB', 'fFlaskeH', 'fFlaskeSkyv', 'fFlaskeOppNed', 'fFlaskeRadius',
       'cTekst', 'cMaalSjekk', 'cGridEksport', 'cVisLagOversikt', 'velgStoffbredde', 'velgStoffkilde', 'cMonsterretning', 'designNavn', 'eksportNavn', 'fDesignVersjon',
       'velgProfilSkriver', 'velgProfilPlotter', 'velgPlotterArk', 'cSnuDeler', 'velgMatte', 'cDashSegmenter', 'velgTraad', 'velgSaks', 'velgLogoPlass', 'velgDel', 'valgtDelNavn', 'fTekstRetning', 'fTekstX', 'fTekstY', 'fTekstStorrelse', 'fTekstEtikett', 'fTekstMerker', 'fTekstTittel', 'fTekstFilnavn', 'fTekstFont'];

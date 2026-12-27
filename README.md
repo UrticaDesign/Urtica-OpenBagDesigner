@@ -4,7 +4,7 @@ Gratis symønstergenerator for vesker, som **én enkelt HTML-fil**.
 
 Last ned [Urtica-OpenBagDesigner.html](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/releases/latest/download/Urtica-OpenBagDesigner.html), åpne filen i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
 
-**Nåværende versjon: v0.6.40** (versjonsnummeret står øverst i appen).
+**Nåværende versjon: v0.6.41** (versjonsnummeret står øverst i appen).
 
 **[Åpne appen i nettleseren](https://urticadesign.github.io/Urtica-OpenBagDesigner/)** – uten å laste ned noe. Hold inne lenken (eller Ctrl/Cmd-klikk) for å åpne den i ny fane.
 
@@ -22,7 +22,7 @@ Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
 - Tre grunnformer: flat veske, hjørneutskjæringer (boxed corners) og kile med bunn- og sidepanel
 - Hjørner som merkes med strek (anbefalt, sparer stoff) eller klassiske hjørneutklipp
 - Hank i tre teknikker: brettes på midten, brettes to ganger (ingen rå kanter synlige) eller sys som rør og vendes
-- Ferdige maler, for eksempel ryggsekk, handlenett, skulderveske, postveske, PC-veske, strandveske og stelleveske
+- Ferdige maler, for eksempel ryggsekk, japansk rispose, handlenett, skulderveske, postveske, PC-veske, strandveske og stelleveske
 - Sju slags lommer og stropper i flere typer: flate, med belg, legg eller strikk, og innfelt med glidelås. Vesken kan ha opptil seks av samme slag. Fôr gir plass til innerlomme og telefonlomme
 - Dekorasjonsfelt (trygg sone) som holder avstand til søm og bunn
 - Målesjekk med B- og H-mål per del, kontrollrute 50 × 50 mm og kalibreringsside

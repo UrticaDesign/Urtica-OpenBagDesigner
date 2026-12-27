@@ -14,6 +14,7 @@ Du kan bruke appen rett i nettleseren uten å laste ned noe.
 3. [Skriv ut mønsteret](#3-skriv-ut-mønsteret)
 4. [Klipp og sy](#4-klipp-og-sy)
 5. [Vanlige spørsmål](#5-vanlige-spørsmål)
+6. [Historien bak veskene](#6-historien-bak-veskene)
 
 ## 1. Last ned og åpne
 
@@ -24,7 +25,7 @@ På iPad og iPhone er det enklest å bruke «Åpne i nettleseren». Filen havner
 
 ## 2. Tegn vesken
 
-Velg **Nybegynner** øverst hvis du vil ha en «Forklaring»-knapp ved valgene. Start gjerne med en ferdig **mal**, for eksempel handlenett, skulderveske eller ryggsekk, og endre den slik du vil.
+Velg **Nybegynner** øverst hvis du vil ha en «Forklaring»-knapp ved valgene. Start gjerne med en ferdig **mal**, for eksempel handlenett, ryggsekk eller japansk rispose, og endre den slik du vil.
 
 - **Trinn 1, Base:** form, mål, stoff og søm.
 - **Trinn 2, Detaljer:** fôr, hank, lukning, lommer og stivhet.
@@ -70,6 +71,20 @@ Vesker med fôr, klaff, glidelås eller egne sidepaneler har flere steg. Bruk «
 **Kan jeg selge vesker jeg syr?** Ja. Mønstrene og veskene er frie å bruke, også til salg.
 
 **Jeg fant en feil.** [Meld fra på GitHub](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/issues).
+
+## 6. Historien bak veskene
+
+Her står det vi har funnet kilder til. Malene som ikke er nevnt, har vi ikke funnet sikker historie om, og da gjetter vi ikke.
+
+**Japansk rispose (komebukuro).** *Kome* betyr ris og *bukuro* betyr pose. Posene ble brukt til å bære en liten gave av ukokt ris eller bønner til tempelet eller helligdommen når det var festival. De ble sydd for hånd av stoffrester, ofte indigofarget bomull, og lappene ble gjerne satt sammen med omtanke, så posen så festlig ut. Posene som er bevart i samlinger, er fra slutten av 1800-tallet og første del av 1900-tallet. Å sy av rester henger sammen med *mottainai*, tanken om at ting skal brukes lenge og ikke kastes. Vil du sy den på den gamle måten, kan du skjøte hver side av rester før du klipper etter mønsteret. Kilder: [Tatter](https://tatter.org/komebukuro/) og [Sri Threads](https://www.srithreads.com/products/a-large-komebukuro-pieced-cotton-drawstring-bag).
+
+**Handlenett.** I 1944 solgte den amerikanske butikken L.L.Bean en kraftig pose i seilduk til å bære isblokker hjem i, «Bean's Ice Carrier». Den ble borte, og kom tilbake i 1965 under navnet «Boat and Tote». Den selges fortsatt. Kilde: [Associated Press](https://abcnews.go.com/US/wireStory/historic-utility-high-fashion-80-year-ll-bean-112053177).
+
+**Postveske.** Navnet kommer fra postbudene, som bar posten i en veske over skulderen. Den moderne utgaven regnes å stamme fra 1950-tallet, da De Martini Globe Canvas i New York sydde en skulderveske i bomullskanvas til telefonmontører som arbeidet oppe i stolpene. På 1980-tallet tok sykkelbudene den i bruk. Kilde: [He Spoke Style](https://hespokestyle.com/messenger-bag-history/).
+
+**Ryggsekk.** Under en jakttur i 1908 fikk nordmannen Ole F. Bergan ideen til en ryggsekk som fulgte formen på ryggen. Han tok patent i 1909 på en sekk med bæremeis av metallrør. Glidelås på ryggsekker kom i 1938, da amerikaneren Gerry Cunningham laget en sekk med to rom som ble lukket med glidelås. Før det ble sekkene lukket med remmer og spenner. Kilder: [Store norske leksikon](https://snl.no/Bergans) og [REI](https://www.rei.com/blog/hike/the-history-of-the-backpack).
+
+**Toalettveske.** På engelsk heter den ofte «Dopp kit», etter lærarbeideren Charles Doppelt. Han tok patent på en toalettveske for menn i 1919, og fikk senere en avtale med den amerikanske hæren under andre verdenskrig. Kilde: [Wikipedia](https://en.wikipedia.org/wiki/Toiletry_bag).
 
 ---
 
