@@ -1552,8 +1552,23 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <select id="velgProfilSkriver">
             <option value="a4">Vanlig skriver – A4 (flislagt PDF)</option>
             <option value="a3">Vanlig skriver – A3 (flislagt PDF)</option>
-            <option value="storformat">Storformat / projektor (hel side 1:1)</option>
+            <option value="storformat">Storformat (hel side 1:1)</option>
+            <option value="projektor">Projektor (hel side 1:1)</option>
           </select>
+        </div>
+        <div id="radProjektor" style="margin-top:8px">
+          <div class="felt">
+            <label for="fProjFarge">Farger</label>
+            <select id="fProjFarge">
+              <option value="lys">Mørke linjer på hvitt</option>
+              <option value="mork">Lyse linjer på svart</option>
+            </select>
+          </div>
+          <div class="felt">
+            <label for="fProjStrek">Linjetykkelse: <span class="slider-verdi" id="projStrekVerdi">1 mm</span></label>
+            <input type="range" id="fProjStrek" min="0.5" max="3" step="0.5" value="1">
+          </div>
+          <div class="sjeks"><input type="checkbox" id="cProjRuter" checked><label for="cProjRuter">Rutenett på 5 × 5 cm</label></div>
         </div>
         <div class="felt" id="radProfilPlotter" style="display:none;margin-top:8px">
           <label for="velgProfilPlotter">Maskin</label>
@@ -2147,7 +2162,7 @@ function standardState() {
       visGrid: true, gridEksport: false, tekst: true, visLagOversikt: true, maalSjekk: true,
       eksportNavn: '', designVersjon: '',
       stoffbredde: 145, monsterretning: false,
-      utskriftType: 'skriver', profilSkriver: 'a4', profilPlotter: 'idraw', plotterArk: 'a3', snuDeler: true,
+      utskriftType: 'skriver', projFarge: 'lys', projStrek: 1, projRuter: true, profilSkriver: 'a4', profilPlotter: 'idraw', plotterArk: 'a3', snuDeler: true,
       matte: '12x12', dashSegmenter: true,
       /* v0.6.20: farge og linjestil per linjetype (valgene i arket) */
       lagStil: {},
@@ -5401,6 +5416,9 @@ if (typeof module !== 'undefined' && module.exports) {
     $('velgUiSkala').value = String(state.ui.skala || 1);
     $('fDesignVersjon').value = state.ui.designVersjon || '';
     $('velgProfilSkriver').value = state.ui.profilSkriver;
+    $('fProjFarge').value = state.ui.projFarge === 'mork' ? 'mork' : 'lys';
+    $('fProjStrek').value = String(state.ui.projStrek || 1);
+    $('cProjRuter').checked = state.ui.projRuter !== false;
     $('velgProfilPlotter').value = state.ui.profilPlotter;
     $('velgPlotterArk').value = state.ui.plotterArk || 'a3';
     $('cSnuDeler').checked = state.ui.snuDeler !== false;
@@ -5635,6 +5653,9 @@ if (typeof module !== 'undefined' && module.exports) {
     state.ui.monsterretning = $('cMonsterretning').checked;
     state.ui.stoffbredde = parseInt($('velgStoffbredde').value, 10) || 145;
     state.ui.profilSkriver = $('velgProfilSkriver').value;
+    state.ui.projFarge = $('fProjFarge').value === 'mork' ? 'mork' : 'lys';
+    state.ui.projStrek = Math.max(0.5, Math.min(3, Number($('fProjStrek').value) || 1));
+    state.ui.projRuter = $('cProjRuter').checked;
     state.ui.profilPlotter = $('velgProfilPlotter').value;
     state.ui.plotterArk = $('velgPlotterArk').value;
     state.ui.snuDeler = $('cSnuDeler').checked;
@@ -5731,6 +5752,7 @@ if (typeof module !== 'undefined' && module.exports) {
       a4: 'Skriv ut i 100 % (skru av «Tilpass til side»), og lim arkene sammen etter merkene. På iPad og iPhone ligger filen i Filer-appen, under Nedlastinger.',
       a3: 'Skriv ut i 100 % (skru av «Tilpass til side»), og lim arkene sammen etter merkene. På iPad og iPhone ligger filen i Filer-appen, under Nedlastinger.',
       storformat: 'Hele mønsteret på én side i virkelig størrelse. Be trykkeriet skrive ut i 100 %.',
+      projektor: 'Åpne PDF-en i fullskjerm. Still inn projektoren til rutene er 5 × 5 cm på bordet, og mål både på langs og på tvers. Lyse linjer på svart synes ofte best på mørkt stoff.',
       idraw: 'Åpne SVG-filen i Inkscape. Den er i virkelig størrelse, så ikke endre målene.',
       pennArk: 'Åpne SVG-filene i Inkscape, og tegn ett ark om gangen i virkelig størrelse. Lim arkene sammen etter kryssene i hjørnene. ZIP-filen pakkes ut når du åpner den.',
       'cameo-basic': 'Åpne DXF-filen i Silhouette Studio. Gratisutgaven leser ikke SVG.',
@@ -6667,10 +6689,14 @@ if (typeof module !== 'undefined' && module.exports) {
     ettersjekk(advarsler);
   }
 
-  function lastNedPDF(format) {
+  /* v0.6.42: projektorfil – hele mønsteret på én side, med tykkere linjer,
+     valgfritt lyse linjer på svart, og ruter på 5 × 5 cm til å stille inn etter */
+  function projektorPaa() { return state.ui.utskriftType === 'skriver' && state.ui.profilSkriver === 'projektor'; }
+  function lastNedPDF(format, projektor) {
     lesSkjema();
     var advarsler = valider(state);
     var pdf = genererPDF(lagTegning(byggDeler(state), state.ui.gridEksport, format), {
+      projektor: projektor ? { mork: state.ui.projFarge === 'mork', strek: state.ui.projStrek || 1, ruter: state.ui.projRuter !== false } : null,
       flislagt: !!format,
       format: format,
       oversiktskart: state.ui.oversiktskart !== false,
@@ -6679,7 +6705,7 @@ if (typeof module !== 'undefined' && module.exports) {
     });
     var bytes = new Uint8Array(pdf.length);
     for (var i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xff;
-    lastNedFil(bytes, 'application/pdf', eksportFilnavn(state).replace(/\.svg$/, '.pdf'));
+    lastNedFil(bytes, 'application/pdf', eksportFilnavn(state).replace(/\.svg$/, projektor ? '-projektor.pdf' : '.pdf'));
     ettersjekk(advarsler);
   }
 
@@ -6706,6 +6732,8 @@ if (typeof module !== 'undefined' && module.exports) {
     $('dashRad').style.display = (skriver || p === 'cricut' || p === 'scancut') ? 'none' : '';
     var flislagt = !!arkFormat(state), antall = flislagt && sistTegning ? sistTegning.fliser.length : 0;
     visRad('radPlotterArk', !skriver && p === 'idraw');
+    visRad('radProjektor', projektorPaa());
+    $('projStrekVerdi').textContent = String(state.ui.projStrek || 1).replace('.', ',') + ' mm';
     visRad('radSnuDeler', flislagt);
     visRad('radOversiktskart', flislagt);
     visRad('radKalibrering', flislagt);
@@ -6730,6 +6758,7 @@ if (typeof module !== 'undefined' && module.exports) {
       knapper.push({ tekst: 'Last ned PDF med ett ark per side (' + format + ')', handling: function () { lastNedPDF(format); } });
     } else {
       if (skriver && format) knapper.push({ tekst: 'Last ned PDF delt i ' + format + '-ark (1:1)', handling: function () { lastNedPDF(format); } });
+      if (projektorPaa()) knapper.push({ tekst: 'Last ned PDF til projektor (1:1)', handling: function () { lastNedPDF(null, true); } });
       knapper.push({ tekst: 'Last ned PDF med alt på én side (1:1)', handling: function () { lastNedPDF(null); } });
       knapper.push({ tekst: penn && sistTegning ? 'Last ned ett samlet ark, like stort som mønsterdelene (SVG, ' + cmTekst(sistTegning) + ')' : 'Last ned SVG (1:1)', svg: true, handling: lastNedSVG });
       if (!penn) knapper.push({ tekst: 'Last ned DXF til Silhouette Basic (1:1)', dxf: true, handling: lastNedDXF });
@@ -6861,7 +6890,7 @@ if (typeof module !== 'undefined' && module.exports) {
       'fLosKlaffOn', 'fLosKlaffH', 'fLosKlaffForm', 'fLosKlaffAvr', 'fLosKlaffSym', 'fLosKlaffAvrH', 'fLosKlaffLukking', 'velgLukning', 'fLukningPlass', 'fLukningSkyv', 'fLokkeAntall', 'fKlaffOn', 'fKlaffHoyde', 'fKlaffForm', 'fKlaffEttStykke', 'fKlaffAvr', 'fKlaffSym', 'fKlaffAvrH',
       'fTelefonOn', 'fTelefonB', 'fTelefonH', 'fTelefonSkyv', 'fTelefonOppNed', 'fNokkelOn', 'fNokkelL', 'fNokkelB', 'fNokkelSkyv', 'fFlaskeOn', 'fFlaskeB', 'fFlaskeH', 'fFlaskeSkyv', 'fFlaskeOppNed', 'fFlaskeRadius',
       'cTekst', 'cMaalSjekk', 'cGridEksport', 'cVisLagOversikt', 'velgStoffbredde', 'velgStoffkilde', 'cMonsterretning', 'designNavn', 'eksportNavn', 'fDesignVersjon',
-      'velgProfilSkriver', 'velgProfilPlotter', 'velgPlotterArk', 'cSnuDeler', 'velgMatte', 'cDashSegmenter', 'velgTraad', 'velgSaks', 'velgLogoPlass', 'velgDel', 'valgtDelNavn', 'fTekstRetning', 'fTekstX', 'fTekstY', 'fTekstStorrelse', 'fTekstEtikett', 'fTekstMerker', 'fTekstTittel', 'fTekstFilnavn', 'fTekstFont'];
+      'velgProfilSkriver', 'fProjFarge', 'fProjStrek', 'cProjRuter', 'velgProfilPlotter', 'velgPlotterArk', 'cSnuDeler', 'velgMatte', 'cDashSegmenter', 'velgTraad', 'velgSaks', 'velgLogoPlass', 'velgDel', 'valgtDelNavn', 'fTekstRetning', 'fTekstX', 'fTekstY', 'fTekstStorrelse', 'fTekstEtikett', 'fTekstMerker', 'fTekstTittel', 'fTekstFilnavn', 'fTekstFont'];
     feltIds.forEach(function (id) {
       $(id).addEventListener('input', oppdater);
       $(id).addEventListener('change', oppdater);
@@ -7208,7 +7237,7 @@ if (typeof module !== 'undefined' && module.exports) {
        Skriver-modus: flislagt
        (A4/A3) eller hel side ved storformat. Penplotter: samme arkstørrelse som er valgt. */
     $('navLastNed').addEventListener('click', function () {
-      lastNedPDF(arkFormat(state));
+      lastNedPDF(arkFormat(state), projektorPaa());
     });
 
     /* På berøringsskjermer: gi siden ekstra plass når tastaturet er oppe,
@@ -8115,14 +8144,21 @@ function pdfTekstBredde(str, size, fet) {
    ikke skal gjøre en tom flis til et utskriftsark. */
 var MONSTER_LAG = ['layer-cut', 'layer-seam', 'layer-fold', 'layer-notches', 'layer-decoration'];
 
-function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekster) {
+/* Lyse linjer på svart, til projektor */
+var MORKE_FARGER = {
+  'layer-cut': '#ffffff', 'layer-seam': '#7fb8ff', 'layer-fold': '#6fe09a', 'layer-notches': '#ff8a8a', 'layer-decoration': '#e3a6ff',
+  'layer-branding': '#ffffff', 'layer-grid': '#5a5a5a', 'layer-dimension': '#ffb566', 'layer-text': '#ffffff', 'layer-instructions': '#dddddd'
+};
+function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekster, pj) {
   var ops = [], harInnhold = false, harMonster = false;
   LAG.forEach(function (l) {
     var linjer = tegning.lagLinjer[l.id] || [];
     if (!linjer.length) return;
     var lo = (tegning.lagOppsett && tegning.lagOppsett[l.id]) || l;
-    var rgb = hexTilRgb(lo.farge);
+    var rgb = hexTilRgb(pj && pj.mork ? MORKE_FARGER[l.id] || '#ffffff' : lo.farge);
     var breddePt = Math.max(0.2, l.bredde * PDF_PT * skala);
+    /* projektor: klippelinjen får valgt tykkelse, og de andre er litt tynnere */
+    if (pj) breddePt = pj.strek * (l.id === 'layer-cut' ? 1 : l.id === 'layer-grid' ? 0.25 : 0.6) * PDF_PT;
     var dashOp = '[] 0 d';
     if (lo.stil) {
       var monster = lo.stil.split(',').map(function (v) { return (v * PDF_PT * skala).toFixed(2); });
@@ -8170,6 +8206,7 @@ function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekst
       harInnhold = true;
     });
   }
+  if (pj && pj.mork && tekstOps) tekstOps = '1 1 1 rg\n' + tekstOps;
   return { ops: ops.join('') + tekstOps, harInnhold: harInnhold, harMonster: harMonster };
 }
 
@@ -8178,8 +8215,18 @@ function byggPDFSider(tegning, innst) {
   var inklTekst = innst.tekst !== false; /* cTekst: tekst i PDF som i SVG/DXF */
   if (!innst.flislagt) {
     /* Hel side 1:1 (storformat/projektor/penplotter) */
-    var r = pdfSideOps(tegning, function (p) { return p; }, tegning.arkH, null, 1, inklTekst);
-    sider.push({ w: tegning.arkW, h: tegning.arkH, ops: r.ops });
+    var pj = innst.projektor || null, under = '';
+    var r = pdfSideOps(tegning, function (p) { return p; }, tegning.arkH, null, 1, inklTekst, pj);
+    if (pj) {
+      var W = tegning.arkW * PDF_PT, Hp = tegning.arkH * PDF_PT;
+      if (pj.mork) under += '0 0 0 rg 0 0 ' + W.toFixed(2) + ' ' + Hp.toFixed(2) + ' re f\n';
+      if (pj.ruter) {
+        under += (pj.mork ? '0.35 0.35 0.35' : '0.75 0.75 0.75') + ' RG 0.6 w [] 0 d\n';
+        for (var gx = 0; gx <= tegning.arkW; gx += 50) under += (gx * PDF_PT).toFixed(2) + ' 0 m ' + (gx * PDF_PT).toFixed(2) + ' ' + Hp.toFixed(2) + ' l S\n';
+        for (var gy = 0; gy <= tegning.arkH; gy += 50) under += '0 ' + (Hp - gy * PDF_PT).toFixed(2) + ' m ' + W.toFixed(2) + ' ' + (Hp - gy * PDF_PT).toFixed(2) + ' l S\n';
+      }
+    }
+    sider.push({ w: tegning.arkW, h: tegning.arkH, ops: under + r.ops });
     return sider;
   }
   var papir = PAPIR[innst.format] || PAPIR.A4;
