@@ -2,6 +2,14 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.43 (desember 2026)
+
+- Ny knapp øverst: «Del design». Den lager en lenke som åpner designet ditt i appen hos den du sender den til. På iPad og telefon åpnes delingsmenyen, ellers kopieres lenken.
+- Designet ligger i selve lenken, etter #-tegnet. Den delen av en adresse sendes ikke til noen server, så ingenting lagres noe sted.
+- Den som åpner en lenke og har et eget design fra før, blir spurt først og kan angre etterpå. Har du ikke endret noe i appen, åpnes det delte designet med en gang.
+- Navn, mål, detaljer, lommer og delnavn følger med. Papirstørrelse, målenhet og andre utskriftsvalg er mottakerens egne.
+- Fra en nedlastet kopi peker lenken til appen på nett.
+
 ## v0.6.42 (desember 2026)
 
 - Arkene legges i flere rader i stedet for én lang rad, når det ikke koster flere ark. Tegningen fyller da vinduet og er lettere å lese, særlig på iPad.
