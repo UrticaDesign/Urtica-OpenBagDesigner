@@ -4,7 +4,7 @@ Gratis symønstergenerator for vesker, som **én enkelt HTML-fil**.
 
 Last ned [Urtica-OpenBagDesigner.html](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/releases/latest/download/Urtica-OpenBagDesigner.html), åpne filen i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
 
-**Nåværende versjon: v0.6.41** (versjonsnummeret står øverst i appen).
+**Nåværende versjon: v0.6.42** (versjonsnummeret står øverst i appen).
 
 **[Åpne appen i nettleseren](https://urticadesign.github.io/Urtica-OpenBagDesigner/)** – uten å laste ned noe. Hold inne lenken (eller Ctrl/Cmd-klikk) for å åpne den i ny fane.
 
@@ -28,6 +28,9 @@ Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
 - Målesjekk med B- og H-mål per del, kontrollrute 50 × 50 mm og kalibreringsside
 - Bærekraftig utskrift: delene pakkes for færrest mulig ark, og bare ark med mønsterdeler skrives ut; oversiktskart, kalibreringsside og kontrollrute kan slås av
 - Stoffanslag for nytt stoff og for resirkulerte tekstiler (mer slingringsmonn og bredere margin ved gjenbruk)
+- 3D-visning: en enkel skisse av den ferdige vesken som du kan snu
+- Syveiledning som siste side i PDF-en, med klippeliste og systeg som følger valgene dine
+- Projektorfil med lyse linjer på svart, valgfri linjetykkelse og ruter på 5 × 5 cm
 - Eksport: flislagt PDF (A4/A3), penplotter i A4, A3 eller A2 (én SVG per ark) eller som ett samlet ark, hel side 1:1 (storformat/projektor), SVG (Inkscape, Cricut, ScanNCut, Cameo Designer+) og DXF (Silhouette Cameo Basic)
 - Egen navn på designet, delene og versjonen, med i filnavn og på arket
 - Nybegynnermodus med forklaringer i hvert felt, og erfarne får full kontroll

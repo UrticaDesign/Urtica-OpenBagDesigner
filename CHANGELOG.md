@@ -2,6 +2,15 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.42 (desember 2026)
+
+- Arkene legges i flere rader i stedet for én lang rad, når det ikke koster flere ark. Tegningen fyller da vinduet og er lettere å lese, særlig på iPad.
+- Ny utskriftsprofil: projektor. Hele mønsteret kommer på én side, med mørke linjer på hvitt eller lyse linjer på svart, linjetykkelse fra 0,5 til 3 mm, og ruter på 5 × 5 cm til å stille inn projektoren etter.
+- PDF-en har fått en syveiledning som siste side: ferdige mål, klippeliste og systeg som følger valgene dine. Den kan slås av under «Ark og kontrollrute». Veiledningen er laget automatisk og er ikke prøvesydd.
+- Ny knapp over tegningen: 3D-visning. Den viser en enkel skisse av den ferdige vesken med hank, klaff, lommer og snor, og du drar for å snu den. Runde hjørner tegnes rette, og lange stropper tegnes kortere.
+- Ingen mal trenger flere ark enn før. Toalettvesken går fra 7 til 6 ark i A4.
+- Den japanske risposen er 16,5 cm bred i stedet for 17 cm. Da får stoffløkken plass på arket til bunnen, og mønsteret går fra 9 til 7 ark i A4.
+
 ## v0.6.41 (desember 2026)
 
 - Ny mal: japansk rispose (komebukuro), med fire like sider, kvadratisk bunn og fôr.
