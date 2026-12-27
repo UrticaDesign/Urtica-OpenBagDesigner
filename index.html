@@ -6,7 +6,12 @@
 <title>Urtica OpenBagDesigner (M)</title>
 <!--
   ============================================================
-  Urtica OpenBagDesigner v0.6.44
+  Urtica OpenBagDesigner v0.6.45
+  ------------------------------------------------------------
+  Nytt i v0.6.45: hver side av vesken kan deles i felt med hvert sitt
+  mønster, sydd for hånd, på symaskin eller på broderimaskin. Mange
+  flere mønstre. Broderifiler (DST, JEF, PES, EXP, VP3 og XXX) delt
+  etter broderirammen du velger til hver side.
   ------------------------------------------------------------
   Nytt i v0.6.44: sashiko og pyntesøm. Ni mønstre tegnes sting for
   sting på mønsterdelene, og vises i 3D-visningen.
@@ -604,6 +609,11 @@ details.brett-boks[open] summary{margin-bottom:6px}
 #romSjekk li{margin:2px 0}
 #romSjekk .passer{color:var(--gronn)} #romSjekk .passerIkke{color:#b3541e}
 #stoffEstimat div{margin:2px 0}
+/* v0.6.45: kartet over feltene på en side av vesken */
+#pyntKart svg { display: block; width: 100%; max-height: 220px; margin: 6px 0 10px; }
+#pyntKart rect[data-felt] { cursor: pointer; }
+#pyntEgen button, #btnBroderi { width: 100%; margin: 4px 0 10px; }
+
 /* ---------- Bunntekst og modal ---------- */
 footer{padding:14px 18px;font-size:.78rem;color:var(--myk);border-top:1px solid var(--linje);background:#fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 #modalBak{display:none;position:fixed;inset:0;background:rgba(20,30,40,.45);z-index:50}
@@ -675,7 +685,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
     <h1>Urtica OpenBagDesigner (M)</h1>
-    <span class="versjon" id="versjonTekst">v0.6.44 · skala 1:1 · 100 % offline</span>
+    <span class="versjon" id="versjonTekst">v0.6.45 · skala 1:1 · 100 % offline</span>
   </div>
   <button type="button" id="navLastNed" class="nedlast">Last ned PDF</button>
   <div class="topp-knapper">
@@ -1500,45 +1510,83 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
       <div class="gruppe" id="rutePynt">
         <h3 class="gruppe-tittel">Sashiko og pyntesøm</h3>
       <div class="felt">
+        <label for="fPyntFlate">Side av vesken</label>
+        <select id="fPyntFlate"></select>
+      </div>
+      <div class="sjeks" id="radPyntLik"><input type="checkbox" id="fPyntLik"><label for="fPyntLik">Lik den første siden</label></div>
+      <div id="pyntEgen">
+      <div class="felt">
+        <label for="fPyntDeling">Del siden i felt</label>
+        <select id="fPyntDeling"></select>
+      </div>
+      <div class="felt" id="radPyntSkille">
+        <label for="fPyntSkille">Flytt skillet</label>
+        <input type="range" id="fPyntSkille" min="20" max="80" step="5" value="50">
+      </div>
+      <div class="sjeks" id="radPyntLinje"><input type="checkbox" id="fPyntLinje" checked><label for="fPyntLinje">Sy en linje mellom feltene</label></div>
+      <div id="pyntKart"></div>
+      <div class="felt" id="radPyntFelt">
+        <label for="fPyntFelt">Felt</label>
+        <select id="fPyntFelt"></select>
+      </div>
+      <div class="felt">
         <label for="fPynt">Mønster</label>
-        <select id="fPynt">
-          <option value="ingen" selected>Ingen</option>
-          <optgroup label="Sashiko">
-            <option value="asanoha">Asanoha – hampblad</option>
-            <option value="shippo">Shippō – sju skatter</option>
-            <option value="seigaiha">Seigaiha – havbølger</option>
-            <option value="kikko">Kikkō – skilpaddeskjold</option>
-            <option value="kaki">Kaki no hana – persimmonblomst</option>
-          </optgroup>
-          <optgroup label="Enkel pyntesøm">
-            <option value="rader">Rette rader</option>
-            <option value="ruter">Ruter på skrå</option>
-            <option value="sikksakk">Sikksakk</option>
-            <option value="bolger">Bølger</option>
-          </optgroup>
-        </select>
+        <select id="fPynt"><option value="ingen" selected>Ingen</option></select>
       </div>
       <p class="hint" id="hintPynt"></p>
-      <div class="sjeks" id="radPyntForside"><input type="checkbox" id="fPyntForside"><label for="fPyntForside">På forsiden</label></div>
-      <div class="sjeks" id="radPyntBakside"><input type="checkbox" id="fPyntBakside"><label for="fPyntBakside">På baksiden</label></div>
-      <div class="sjeks" id="radPyntSide"><input type="checkbox" id="fPyntSide"><label for="fPyntSide">På sidene</label></div>
-      <div class="sjeks" id="radPyntKlaff"><input type="checkbox" id="fPyntKlaff"><label for="fPyntKlaff">På klaffen</label></div>
-      <div class="sjeks" id="radPyntLommer"><input type="checkbox" id="fPyntLommer"><label for="fPyntLommer">På lommene (påsatt og løs lomme)</label></div>
+      <div class="felt" id="radPyntTeknikk">
+        <label for="fPyntTeknikk">Sys med</label>
+        <select id="fPyntTeknikk"></select>
+      </div>
+      <p class="hint" id="hintPyntTeknikk"></p>
       <div class="felt" id="radPyntRute">
         <label for="fPyntRute">Størrelse på mønsteret</label>
         <div class="maal-boks"><input type="number" id="fPyntRute" min="0" step="0.1"><span class="enhet">cm</span></div>
       </div>
-      <div class="felt" id="radPyntHoyde">
-        <label for="fPyntHoyde">Hvor høyt mønsteret går: <span class="slider-verdi" id="pyntHoydeVerdi">hele flaten</span></label>
-        <input type="range" id="fPyntHoyde" min="10" max="100" step="5" value="100">
+      <div class="felt" id="radPyntVinkel">
+        <label for="fPyntVinkel">Drei mønsteret: <span class="slider-verdi" id="pyntVinkelVerdi">0°</span></label>
+        <input type="range" id="fPyntVinkel" min="0" max="90" step="15" value="0">
       </div>
       <div class="felt" id="radPyntSting">
         <label for="fPyntSting">Stinglengde: <span class="slider-verdi" id="pyntStingVerdi">4 mm</span></label>
         <input type="range" id="fPyntSting" min="2" max="8" step="0.5" value="4">
       </div>
+      <div class="felt" id="radPyntBsting">
+        <label for="fPyntBsting">Stinglengde: <span class="slider-verdi" id="pyntBstingVerdi">2,5 mm</span></label>
+        <input type="range" id="fPyntBsting" min="1.5" max="5" step="0.5" value="2.5">
+      </div>
+      <div class="felt" id="radPyntHoyde">
+        <label for="fPyntHoyde">Hvor høyt mønsteret går: <span class="slider-verdi" id="pyntHoydeVerdi">hele flaten</span></label>
+        <input type="range" id="fPyntHoyde" min="10" max="100" step="5" value="100">
+      </div>
+      <div id="radPyntRamme">
+      <div class="felt">
+        <label for="fPyntRamme">Broderiramme til denne siden</label>
+        <select id="fPyntRamme"></select>
+      </div>
+      <div class="felt" id="radPyntRammeB">
+        <label for="fPyntRammeB">Bredde rammen kan brodere</label>
+        <div class="maal-boks"><input type="number" id="fPyntRammeB" min="0" step="0.1"><span class="enhet">cm</span></div>
+      </div>
+      <div class="felt" id="radPyntRammeH">
+        <label for="fPyntRammeH">Høyde rammen kan brodere</label>
+        <div class="maal-boks"><input type="number" id="fPyntRammeH" min="0" step="0.1"><span class="enhet">cm</span></div>
+      </div>
+      <p class="hint" id="hintPyntRamme"></p>
+      </div>
+      <button type="button" class="sekundaer" id="btnPyntAlle">Bruk denne siden på hele vesken</button>
+      </div>
       <div class="felt" id="radPyntAvstand">
         <label for="fPyntAvstand">Avstand til sømmen</label>
         <div class="maal-boks"><input type="number" id="fPyntAvstand" min="0" step="0.1"><span class="enhet">cm</span></div>
+      </div>
+      <div id="radPyntFil">
+      <div class="felt">
+        <label for="fPyntFil">Filtype til broderimaskinen</label>
+        <select id="fPyntFil"></select>
+      </div>
+      <button type="button" class="sekundaer" id="btnBroderi">Last ned broderifiler (ZIP)</button>
+      <p class="hint" id="hintPyntFil"></p>
       </div>
       </div>
       <div class="gruppe" id="ruteStivhet">
@@ -2138,7 +2186,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.44';
+var UOBD_VERSJON = 'v0.6.45';
 
 /* v0.6.4: sømtype – 'vanlig' (standard) syes langs den stiplede
    sømlinjen; 'fransk' sys først langs den ekstra korte linjen midt
@@ -2214,8 +2262,9 @@ function standardState() {
               kurve: 0 },
       dekor: { paa: true, margin: 15, paaBak: false, paaLommer: false },
       /* v0.6.44: sashiko og pyntesøm. rute, sting og avstand er i mm,
-         hoyde er prosent av flaten, regnet nedenfra */
-      pynt: { monster: 'ingen', rute: 20, sting: 4, avstand: 10, hoyde: 100, forside: true, bakside: false, side: false, klaff: false, lommer: false },
+         hoyde er prosent av flaten, regnet nedenfra.
+         v0.6.45: hver flate har sine egne felt, se pyntStandard */
+      pynt: pyntStandard(),
       /* v0.6.0: lommer (av som standard) og fôr */
       lommer: {
         /* v0.6.37: flere lommer av samme slag, se lommeListe */
@@ -2333,7 +2382,7 @@ var MALER = {
     details: { hank: { paa: false }, for: { paa: true }, lukning: { type: 'lokker', lokkeAntall: 8 }, dekor: { paa: false } } },
   risposesashiko: { navn: 'Japansk rispose med sashiko', base: { bredde: 165, hoyde: 210, dybde: 165, konstruksjon: 'kile' },
     details: { hank: { paa: false }, for: { paa: true }, lukning: { type: 'lokker', lokkeAntall: 8 }, dekor: { paa: false },
-      pynt: { monster: 'asanoha', rute: 30, bakside: true, side: true } } },
+      pynt: { flater: { forside: { felt: { a: { monster: 'asanoha', rute: 30 } } }, bakside: { felt: { a: { monster: 'asanoha', rute: 30 } } }, side: { felt: { a: { monster: 'asanoha', rute: 30 } } } } } } },
   toalettveske: { navn: 'Toalettveske', base: { bredde: 260, hoyde: 180, dybde: 90, konstruksjon: 'boxed' },
     details: { hank: { paa: true, lengde: 180, bredde: 25, type: 'handledd' }, for: { paa: true }, lukning: { type: 'glidelaas' }, dekor: { paa: false },
       lommer: { inner: { paa: true, type: 'strikk', w: 140, h: 80, skyvY: -20 } } } },
@@ -2379,7 +2428,8 @@ function lokkeSnor(state) { return Math.ceil((lokkePlasser(state).rundt + 300) /
    x er 0 midt på flaten, og y er 0 nederst og vokser oppover.
    maks = største størrelse, tett = hvert sting følger rutenettet. */
 var PYNT = {
-  asanoha: { navn: 'Asanoha – hampblad', maks: 60, lag: function (a, bx, hy, ny) {
+  asanoha: { gr: 'sashiko', om: 'Hampblad: stjerner av seks blader. Hamp vokser fort og rett, og mønsteret er et ønske om god vekst.',
+    navn: 'Asanoha – hampblad', maks: 60, lag: function (a, bx, hy, ny) {
     var h = a * Math.sqrt(3) / 2;
     for (var j = -1; j <= hy / h + 1; j++) {
       var n = Math.ceil(bx / a) + 1;
@@ -2394,13 +2444,15 @@ var PYNT = {
       }
     }
   } },
-  shippo: { navn: 'Shippō – sju skatter', maks: 60, lag: function (a, bx, hy, ny) {
+  shippo: { gr: 'sashiko', om: 'Sju skatter: sirkler som overlapper hverandre. Sy de lange, bølgende linjene, ikke én sirkel om gangen.',
+    navn: 'Shippō – sju skatter', maks: 60, lag: function (a, bx, hy, ny) {
     var r = a / Math.SQRT2, n = Math.ceil(bx / a) + 1;
     for (var i = -n; i <= n; i++) for (var j = -1; j <= hy / a + 1; j++) for (var k = 0; k < 4; k++) {
       ny(pyntBue(i * a, j * a, r, (45 + 90 * k) * Math.PI / 180, (135 + 90 * k) * Math.PI / 180));
     }
   } },
-  seigaiha: { navn: 'Seigaiha – havbølger', maks: 60, lag: function (a, bx, hy, ny) {
+  seigaiha: { gr: 'sashiko', om: 'Havbølger: buer i lag på lag. Sy én bue om gangen.',
+    navn: 'Seigaiha – havbølger', maks: 60, lag: function (a, bx, hy, ny) {
     var R = a / 2, n = Math.ceil(bx / a) + 1;
     /* bare den delen av sirkelen som ikke ligger bak bølgene foran */
     var buer = [R, R * 2 / 3, R / 3].map(function (r) {
@@ -2414,7 +2466,8 @@ var PYNT = {
       buer.forEach(function (q) { ny(pyntBue((i + (j & 1 ? 0.5 : 0)) * a, j * R / 2, q.r, q.fra, Math.PI - q.fra)); });
     }
   } },
-  kikko: { navn: 'Kikkō – skilpaddeskjold', maks: 60, lag: function (a, bx, hy, ny) {
+  kikko: { gr: 'sashiko', om: 'Skilpaddeskjold: doble sekskanter, et symbol for langt liv.',
+    navn: 'Kikkō – skilpaddeskjold', maks: 60, lag: function (a, bx, hy, ny) {
     var s = a / Math.sqrt(3), n = Math.ceil(bx / a) + 1;
     for (var j = -1; j <= hy / (1.5 * s) + 1; j++) for (var i = -n; i <= n; i++) {
       var cx = (i + (j & 1 ? 0.5 : 0)) * a, cy = j * 1.5 * s;
@@ -2425,7 +2478,8 @@ var PYNT = {
       for (var m = 0; m < 6; m++) ny([indre[m], indre[(m + 1) % 6]], true);
     }
   } },
-  kaki: { navn: 'Kaki no hana – persimmonblomst', maks: 32, tett: true, lag: function (a, bx, hy, ny) {
+  kaki: { gr: 'hito', om: 'Persimmonblomst: korte sting på tvers og langs danner blomster. Sy alle radene på tvers først, og så alle på langs.',
+    navn: 'Kaki no hana – persimmonblomst', maks: 32, tett: true, lag: function (a, bx, hy, ny) {
     /* hitomezashi: rader med sting på tvers og langs, der radene starter
        ulikt etter en fast rytme */
     var g = a / 4, rytme = [0, 0, 1, 0, 1, 1, 0, 1], n = Math.ceil(bx / g) + 1, m = Math.ceil(hy / g) + 1;
@@ -2435,10 +2489,12 @@ var PYNT = {
       if (((j + start(i)) & 1) === 0) ny([[i * g, j * g], [i * g, (j + 1) * g]]);
     }
   } },
-  rader: { navn: 'Rette rader', maks: 60, lag: function (a, bx, hy, ny) {
+  rader: { gr: 'linje', om: 'Rette rader med forsting. Enklest å sy, og en fin start.',
+    navn: 'Rette rader', maks: 60, lag: function (a, bx, hy, ny) {
     for (var y = 0; y <= hy + 0.01; y += a) ny([[-bx - 10, y], [bx + 10, y]]);
   } },
-  ruter: { navn: 'Ruter på skrå', maks: 60, lag: function (a, bx, hy, ny) {
+  ruter: { gr: 'linje', om: 'Skrå linjer som krysser hverandre. Passer godt når delen også har vattering.',
+    navn: 'Ruter på skrå', maks: 60, lag: function (a, bx, hy, ny) {
     var h = a / Math.SQRT2, n = Math.ceil(bx / h) + 1;
     for (var j = 0; j <= hy / h + 1; j++) for (var i = -n; i <= n; i++) {
       if ((i + j) & 1) continue;
@@ -2446,13 +2502,15 @@ var PYNT = {
       ny([[i * h, j * h], [(i - 1) * h, (j + 1) * h]]);
     }
   } },
-  sikksakk: { navn: 'Sikksakk', maks: 60, lag: function (a, bx, hy, ny) {
+  sikksakk: { gr: 'linje', om: 'Rader med spisser. La et sting slutte i hver spiss, så blir den skarp.',
+    navn: 'Sikksakk', maks: 60, lag: function (a, bx, hy, ny) {
     var h = a / 2, n = Math.ceil(bx / h) + 1;
     for (var j = -1; j <= hy / h + 1; j++) for (var i = -n; i <= n; i++) {
       ny([[i * h, (j + (i & 1)) * h], [(i + 1) * h, (j + (i & 1 ? 0 : 1)) * h]], true);
     }
   } },
-  bolger: { navn: 'Bølger', maks: 60, lag: function (a, bx, hy, ny) {
+  bolger: { gr: 'linje', om: 'Myke bølger. Ta få sting på nålen om gangen, så blir buen jevn.',
+    navn: 'Bølger', maks: 60, lag: function (a, bx, hy, ny) {
     var hoyde = a / 5, steg = a / 10, n = Math.ceil(bx / steg) + 10;
     for (var y = hoyde; y <= hy + a; y += a / 2) {
       var p = [];
@@ -2461,24 +2519,279 @@ var PYNT = {
     }
   } }
 };
-var PYNT_FLATER = { Forside: 'forside', Bakside: 'bakside', side: 'side', bunnside: 'side', klaff: 'klaff', yterlomme: 'lommer', loslomme: 'lommer' };
+/* Rutenettmønstre: en flis på w × h gjentas, og annenhver rad flyttes dx.
+   linjer går mellom punktene der de møtes, og former er lukkede, så
+   stingene møtes i hjørnene. Målene er i forhold til størrelsen. */
+function pyntFlis(w, h, dx, linjer, former, skala) {
+  return function (a, bx, hy, ny) {
+    var s = a * (skala || 1), n = Math.ceil(bx / (w * s)) + 2;
+    for (var j = -2; j <= hy / (h * s) + 1; j++) for (var i = -n; i <= n; i++) {
+      var x = i * w + (j & 1 ? dx : 0), y = j * h;
+      var til = function (p) { return [(x + p[0]) * s, (y + p[1]) * s]; };
+      linjer.forEach(function (l) { ny(l.map(til)); });
+      (former || []).forEach(function (f) { f.forEach(function (p, k) { ny([til(p), til(f[(k + 1) % f.length])], true); }); });
+    }
+  };
+}
+/* Hele linjer over flaten. f gir y for hver x, og avstand er mellom radene. */
+function pyntRader(a, bx, hy, ny, avstand, hoyde, f) {
+  var n = Math.ceil(bx / (a / 12)) + 1;
+  for (var y = -Math.ceil(hoyde / avstand) * avstand; y <= hy + hoyde; y += avstand) {
+    var p = [];
+    for (var i = -n; i <= n; i++) p.push([i * a / 12, y + f(i * a / 12)]);
+    ny(p);
+  }
+}
+/* Fast «tilfeldighet», så samme design alltid gir samme mønster */
+function pyntTerning(i, j) {
+  var x = Math.imul(i + 1013, 374761393) + Math.imul(j + 2017, 668265263) | 0;
+  x = Math.imul(x ^ (x >>> 13), 1274126177);
+  return ((x ^ (x >>> 16)) >>> 0) % 2 === 0;
+}
+/* Hitomezashi: rader med sting på tvers og langs. startV og startL sier
+   om raden begynner med et sting eller et mellomrom. */
+function pyntHito(startV, startL) {
+  return function (a, bx, hy, ny) {
+    var g = a / 4, n = Math.ceil(bx / g) + 1, m = Math.ceil(hy / g) + 1;
+    for (var j = -1; j <= m; j++) for (var i = -n; i <= n; i++) {
+      if (((i + startV(j)) & 1) === 0) ny([[i * g, j * g], [(i + 1) * g, j * g]]);
+      if (((j + startL(i)) & 1) === 0) ny([[i * g, j * g], [i * g, (j + 1) * g]]);
+    }
+  };
+}
+function pyntRombe(x, y, rx, ry) { return [[x + rx, y], [x, y + ry], [x - rx, y], [x, y - ry]]; }
+function pyntFirkant(x, y, s) { return [[x, y], [x + s, y], [x + s, y + s], [x, y + s]]; }
+
+var PYNT_H3 = Math.sqrt(3) / 2;
+[
+  ['kagome', 'sashiko', 'Kagome – kurvfletning', 'Linjer i tre retninger som fletter sekskanter og trekanter, som i en bambuskurv.',
+    pyntFlis(1, PYNT_H3, 0.5, [[[0.5, 0], [0.75, PYNT_H3 / 2]], [[0.75, PYNT_H3 / 2], [0.25, PYNT_H3 / 2]], [[0.25, PYNT_H3 / 2], [0.5, 0]],
+      [[1.25, PYNT_H3 / 2], [1, PYNT_H3]], [[1, PYNT_H3], [0.75, PYNT_H3 / 2]], [[0.75, PYNT_H3 / 2], [1.25, PYNT_H3 / 2]]])],
+  ['yabane', 'sashiko', 'Yabane – pilfjær', 'Pilfjær i kolonner, som sikter mot målet.',
+    pyntFlis(2, 0.5, 0, [[[0, 0], [0, 0.5]], [[1, 0], [1, 0.5]], [[0, 0], [1, 0.5]], [[1, 0.5], [2, 0]]])],
+  ['higaki', 'sashiko', 'Higaki – flettverk', 'Korte linjer som skifter retning rute for rute, som et flettet gjerde.',
+    function (a, bx, hy, ny) {
+      var n = Math.ceil(bx / a) + 1;
+      for (var j = 0; j <= hy / a; j++) for (var i = -n; i <= n; i++) [0.2, 0.5, 0.8].forEach(function (k) {
+        ny(((i + j) & 1 ? [[i + k, j + 0.08], [i + k, j + 0.92]] : [[i + 0.08, j + k], [i + 0.92, j + k]]).map(function (p) { return [p[0] * a, p[1] * a]; }), true);
+      });
+    }],
+  ['hishi', 'sashiko', 'Hishi – rutergitter', 'Liggende ruter i et skrått gitter.',
+    pyntFlis(1, 0.58, 0, [[[0, 0], [0.5, 0.29]], [[0.5, 0.29], [1, 0.58]], [[0, 0.58], [0.5, 0.29]], [[0.5, 0.29], [1, 0]]])],
+  ['futaebishi', 'sashiko', 'Futae-bishi – doble ruter', 'Rutergitter med en mindre rute inne i hver rute.',
+    pyntFlis(1, 0.7, 0, [[[0, 0], [0.5, 0.35]], [[0.5, 0.35], [1, 0.7]], [[0, 0.7], [0.5, 0.35]], [[0.5, 0.35], [1, 0]]],
+      [pyntRombe(0.5, 0, 0.25, 0.175), pyntRombe(0, 0.35, 0.25, 0.175)])],
+  ['matsukawa', 'sashiko', 'Matsukawa-bishi – furubark', 'Store og små ruter som overlapper, som barken på en gammel furu. Står for langt liv.',
+    pyntFlis(3, 1.05, 1.5, [], [pyntRombe(0, 0.7, 1, 0.7), pyntRombe(0, 1.4, 0.5, 0.35)], 0.5)],
+  ['uroko', 'sashiko', 'Uroko – fiskeskjell', 'Trekanter i tre retninger, som skjell på en fisk. Et symbol for vern.',
+    pyntFlis(1, PYNT_H3, 0.5, [[[0, 0], [1, 0]], [[0, 0], [0.5, PYNT_H3]], [[1, 0], [0.5, PYNT_H3]]])],
+  ['koshi', 'sashiko', 'Kōshi – rutenett', 'Enkelt rutenett, grunnlaget for mange andre mønstre. Fint å begynne med.',
+    pyntFlis(1, 1, 0, [[[0, 0], [1, 0]], [[0, 0], [0, 1]]])],
+  ['masu', 'sashiko', 'Masu – målebeger', 'Firkanter inne i hverandre, som målebegre til ris sett ovenfra.',
+    pyntFlis(1, 1, 0, [[[0, 0], [1, 0]], [[0, 0], [0, 1]]], [pyntFirkant(0.17, 0.17, 0.66), pyntFirkant(0.34, 0.34, 0.32)])],
+  ['kvadratasanoha', 'sashiko', 'Kvadrat-asanoha', 'Asanoha i firkantede ruter i stedet for trekanter.',
+    function (a, bx, hy, ny) {
+      var l = [[[0, 0], [1, 0]], [[0, 0], [0, 1]]], q = pyntFirkant(0, 0, 1), c = [0.5, 0.5];
+      q.forEach(function (p, k) {
+        var r = q[(k + 1) % 4], m = [(p[0] + r[0] + 0.5) / 3, (p[1] + r[1] + 0.5) / 3];
+        l.push([p, c], [p, m], [r, m], [c, m]);
+      });
+      pyntFlis(1, 1, 0, l)(a, bx, hy, ny);
+    }],
+  ['kakushippo', 'sashiko', 'Kaku-shippō – kantete sju skatter', 'Shippō med rette linjer: ruter som overlapper hverandre.',
+    pyntFlis(1, 1, 0, [], [pyntRombe(0, 0, 0.75, 0.75)])],
+  ['tsunagibishi', 'sashiko', 'Tsunagi-bishi – lenkede ruter', 'Små ruter lenket sammen med korte linjer. Står for fellesskap.',
+    pyntFlis(1, 1, 0, [[[0.28, 0], [0.72, 0]], [[0, 0.28], [0, 0.72]]], [pyntRombe(0, 0, 0.28, 0.28)])],
+  ['fundo', 'sashiko', 'Fundō – vektlodd', 'Sirkler som overlapper litt, så mellomrommene får form som gamle vektlodd.',
+    function (a, bx, hy, ny) { pyntFlis(1, 1, 0, [pyntBue(0, 0, a * 0.575, 0, 2 * Math.PI).map(function (p) { return [p[0] / a, p[1] / a]; })])(a, bx, hy, ny); }],
+  ['amime', 'sashiko', 'Amime – fiskegarn', 'Buede linjer som henger som garn til tørk. Står for rik fangst.',
+    function (a, bx, hy, ny) {
+      var bue = function (fra) { var p = []; for (var i = 0; i <= 8; i++) { var t = fra + i / 16; p.push([t, 2 * t * (1 - t)]); } return p; };
+      pyntFlis(1, 0.5, 0.5, [bue(0), bue(0.5)])(a, bx, hy, ny);
+    }],
+  ['tatewaku', 'sashiko', 'Tatewaku – stigende damp', 'Bølgende, loddrette linjer som buler mot og fra hverandre, som damp som stiger.',
+    function (a, bx, hy, ny) {
+      for (var k = -Math.ceil(bx / a) - 1; k <= bx / a + 1; k++) {
+        var p = [];
+        for (var y = -a; y <= hy + a; y += a / 12) p.push([k * a + (k & 1 ? -1 : 1) * a * 0.3 * Math.cos(Math.PI * y / a), y]);
+        ny(p);
+      }
+    }],
+  ['igeta', 'sashiko', 'Igeta – brønnkarm', 'Tegnet # som rammen rundt en brønn.',
+    pyntFlis(1, 1, 0.5, [-0.175, 0.175].reduce(function (l, s) { return l.concat([[[-0.4, s], [0.4, s]], [[s, -0.4], [s, 0.4]]]); }, []))],
+  ['yarai', 'sashiko', 'Yarai – bambusgjerde', 'Skrå stokker med tverrligger, som et gjerde av bambus. Står for vern og trygghet.',
+    pyntFlis(1, 2 * PYNT_H3, 0, [[[0, 0], [0.5, PYNT_H3]], [[0.5, PYNT_H3], [1, 2 * PYNT_H3]], [[0, 2 * PYNT_H3], [0.5, PYNT_H3]], [[0.5, PYNT_H3], [1, 0]],
+      [[0.25, PYNT_H3 / 2], [0.75, PYNT_H3 / 2]], [[0.75, PYNT_H3 / 2], [1.25, PYNT_H3 / 2]]])],
+
+  ['kryss', 'hito', 'Hitomezashi – trapper', 'Ett sting per rute. Radene veksler, og trappene oppstår der stingene møtes.',
+    pyntHito(function (j) { return j & 1; }, function (i) { return i & 1; })],
+  ['tilfeldig', 'hito', 'Hitomezashi – tilfeldig', 'Radene starter tilfeldig, så det blir uventede former. Sy alle radene på tvers først.',
+    pyntHito(function (j) { return pyntTerning(j, 1) ? 1 : 0; }, function (i) { return pyntTerning(i, 7) ? 1 : 0; })],
+  ['juji', 'hito', 'Jūji-zashi – kryss', 'Små kryss i forskjøvne rader.',
+    pyntFlis(4, 2, 2, [[[-1, 0], [0, 0]], [[0, 0], [1, 0]], [[0, -1], [0, 0]], [[0, 0], [0, 1]]], [], 0.25)],
+  ['komezashi', 'hito', 'Komezashi – risstjerner', 'Kryss med skråsting, som tegnet for ris. Passer godt på en rispose.',
+    pyntFlis(4, 2, 2, [[[-1, 0], [0, 0]], [[0, 0], [1, 0]], [[0, -1], [0, 0]], [[0, 0], [0, 1]],
+      [[0.2, 0.2], [0.8, 0.8]], [[-0.2, -0.2], [-0.8, -0.8]], [[0.2, -0.2], [0.8, -0.8]], [[-0.2, 0.2], [-0.8, 0.8]]], [], 0.25)],
+  ['hana', 'hito', 'Hana-zashi – blomster', 'Et kors inne i en rute, som små blomster.',
+    pyntFlis(4, 2, 2, [[[-1, 0], [0, 0]], [[0, 0], [1, 0]], [[0, -1], [0, 0]], [[0, 0], [0, 1]],
+      [[1, 0], [0, 1]], [[0, 1], [-1, 0]], [[-1, 0], [0, -1]], [[0, -1], [1, 0]]], [], 0.25)],
+
+  ['dobbel', 'linje', 'Doble rader', 'To og to linjer tett sammen.',
+    function (a, bx, hy, ny) { for (var y = 0; y <= hy + 0.01; y += a) [0, a * 0.2].forEach(function (d) { ny([[-bx - 10, y + d], [bx + 10, y + d]]); }); }],
+  ['skotsk', 'linje', 'Skotskrutet', 'Doble linjer på tvers og langs.',
+    function (a, bx, hy, ny) {
+      for (var y = 0; y <= hy + 0.01; y += a) [0, a * 0.2].forEach(function (d) { ny([[-bx - 10, y + d], [bx + 10, y + d]]); });
+      for (var i = -Math.ceil(bx / a) - 1; i <= bx / a + 1; i++) [-0.1, 0.1].forEach(function (d) { ny([[(i + d) * a, -10], [(i + d) * a, hy + 10]]); });
+    }],
+  ['murstein', 'linje', 'Murstein', 'Forskjøvne firkanter, som en murvegg.',
+    pyntFlis(1, 0.5, 0.5, [[[0, 0], [0.5, 0]], [[0.5, 0], [1, 0]], [[0, 0], [0, 0.5]]])],
+  ['trapp', 'linje', 'Trappelinjer', 'Skrå trapper etter hverandre.',
+    pyntFlis(1, 1, 0, [[[0, 0], [0.5, 0]], [[0.5, 0], [0.5, 0.5]], [[0.5, 0.5], [1, 0.5]], [[1, 0.5], [1, 1]]])],
+  ['bolgekryss', 'linje', 'Flettede bølger', 'To bølger som krysser hverandre i hver rad.',
+    function (a, bx, hy, ny) {
+      var n = Math.ceil(bx / a) + 1;
+      for (var y = a * 0.3; y <= hy + a; y += a) for (var i = -n; i <= n; i++) [-1, 1].forEach(function (v) {
+        var p = [];
+        for (var k = 0; k <= 12; k++) p.push([(i + k / 12) * a, y + v * a * 0.3 * Math.sin(Math.PI * k / 12)]);
+        ny(p);
+      });
+    }],
+  ['aaser', 'linje', 'Åser', 'Lange, ujevne bølger, som åser bak hverandre.',
+    function (a, bx, hy, ny) {
+      pyntRader(a, bx, hy, ny, a / 2, a, function (x) { return a * (0.45 * Math.sin(x / a * 0.9) + 0.25 * Math.sin(x / a * 1.7 + 1)); });
+    }],
+  ['vifte', 'linje', 'Vifte', 'Buer som brer seg ut fra det nederste, venstre hjørnet.',
+    function (a, bx, hy, ny) { for (var r = a / 2; r <= Math.hypot(2 * bx, hy); r += a / 2) ny(pyntBue(-bx, 0, r, 0, Math.PI / 2)); }],
+  ['sirkler', 'linje', 'Ringer', 'Ringer fra midten og utover, som ringer i vann.',
+    function (a, bx, hy, ny) { for (var r = a / 2; r <= Math.hypot(bx, hy / 2); r += a / 2) ny(pyntBue(0, hy / 2, r, 0, 2 * Math.PI)); }],
+  ['spiral', 'linje', 'Spiral', 'Én sammenhengende linje fra midten og ut.',
+    function (a, bx, hy, ny) {
+      var p = [], maks = Math.hypot(bx, hy / 2);
+      for (var v = 0, r = 0; r <= maks; v += Math.min(0.3, 1.5 / Math.max(r, 1))) { r = a / 2 * v / (2 * Math.PI); p.push([r * Math.cos(v), hy / 2 + r * Math.sin(v)]); }
+      ny(p);
+    }],
+  ['straaler', 'linje', 'Solstråler', 'Stråler fra midten nederst. Annenhver stråle er kortere, så det ikke blir for tett.',
+    function (a, bx, hy, ny) {
+      var R = Math.hypot(bx, hy), n = Math.max(6, 2 * Math.round(Math.PI * R / a / 2));
+      for (var k = 0; k <= n; k++) { var v = Math.PI * k / n, r = (k & 1 ? R * 0.35 : a / 2); ny([[r * Math.cos(v), r * Math.sin(v)], [R * Math.cos(v), R * Math.sin(v)]]); }
+    }],
+  ['kringle', 'linje', 'Buer og løkker', 'Kvarte sirkler som danner løkker og slyngete linjer.',
+    function (a, bx, hy, ny) {
+      var n = Math.ceil(bx / a) + 1;
+      for (var j = -1; j <= hy / a; j++) for (var i = -n; i <= n; i++) {
+        (pyntTerning(i, j) ? [[0, 0, 0], [1, 1, 2]] : [[1, 0, 1], [0, 1, 3]]).forEach(function (q) {
+          ny(pyntBue((i + q[0]) * a, (j + q[1]) * a, a / 2, q[2] * Math.PI / 2, (q[2] + 1) * Math.PI / 2));
+        });
+      }
+    }]
+].forEach(function (m) {
+  PYNT[m[0]] = { gr: m[1], navn: m[2], om: m[3], lag: m[4], maks: m[1] === 'hito' ? 32 : 60, tett: m[1] === 'hito' };
+});
+var PYNT_GRUPPER = [['sashiko', 'Sashiko'], ['hito', 'Hitomezashi (tett sashiko)'], ['linje', 'Linjer og kviltemønstre']];
+var PYNT_FLATER = { Forside: 'forside', Bakside: 'bakside', side: 'side', side2: 'side2', bunnside: 'side', klaff: 'klaff', yterlomme: 'lommer', loslomme: 'lommer' };
+var PYNT_FLATENAVN = { forside: 'Forsiden', bakside: 'Baksiden', side: 'Sidene', side2: 'Den andre siden', klaff: 'Klaffen', lommer: 'Lommene' };
+var PYNT_FELT = ['a', 'b', 'c', 'd', 'e', 'f'];
+/* Hvordan en flate kan deles. n = antall felt, skille = kan flyttes. */
+var PYNT_DELING = {
+  hel: { n: 1, navn: 'Ikke delt' },
+  rad2: { n: 2, navn: '2 felt over hverandre', skille: true }, rad3: { n: 3, navn: '3 felt over hverandre' }, rad4: { n: 4, navn: '4 felt over hverandre' },
+  kol2: { n: 2, navn: '2 felt ved siden av hverandre', skille: true }, kol3: { n: 3, navn: '3 felt ved siden av hverandre' },
+  rute4: { n: 4, navn: '4 ruter' }, rute6: { n: 6, navn: '6 ruter' },
+  skraa: { n: 2, navn: 'Delt på skrå', skille: true }, ramme: { n: 2, navn: 'Ramme rundt et felt', skille: true }, sirkel: { n: 2, navn: 'Sirkel i midten', skille: true }
+};
+var PYNT_TEKNIKK = { haand: 'Håndbrodert', maskin: 'Symaskin', broderi: 'Broderimaskin' };
+
+function pyntFlateStandard(ekstra) {
+  var f = { deling: 'hel', skille: 50, linje: true, hoyde: 100, ramme: 'janome-re36b', rammeB: 140, rammeH: 200, felt: {} };
+  PYNT_FELT.forEach(function (k) { f.felt[k] = { monster: 'ingen', teknikk: 'haand', rute: 20, sting: 4, bsting: 2.5, vinkel: 0 }; });
+  return Object.assign(f, ekstra || {});
+}
+function pyntStandard() {
+  var f = {};
+  Object.keys(PYNT_FLATENAVN).forEach(function (k) { f[k] = pyntFlateStandard(k === 'side2' ? { lik: true } : null); });
+  return { avstand: 10, fil: 'dst', flater: f };
+}
+/* Design fra v0.6.44 hadde ett mønster til hele vesken */
+function pyntOppgrader(p) {
+  if (!p || typeof p !== 'object' || p.flater || p.monster === undefined) return p;
+  var ny = pyntStandard(), g = Object.assign({ rute: 20, sting: 4, avstand: 10, hoyde: 100, forside: true }, p);
+  ny.avstand = g.avstand;
+  ['forside', 'bakside', 'side', 'klaff', 'lommer'].forEach(function (k) {
+    if (!g[k]) return;
+    ny.flater[k].hoyde = g.hoyde;
+    Object.assign(ny.flater[k].felt.a, { monster: g.monster, rute: g.rute, sting: g.sting });
+  });
+  return ny;
+}
 function pyntBue(cx, cy, r, fra, til) {
   var n = Math.max(6, Math.ceil(Math.abs(til - fra) * r / 1.5)), ut = [];
   for (var i = 0; i <= n; i++) { var v = fra + (til - fra) * i / n; ut.push([cx + r * Math.cos(v), cy + r * Math.sin(v)]); }
   return ut;
 }
-function pyntPaa(state) {
-  var p = state.details.pynt;
-  return !!(p && Object.prototype.hasOwnProperty.call(PYNT, p.monster) && !state.base.brett);
+/* Innstillingene til en flate. Den andre siden følger den første til du sier noe annet. */
+function pyntValg(state, flate) {
+  var f = state.details.pynt.flater;
+  return flate === 'side2' && f.side2.lik ? f.side : f[flate];
 }
-function pyntRute(p) { return Math.max(10, Math.min(PYNT[p.monster].maks, p.rute || 20)); }
+function pyntHarMonster(q) { return Object.prototype.hasOwnProperty.call(PYNT, q.monster); }
+function pyntDelt(v) { return Object.prototype.hasOwnProperty.call(PYNT_DELING, v.deling) ? PYNT_DELING[v.deling] : PYNT_DELING.hel; }
+function pyntAktive(v) { return PYNT_FELT.slice(0, pyntDelt(v).n).filter(function (k) { return pyntHarMonster(v.felt[k]); }); }
+function pyntFlatePaa(state, flate) { return !state.base.brett && pyntAktive(pyntValg(state, flate)).length > 0; }
+function pyntPaa(state) { return Object.keys(PYNT_FLATENAVN).some(function (k) { return pyntFlatePaa(state, k); }); }
+function pyntRute(q) { return Math.max(10, Math.min(PYNT[q.monster].maks, q.rute || 20)); }
+
+/* Feltene på en flate, innenfor ruten fra (x0, y0) til (x1, y1), og
+   linjene mellom dem. Det er 2,5 mm luft på hver side av et skille. */
+function pyntInndeling(v, x0, y0, x1, y1) {
+  var w = x1 - x0, h = y1 - y0, s = Math.max(20, Math.min(80, v.skille || 50)) / 100, G = 2.5, felt = [], linjer = [];
+  function rute(navn, a, b, c, d) {
+    var x = x0 + w * a + (a > 0 ? G : 0), y = y0 + h * b + (b > 0 ? G : 0);
+    felt.push({ navn: navn, x: x, y: y, w: x0 + w * c - (c < 1 ? G : 0) - x, h: y0 + h * d - (d < 1 ? G : 0) - y });
+  }
+  function nett(kol, rad, navn) {
+    for (var r = 0; r < rad.length - 1; r++) for (var k = 0; k < kol.length - 1; k++) rute(navn[felt.length], kol[k], rad[r], kol[k + 1], rad[r + 1]);
+    rad.slice(1, -1).forEach(function (t) { linjer.push([[x0, y0 + h * t], [x1, y0 + h * t]]); });
+    kol.slice(1, -1).forEach(function (t) { linjer.push([[x0 + w * t, y0], [x0 + w * t, y1]]); });
+  }
+  var hel = [0, 1], T = 1 / 3;
+  if (v.deling === 'rad2') nett(hel, [0, s, 1], ['øverst', 'nederst']);
+  else if (v.deling === 'rad3') nett(hel, [0, T, 2 * T, 1], ['øverst', 'i midten', 'nederst']);
+  else if (v.deling === 'rad4') nett(hel, [0, 0.25, 0.5, 0.75, 1], ['øverst', 'nest øverst', 'nest nederst', 'nederst']);
+  else if (v.deling === 'kol2') nett([0, s, 1], hel, ['til venstre', 'til høyre']);
+  else if (v.deling === 'kol3') nett([0, T, 2 * T, 1], hel, ['til venstre', 'i midten', 'til høyre']);
+  else if (v.deling === 'rute4') nett([0, 0.5, 1], [0, 0.5, 1], ['øverst til venstre', 'øverst til høyre', 'nederst til venstre', 'nederst til høyre']);
+  else if (v.deling === 'rute6') nett([0, 0.5, 1], [0, T, 2 * T, 1], ['øverst til venstre', 'øverst til høyre', 'i midten til venstre', 'i midten til høyre', 'nederst til venstre', 'nederst til høyre']);
+  else {
+    rute('', 0, 0, 1, 1);
+    if (v.deling === 'skraa') {
+      var norm = Math.hypot(1 / w, 1 / h), verdi = function (x, y) { return ((x - x0) / w + (y - y0) / h - 2 * s) / norm; };
+      felt[0].navn = 'øverst til venstre';
+      felt[0].inne = function (x, y) { return verdi(x, y) <= -G; };
+      felt.push(Object.assign({}, felt[0], { navn: 'nederst til høyre', inne: function (x, y) { return verdi(x, y) >= G; } }));
+      linjer.push(s <= 0.5 ? [[x0 + 2 * s * w, y0], [x0, y0 + 2 * s * h]] : [[x1, y0 + (2 * s - 1) * h], [x0 + (2 * s - 1) * w, y1]]);
+    } else if (v.deling === 'ramme') {
+      var t = Math.min(w, h) * s / 2, inn = { x: x0 + t, y: y0 + t, w: w - 2 * t, h: h - 2 * t };
+      felt[0].navn = 'i rammen';
+      felt[0].inne = function (x, y) { return x <= inn.x - G || x >= inn.x + inn.w + G || y <= inn.y - G || y >= inn.y + inn.h + G; };
+      felt.push({ navn: 'i midten', x: inn.x + G, y: inn.y + G, w: inn.w - 2 * G, h: inn.h - 2 * G });
+      linjer.push(rektPunkter(inn.x, inn.y, inn.w, inn.h));
+    } else if (v.deling === 'sirkel') {
+      var r = Math.min(w, h) / 2 * (0.2 + 0.8 * s), mx = x0 + w / 2, my = y0 + h / 2;
+      felt[0].navn = 'rundt sirkelen';
+      felt[0].inne = function (x, y) { return Math.hypot(x - mx, y - my) >= r + G; };
+      felt.push({ navn: 'i sirkelen', x: mx - r, y: my - r, w: 2 * r, h: 2 * r, inne: function (x, y) { return Math.hypot(x - mx, y - my) <= r - G; } });
+      linjer.push(pyntBue(mx, my, r, 0, 2 * Math.PI));
+    }
+  }
+  return { felt: felt, linjer: linjer };
+}
 
 /* De ferdige flatene på en mønsterdel, i delens egne mål. snu = flaten
    ligger opp ned på delen. bunn = så mye nederst som havner under vesken. */
 function pyntFlater(state, d) {
-  var p = state.details.pynt, b = state.base, s = d.soem, ut = [];
+  var b = state.base, s = d.soem, ut = [];
   function ta(valg, x, y, w, h, snu, bunn) {
-    if (p[valg]) ut.push({ flate: valg, x: x, y: y, w: w, h: h, snu: !!snu, bunn: bunn || 0 });
+    ut.push({ flate: valg, x: x, y: y, w: w, h: h, snu: !!snu, bunn: bunn || 0 });
   }
   if (d.id === 'ettStykke') {
     var l = d.brettLinjerHorisontale;
@@ -2491,8 +2804,8 @@ function pyntFlater(state, d) {
   if (!valg) return ut;
   if (d.id === 'bunnside') {
     var br = d.brettLinjerHorisontale;
-    ta(valg, s.x, s.y, s.w, br[0] - s.y);
-    ta(valg, s.x, br[1], s.w, s.y + s.h - br[1], true);
+    ta('side', s.x, s.y, s.w, br[0] - s.y);
+    ta('side2', s.x, br[1], s.w, s.y + s.h - br[1], true);
   } else if (valg === 'lommer') {
     if (d.pyntRute) ta(valg, d.pyntRute.x, d.pyntRute.y, d.pyntRute.w, d.pyntRute.h);
   } else {
@@ -2505,28 +2818,30 @@ function pyntFlater(state, d) {
   return ut;
 }
 
-/* Alle stingene på en mønsterdel, som linjestykker i delens mål. Listen
-   huskes, fordi tegningen bygges flere ganger for hver endring. */
+/* Alle linjene på en mønsterdel: ett linjestykke per sting når det sys
+   for hånd, og hele linjer til symaskin og broderimaskin. uv er flatens
+   egne mål, og sting er delens. Listen huskes, fordi tegningen bygges
+   flere ganger for hver endring. */
 var pyntMinne = [];
 function pyntSting(state, d) {
   if (!d.pynt) return [];
-  var p = state.details.pynt, rute = pyntRute(p), sting = Math.max(2, Math.min(8, p.sting || 4)), avst = Math.max(0, p.avstand || 0);
-  var hoyde = Math.max(10, Math.min(100, p.hoyde || 100)) / 100, sa = state.base.soemrom;
+  var avst = Math.max(0, state.details.pynt.avstand || 0), sa = state.base.soemrom;
   var hull = (d.merkelapper || []).filter(function (m) { return !m.pyntOver; }).map(function (m) {
     /* en påsydd lomme skal dekke enden av mønsteret, andre merker holdes fri */
     var l = m.rom ? -3 : 3;
     return { x: m.x - l, y: m.y - l, w: m.w + 2 * l, h: m.h + 2 * l };
   });
-  var nokkel = JSON.stringify([p.monster, rute, sting, avst, hoyde, sa, d.pynt, d.poly, hull]);
+  var valg = d.pynt.map(function (f) { return pyntValg(state, f.flate); });
+  var nokkel = JSON.stringify([valg, sa, avst, d.pynt, d.poly, hull]);
   for (var i = 0; i < pyntMinne.length; i++) if (pyntMinne[i].nokkel === nokkel) return pyntMinne[i].flater;
 
-  var kanter = kantListe(d), inn2 = (sa + avst - 0.01) * (sa + avst - 0.01), type = PYNT[p.monster];
-  var flater = d.pynt.map(function (f) {
-    var nede = f.h - f.bunn - avst, topp = avst + Math.max(0, nede - avst) * (1 - hoyde), ut = [];
-    function paaDelen(u, v) { return f.snu ? [f.x + f.w - u, f.y + f.h - v] : [f.x + u, f.y + v]; }
-    function ledig(u, v) {
-      if (u < avst - 0.01 || u > f.w - avst + 0.01 || v < topp - 0.01 || v > nede + 0.01) return false;
-      var q = paaDelen(u, v);
+  var kanter = kantListe(d), inn2 = (sa + avst - 0.01) * (sa + avst - 0.01);
+  var flater = d.pynt.map(function (f, nr) {
+    var v = valg[nr], nede = f.h - f.bunn - avst, topp = avst + Math.max(0, nede - avst) * (1 - Math.max(10, Math.min(100, v.hoyde || 100)) / 100);
+    function paaDelen(q) { return f.snu ? [f.x + f.w - q[0], f.y + f.h - q[1]] : [f.x + q[0], f.y + q[1]]; }
+    function ledigPaaDelen(q) {
+      if (q[0] < avst - 0.01 || q[0] > f.w - avst + 0.01 || q[1] < topp - 0.01 || q[1] > nede + 0.01) return false;
+      q = paaDelen(q);
       if (hull.some(function (h) { return q[0] > h.x && q[0] < h.x + h.w && q[1] > h.y && q[1] < h.y + h.h; })) return false;
       if (d.poly.length <= 4) return true;
       return innenforPoly(d.poly, q[0], q[1]) && kanter.every(function (k) {
@@ -2535,73 +2850,634 @@ function pyntSting(state, d) {
         return over * over + n * n >= inn2;
       });
     }
-    function legg(a, b) {
-      var fa = ledig(a[0], a[1]), fb = ledig(b[0], b[1]);
-      if (!fa && !fb) return;
-      if (fa !== fb) {
-        /* stinget krysser kanten, og kortes ned */
-        var inne = fa ? a : b, ute = fa ? b : a;
-        for (var i = 0; i < 8; i++) {
-          var m = [(inne[0] + ute[0]) / 2, (inne[1] + ute[1]) / 2];
-          if (ledig(m[0], m[1])) inne = m; else ute = m;
-        }
-        if (fa) b = inne; else a = inne;
-        if (Math.hypot(b[0] - a[0], b[1] - a[1]) < Math.min(1.5, sting / 2)) return;
-      }
-      ut.push([a, b]);
-    }
-    if (nede - topp < 10 || f.w - 2 * avst < 10) return Object.assign({ sting: [], uv: [] }, f);
-    type.lag(rute, f.w / 2, nede - topp, function (linje, hjorne) {
-      var pts = linje.map(function (q) { return [q[0] + f.w / 2, nede - q[1]]; }), lengde = [0];
-      var yr = pts.map(function (q) { return q[1]; }), xr = pts.map(function (q) { return q[0]; });
-      if (Math.max.apply(null, yr) < topp || Math.min.apply(null, yr) > nede + 0.01 || Math.max.apply(null, xr) < avst || Math.min.apply(null, xr) > f.w - avst) return;
-      for (var i = 1; i < pts.length; i++) lengde.push(lengde[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-      var L = lengde[lengde.length - 1], rom = sting / 2, nr = 0;
-      function punkt(s) {
-        while (nr < pts.length - 2 && lengde[nr + 1] < s) nr++;
-        var t = (s - lengde[nr]) / (lengde[nr + 1] - lengde[nr] || 1);
-        return [pts[nr][0] + t * (pts[nr + 1][0] - pts[nr][0]), pts[nr][1] + t * (pts[nr + 1][1] - pts[nr][1])];
-      }
-      if (L < 1) return;
-      var antall = type.tett ? 1 : Math.max(1, Math.round((L + (hjorne ? rom : 0)) / (sting + rom)));
-      /* hjorne: stingene møtes i hjørnet, ellers er det et halvt mellomrom i hver ende */
-      var skala = type.tett ? 1 : L / (antall * (sting + rom) - (hjorne ? rom : 0));
-      var s1 = type.tett ? L * 0.82 : sting * skala, r1 = type.tett ? L * 0.18 : rom * skala;
-      for (var k = 0; k < antall; k++) {
-        var start = (hjorne ? 0 : r1 / 2) + k * (s1 + r1);
-        legg(punkt(start), punkt(start + s1));
-      }
+    var plass = nede - topp >= 10 && f.w - 2 * avst >= 10;
+    var ut = Object.assign({ uv: [], felt: [], rute: { x: avst, y: topp, w: f.w - 2 * avst, h: nede - topp } }, f);
+    var deling = plass ? pyntInndeling(v, avst, topp, f.w - avst, nede) : { felt: [], linjer: [] };
+    deling.felt.forEach(function (r, k) {
+      var q = v.felt[PYNT_FELT[k]], linjer = [];
+      if (pyntHarMonster(q) && r.w >= 5 && r.h >= 5) linjer = pyntFeltLinjer(q, r, ledigPaaDelen);
+      ut.felt.push({ nr: k, navn: r.navn, x: r.x, y: r.y, w: r.w, h: r.h, valg: q, uv: linjer });
+      ut.uv = ut.uv.concat(linjer);
     });
-    return Object.assign({ uv: ut, sting: ut.map(function (l) { return [paaDelen(l[0][0], l[0][1]), paaDelen(l[1][0], l[1][1])]; }) }, f);
+    /* linjen mellom feltene sys på samme måte som det første feltet med mønster */
+    var forste = ut.felt.filter(function (x) { return x.uv.length; })[0];
+    if (v.linje !== false && forste) deling.linjer.forEach(function (l) {
+      var sy = pyntSyLinje({ teknikk: forste.valg.teknikk, sting: forste.valg.sting }, ledigPaaDelen, l, false, false);
+      forste.uv = forste.uv.concat(sy);
+      ut.uv = ut.uv.concat(sy);
+    });
+    ut.sting = ut.uv.map(function (l) { return l.map(paaDelen); });
+    ut.kryss = pyntRammeKryss(state, ut);
+    return ut;
   });
   pyntMinne.unshift({ nokkel: nokkel, flater: flater });
-  if (pyntMinne.length > 16) pyntMinne.pop();
+  if (pyntMinne.length > 24) pyntMinne.pop();
   return flater;
 }
+/* Mønsteret i ett felt */
+function pyntFeltLinjer(q, r, paaDelen) {
+  var ut = [], type = PYNT[q.monster], mx = r.x + r.w / 2, my = r.y + r.h / 2, vinkel = (q.vinkel || 0) * Math.PI / 180;
+  function ledig(p) {
+    return p[0] >= r.x - 0.01 && p[0] <= r.x + r.w + 0.01 && p[1] >= r.y - 0.01 && p[1] <= r.y + r.h + 0.01 && (!r.inne || r.inne(p[0], p[1])) && paaDelen(p);
+  }
+  /* et dreid mønster lages stort nok til å dekke hele feltet */
+  var R = Math.hypot(r.w, r.h) / 2, c = Math.cos(vinkel), s = Math.sin(vinkel);
+  type.lag(pyntRute(q), vinkel ? R : r.w / 2, vinkel ? 2 * R : r.h, function (linje, hjorne) {
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    var pts = linje.map(function (p) {
+      var x = mx + p[0], y = r.y + r.h - p[1];
+      if (vinkel) { var h = p[1] - R; x = mx + p[0] * c - h * s; y = my - p[0] * s - h * c; }
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      return [x, y];
+    });
+    if (x1 < r.x || x0 > r.x + r.w || y1 < r.y || y0 > r.y + r.h) return;
+    pyntSyLinje(q, ledig, pts, !!hjorne, type.tett).forEach(function (l) { ut.push(l); });
+  });
+  return ut;
+}
+/* Én linje, delt i sting eller som hel linje, og bare der det er ledig */
+function pyntSyLinje(q, ledig, pts, hjorne, tett) {
+  var ut = [], sting = Math.max(2, Math.min(8, q.sting || 4));
+  /* kanten mellom et ledig og et opptatt punkt */
+  function kant(inne, ute) {
+    for (var i = 0; i < 8; i++) {
+      var m = [(inne[0] + ute[0]) / 2, (inne[1] + ute[1]) / 2];
+      if (ledig(m)) inne = m; else ute = m;
+    }
+    return inne;
+  }
+  var lengde = [0];
+  for (var i = 1; i < pts.length; i++) lengde.push(lengde[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  var L = lengde[lengde.length - 1];
+  if (L < 1) return ut;
+  if (q.teknikk === 'maskin' || q.teknikk === 'broderi') {
+    var na = null, for1 = pts[0], forLedig = ledig(for1);
+    if (forLedig) na = [for1];
+    var slutt = function () {
+      var l = 0;
+      for (var k = 1; na && k < na.length; k++) l += Math.hypot(na[k][0] - na[k - 1][0], na[k][1] - na[k - 1][1]);
+      if (l >= 1) ut.push(na);
+      na = null;
+    };
+    for (var j = 1; j < pts.length; j++) {
+      var n = Math.max(1, Math.ceil((lengde[j] - lengde[j - 1]) / 1.5));
+      for (var t = 1; t <= n; t++) {
+        var p = t === n ? pts[j] : [pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * t / n, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * t / n], ok = ledig(p);
+        if (ok && !forLedig) na = [kant(p, for1)];
+        if (!ok && forLedig) { na.push(kant(for1, p)); slutt(); }
+        else if (ok && t === n) na.push(p);
+        for1 = p; forLedig = ok;
+      }
+    }
+    slutt();
+    return ut;
+  }
+  var rom = sting / 2, nr = 0;
+  function punkt(s) {
+    while (nr < pts.length - 2 && lengde[nr + 1] < s) nr++;
+    var u = (s - lengde[nr]) / (lengde[nr + 1] - lengde[nr] || 1);
+    return [pts[nr][0] + u * (pts[nr + 1][0] - pts[nr][0]), pts[nr][1] + u * (pts[nr + 1][1] - pts[nr][1])];
+  }
+  var antall = tett ? 1 : Math.max(1, Math.round((L + (hjorne ? rom : 0)) / (sting + rom)));
+  /* hjorne: stingene møtes i hjørnet, ellers er det et halvt mellomrom i hver ende */
+  var skala = tett ? 1 : L / (antall * (sting + rom) - (hjorne ? rom : 0));
+  var s1 = tett ? L * 0.82 : sting * skala, r1 = tett ? L * 0.18 : rom * skala;
+  for (var k2 = 0; k2 < antall; k2++) {
+    var start = (hjorne ? 0 : r1 / 2) + k2 * (s1 + r1), a = punkt(start), b = punkt(start + s1), fa = ledig(a), fb = ledig(b);
+    if (!fa && !fb) continue;
+    if (fa && !fb) b = kant(a, b); else if (fb && !fa) a = kant(b, a);
+    if (fa !== fb && Math.hypot(b[0] - a[0], b[1] - a[1]) < Math.min(1.5, sting / 2)) continue;
+    ut.push([a, b]);
+  }
+  return ut;
+}
+function pyntLengde(linjer) {
+  return linjer.reduce(function (sum, l) {
+    for (var i = 1; i < l.length; i++) sum += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]);
+    return sum;
+  }, 0);
+}
 
-/* Omtrent så mye tråd som går med, i hele meter: stingene på begge
-   sider av stoffet, og en femdel ekstra til feste og ender */
+/* Omtrent så mye sashikotråd som går med til feltene som sys for hånd, i
+   hele meter: begge sider av stoffet, og en femdel ekstra til feste og ender */
 function pyntTraad(state, deler) {
-  if (!pyntPaa(state)) return 0;
-  var mm = 0, tett = PYNT[state.details.pynt.monster].tett;
-  deler.forEach(function (d) {
+  var mm = 0;
+  if (pyntPaa(state)) deler.forEach(function (d) {
     /* en veske i ett stykke klippes to ganger, men bare den ytterste pyntes */
     var antall = d.id === 'ettStykke' ? 1 : d.klippAntall;
     pyntSting(state, d).forEach(function (f) {
-      f.sting.forEach(function (l) { mm += Math.hypot(l[1][0] - l[0][0], l[1][1] - l[0][1]) * antall; });
+      f.felt.forEach(function (q) { if (q.uv.length && q.valg.teknikk === 'haand') mm += pyntLengde(q.uv) * antall * (PYNT[q.valg.monster].tett ? 2.2 : 1.5) * 1.2; });
     });
   });
-  return Math.ceil(mm * (tett ? 2.2 : 1.5) * 1.2 / 1000);
+  return Math.ceil(mm / 1000);
 }
-/* Navnene på flatene som har mønster, til tekst */
-function pyntSteder(state, deler) {
-  var navn = { forside: 'forsiden', bakside: 'baksiden', side: 'sidene', klaff: 'klaffen', lommer: 'lommene' }, ut = [];
+/* Stegene om pyntesøm til syveiledningen */
+function pyntSteg(state, deler) {
+  var steg = [], bruk = {}, liste = [], sett = {};
+  if (!pyntPaa(state)) return steg;
+  var likeSider = state.details.pynt.flater.side2.lik;
   deler.forEach(function (d) {
-    pyntSting(state, d).forEach(function (f) { if (f.sting.length && ut.indexOf(navn[f.flate]) < 0) ut.push(navn[f.flate]); });
+    pyntSting(state, d).forEach(function (f) {
+      if (sett[f.flate] || f.flate === 'side2' && likeSider) return;
+      var felt = f.felt.filter(function (q) { return q.uv.length; });
+      if (!felt.length) return;
+      sett[f.flate] = true;
+      felt.forEach(function (q) { bruk[q.valg.teknikk] = true; });
+      liste.push((f.flate === 'side' && !likeSider ? 'Den ene siden' : PYNT_FLATENAVN[f.flate]) + ': ' + felt.map(function (q) {
+        return (q.navn ? q.navn + ' ' : '') + PYNT[q.valg.monster].navn + ' (' + (PYNT_TEKNIKK[q.valg.teknikk] || PYNT_TEKNIKK.haand).toLowerCase() + ')';
+      }).join(', ') + '.');
+    });
   });
-  return ut.join(', ').replace(/, ([^,]*)$/, ' og $1');
+  if (!liste.length) return steg;
+  steg.push('Pyntesøm. ' + liste.join(' '));
+  steg.push('Overfør mønsteret til retten av stoffet, for eksempel med kopipapir for stoff eller en merkepenn som kan vaskes ut. Tette sømmer kan trekke stoffet litt sammen. Klipp derfor gjerne disse delene 1 cm større rundt, og klipp dem til etter mønsteret når du er ferdig.');
+  if (bruk.broderi) steg.push('Broderimaskin: fest broderivlies på vrangen og spenn stoffet i rammen. Legg midten av rammen på krysset i sirkelen på mønsterdelen. Er feltet delt på flere rammer, er det ett kryss til hver. Trådene mellom motivene klippes av maskinen eller for hånd. Prøv på en stoffrest først.');
+  if (bruk.maskin) steg.push('Symaskin: sy rett søm langs linjene, med stinglengde rundt 3 mm. Legg vattering eller vlies under, så rynker ikke stoffet. Følg lange linjer så langt du kan, og fest trådene på vrangen.');
+  if (bruk.haand) steg.push('Håndbrodert: sy forsting med sashikotråd eller annen tykk bomullstråd. Hvert sting er tegnet. La det være et lite, åpent rom der linjene krysser, og glatt ut stoffet etter hver linje. Du trenger omtrent ' + pyntTraad(state, deler) + ' m tråd. Press fra vrangen.');
+  return steg;
 }
 
+/* v0.6.45: broderirammer. Målene er feltet rammen kan brodere (bredde og
+   høyde i mm), etter produsentenes og forhandlernes oversikter. */
+var PYNT_RAMMER = [
+  ['Janome', [['janome-re36b', 'RE36b', 200, 360], ['janome-re28b', 'RE28b', 200, 280], ['janome-sq20b', 'SQ20b', 200, 200], ['janome-re20b', 'RE20b', 140, 200], ['janome-sq14b', 'SQ14b', 140, 140], ['janome-re10b', 'RE10b', 40, 100],
+    ['janome-re46d', 'RE46d', 280, 460], ['janome-sq28d', 'SQ28d', 280, 280], ['janome-re20a', 'RE20a', 170, 200], ['janome-a', 'Ramme A', 110, 126]]],
+  ['Brother og Baby Lock', [['brother-100', '', 100, 100], ['brother-130', '', 130, 180], ['brother-150', '', 150, 150], ['brother-160', '', 160, 260], ['brother-180', '', 180, 300], ['brother-200', '', 200, 200], ['brother-200x300', '', 200, 300], ['brother-240', '', 240, 240], ['brother-240x360', '', 240, 360], ['brother-272', '', 272, 272], ['brother-272x408', '', 272, 408], ['brother-297', '', 297, 465]]],
+  ['Bernina', [['bernina-liten', 'Liten', 50, 72], ['bernina-medium', 'Medium', 100, 130], ['bernina-oval', 'Stor oval', 145, 255], ['bernina-midi', 'Midi', 165, 265], ['bernina-mega', 'Mega', 150, 400], ['bernina-maxi', 'Maxi', 210, 400], ['bernina-jumbo', 'Jumbo', 260, 400], ['bernina-giant', 'Giant', 305, 410]]],
+  ['Husqvarna Viking', [['viking-100', 'Standard', 100, 100], ['viking-splendid', 'Splendid Square', 120, 120], ['viking-130', 'Medium Metal', 130, 180], ['viking-jewel', 'Jewel', 150, 240], ['viking-quilter', 'Quilter’s', 200, 200], ['viking-crown', 'Crown', 200, 260], ['viking-mega', 'Mega Quilters', 260, 260], ['viking-royal', 'Royal', 200, 360], ['viking-imperial', 'Imperial', 260, 360], ['viking-majestic', 'Majestic', 350, 360], ['viking-regal', 'Regal', 260, 465]]],
+  ['Pfaff', [['pfaff-square', 'Square', 120, 120], ['pfaff-metal', 'Grand Metal', 150, 240], ['pfaff-elite', 'Elite', 200, 260], ['pfaff-quilters', 'Grand Quilters', 260, 260], ['pfaff-deluxe', 'Deluxe', 200, 360], ['pfaff-supreme', 'Supreme', 260, 360], ['pfaff-dream', 'Grand Dream', 350, 360]]],
+  ['Singer', [['singer-80', '', 80, 80], ['singer-100', '', 100, 100], ['singer-130', '', 130, 180], ['singer-150', '', 150, 240]]]
+];
+var PYNT_FILER = {
+  dst: 'DST (Tajima, leses av de fleste)', jef: 'JEF (Janome og Elna)', pes: 'PES (Brother og Baby Lock)', exp: 'EXP (Bernina og Melco)',
+  vp3: 'VP3 (Husqvarna Viking og Pfaff)', xxx: 'XXX (Singer)', alle: 'Alle filtypene'
+};
+/* Rammen som er valgt til en side av vesken */
+function pyntRamme(v) {
+  var ut = null;
+  PYNT_RAMMER.forEach(function (m) { m[1].forEach(function (r) { if (r[0] === v.ramme) ut = { navn: (m[0] + ' ' + r[1]).trim(), w: r[2], h: r[3] }; }); });
+  return ut || { navn: 'Egen ramme', w: Math.max(30, Math.min(1000, v.rammeB || 140)), h: Math.max(30, Math.min(1000, v.rammeH || 200)) };
+}
+
+/* Et felt til broderimaskin, delt i så få rammer som mulig. Stoffet kan
+   ligge på langs eller på tvers i rammen. Huskes på feltet. */
+function pyntRammeDeler(v, q) {
+  if (q.valg.teknikk !== 'broderi' || !q.uv.length) return [];
+  if (q.rammeDeler) return q.rammeDeler;
+  var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, ramme = pyntRamme(v), LUFT = 1;
+  q.uv.forEach(function (l) { l.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); });
+  var w = x1 - x0, h = y1 - y0;
+  function nett(rw, rh) { return { k: Math.max(1, Math.ceil(w / (rw - 2 * LUFT))), r: Math.max(1, Math.ceil(h / (rh - 2 * LUFT))) }; }
+  var rett = nett(ramme.w, ramme.h), tvers = nett(ramme.h, ramme.w), snudd = tvers.k * tvers.r < rett.k * rett.r, n = snudd ? tvers : rett, ut = [];
+  for (var r = 0; r < n.r; r++) for (var k = 0; k < n.k; k++) {
+    var a = x0 + w * k / n.k, b = a + w / n.k, c = y0 + h * r / n.r, d = c + h / n.r, linjer = q.uv;
+    if (n.k * n.r > 1) {
+      var inne = function (p) { return p[0] >= a - 0.001 && p[0] <= b + 0.001 && p[1] >= c - 0.001 && p[1] <= d + 0.001; };
+      linjer = [];
+      q.uv.forEach(function (l) { pyntSyLinje({ teknikk: 'broderi' }, inne, l, false, false).forEach(function (del) { linjer.push(del); }); });
+      if (!linjer.length) continue;
+    }
+    ut.push({ x: a, y: c, w: b - a, h: d - c, mx: (a + b) / 2, my: (c + d) / 2, snudd: snudd, ramme: ramme, linjer: linjer });
+  }
+  ut.forEach(function (del) { pyntStingliste(del, q.valg); });
+  q.rammeDeler = ut;
+  return ut;
+}
+
+/* Deler linjene der de krysser eller berører hverandre, så maskinen kan gå
+   fra den ene linjen til den andre uten å klippe tråden */
+function pyntDelVedKryss(linjer) {
+  var ruter = {}, RUTE = 4, NAER = 0.3, kutt = linjer.map(function () { return []; });
+  linjer.forEach(function (l, nr) {
+    for (var i = 0; i < l.length - 1; i++) {
+      var a = l[i], b = l[i + 1], s = { nr: nr, i: i, a: a, b: b, ende: (i === 0 ? 1 : 0) | (i === l.length - 2 ? 2 : 0) };
+      for (var x = Math.floor((Math.min(a[0], b[0]) - NAER) / RUTE); x <= Math.floor((Math.max(a[0], b[0]) + NAER) / RUTE); x++) {
+        for (var y = Math.floor((Math.min(a[1], b[1]) - NAER) / RUTE); y <= Math.floor((Math.max(a[1], b[1]) + NAER) / RUTE); y++) (ruter[x + ',' + y] = ruter[x + ',' + y] || []).push(s);
+      }
+    }
+  });
+  /* enden p av en annen linje kan ligge på linjestykket s */
+  function ende(p, s) {
+    var dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], u = Math.max(0, Math.min(1, ((p[0] - s.a[0]) * dx + (p[1] - s.a[1]) * dy) / (dx * dx + dy * dy || 1)));
+    if (Math.hypot(s.a[0] + u * dx - p[0], s.a[1] + u * dy - p[1]) < NAER) kutt[s.nr].push({ s: s.i + u, p: p });
+  }
+  Object.keys(ruter).forEach(function (n) {
+    var r = ruter[n];
+    for (var i = 0; i < r.length; i++) for (var j = i + 1; j < r.length; j++) {
+      var s = r[i], t = r[j];
+      if (s.nr === t.nr) continue;
+      if (s.ende & 1) ende(s.a, t);
+      if (s.ende & 2) ende(s.b, t);
+      if (t.ende & 1) ende(t.a, s);
+      if (t.ende & 2) ende(t.b, s);
+      var ax = s.b[0] - s.a[0], ay = s.b[1] - s.a[1], bx = t.b[0] - t.a[0], by = t.b[1] - t.a[1], det = ax * by - ay * bx;
+      if (Math.abs(det) < 1e-6) continue;
+      var cx = t.a[0] - s.a[0], cy = t.a[1] - s.a[1], u = (cx * by - cy * bx) / det, v = (cx * ay - cy * ax) / det;
+      if (u < 0 || u > 1 || v < 0 || v > 1) continue;
+      var p = [s.a[0] + u * ax, s.a[1] + u * ay];
+      kutt[s.nr].push({ s: s.i + u, p: p });
+      kutt[t.nr].push({ s: t.i + v, p: p });
+    }
+  });
+  var ut = [];
+  linjer.forEach(function (l, nr) {
+    var del = [l[0]], neste = 1, slutt = l[l.length - 1];
+    kutt[nr].sort(function (a, b) { return a.s - b.s; }).forEach(function (k) {
+      while (neste < k.s) del.push(l[neste++]);
+      if (Math.hypot(k.p[0] - del[0][0], k.p[1] - del[0][1]) < NAER && pyntLengde([del.concat([k.p])]) < 1) return;
+      if (Math.hypot(k.p[0] - slutt[0], k.p[1] - slutt[1]) < NAER && k.s > l.length - 2) return;
+      del.push(k.p);
+      ut.push(del);
+      del = [k.p];
+    });
+    while (neste < l.length) del.push(l[neste++]);
+    if (del.length > 1) ut.push(del);
+  });
+  return ut;
+}
+/* Linjene som henger sammen, blir én lang streng der hver linje sys fram
+   og tilbake, så maskinen slipper å hoppe. Strengen ender der den begynte. */
+function pyntStrenger(linjer) {
+  var noder = {}, antall = 0, punkter = {}, kanter = [], ut = [], NAER = 0.35;
+  /* to punkter som ligger svært nær hverandre, regnes som samme punkt */
+  function node(p) {
+    var x = Math.floor(p[0] / NAER), y = Math.floor(p[1] / NAER);
+    for (var i = -1; i < 2; i++) for (var j = -1; j < 2; j++) {
+      var naboer = noder[(x + i) + ',' + (y + j)] || [];
+      for (var k = 0; k < naboer.length; k++) if (Math.hypot(naboer[k].p[0] - p[0], naboer[k].p[1] - p[1]) < NAER) return naboer[k].id;
+    }
+    (noder[x + ',' + y] = noder[x + ',' + y] || []).push({ p: p, id: ++antall });
+    return antall;
+  }
+  pyntDelVedKryss(linjer).forEach(function (l) {
+    var a = node(l[0]), b = node(l[l.length - 1]), i = kanter.length;
+    if (a === b && pyntLengde([l]) < 1) return;
+    kanter.push({ l: l, a: a, b: b, brukt: false });
+    (punkter[a] = punkter[a] || []).push(i);
+    if (a !== b) (punkter[b] = punkter[b] || []).push(i);
+  });
+  kanter.forEach(function (start) {
+    if (start.brukt) return;
+    var sti = [], stabel = [{ ved: start.a, tilbake: null }];
+    while (stabel.length) {
+      var topp = stabel[stabel.length - 1], neste = null;
+      punkter[topp.ved].some(function (i) { if (!kanter[i].brukt) neste = kanter[i]; return !!neste; });
+      if (neste) {
+        neste.brukt = true;
+        var fram = neste.a === topp.ved ? neste.l : neste.l.slice().reverse();
+        (sti.length ? fram.slice(1) : fram).forEach(function (p) { sti.push(p); });
+        stabel.push({ ved: neste.a === topp.ved ? neste.b : neste.a, tilbake: fram.slice().reverse() });
+      } else {
+        stabel.pop();
+        if (topp.tilbake) topp.tilbake.slice(1).forEach(function (p) { sti.push(p); });
+      }
+    }
+    ut.push(sti);
+  });
+  return ut;
+}
+/* Strengene i den rekkefølgen som gir korte hopp. En streng går i ring, så
+   den kan også begynne på midten. */
+function pyntRekke(strenger) {
+  var igjen = strenger.slice(), ut = [], x = 0, y = 0;
+  while (igjen.length) {
+    var best = 0, avst = Infinity, midt = false;
+    igjen.forEach(function (s, i) {
+      var m = s[s.length >> 1], a = Math.hypot(s[0][0] - x, s[0][1] - y), b = Math.hypot(m[0] - x, m[1] - y);
+      if (a < avst) { avst = a; best = i; midt = false; }
+      if (b < avst) { avst = b; best = i; midt = true; }
+    });
+    var valgt = igjen[best], n = valgt.length >> 1;
+    igjen[best] = igjen[igjen.length - 1];
+    igjen.pop();
+    if (midt) valgt = valgt.slice(n).concat(valgt.slice(1, n + 1));
+    ut.push(valgt);
+    x = valgt[0][0]; y = valgt[0][1];
+  }
+  return ut;
+}
+/* Stingene i en streng: like lange mellom hjørnene, og festet i begge ender */
+function pyntMaskinsting(s, lengde) {
+  var ut = [s[0]], fra = 0, FEST = 0.8;
+  function mot(a, b) {
+    var l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, t = Math.min(1, FEST / l);
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  }
+  function strekk(til) {
+    var L = [0];
+    for (var i = fra + 1; i <= til; i++) L.push(L[L.length - 1] + Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]));
+    var hele = L[L.length - 1], n = Math.max(1, Math.ceil(hele / lengde - 0.05)), nr = 0;
+    if (hele < 0.05) { fra = til; return; }
+    for (var k = 1; k < n; k++) {
+      var m = hele * k / n;
+      while (L[nr + 1] < m) nr++;
+      var u = (m - L[nr]) / (L[nr + 1] - L[nr] || 1), a = s[fra + nr], b = s[fra + nr + 1];
+      ut.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]);
+    }
+    ut.push(s[til]);
+    fra = til;
+  }
+  for (var i = 1; i < s.length - 1; i++) {
+    var ax = s[i][0] - s[i - 1][0], ay = s[i][1] - s[i - 1][1], bx = s[i + 1][0] - s[i][0], by = s[i + 1][1] - s[i][1];
+    if (ax * bx + ay * by < 0.9 * Math.hypot(ax, ay) * Math.hypot(bx, by)) strekk(i);
+  }
+  strekk(s.length - 1);
+  if (ut.length < 2) return ut;
+  var n = ut.length;
+  return [ut[0], mot(ut[0], ut[1])].concat(ut, [mot(ut[n - 1], ut[n - 2]), ut[n - 1]]);
+}
+/* Kommandoene til maskinen, i tideler av en mm fra midten av rammen:
+   S = sting, J = hopp, T = klipp tråden */
+function pyntStingliste(del, valg) {
+  var x = 0, y = 0, kom = [], MAKS = 120;
+  del.strenger = pyntRekke(pyntStrenger(del.linjer.map(function (l) {
+    return l.map(function (p) {
+      var dx = p[0] - del.mx, dy = p[1] - del.my;
+      return del.snudd ? [-dy, dx] : [dx, dy];
+    });
+  })));
+  del.sting = del.klipp = 0;
+  del.lengde = Math.max(1.5, Math.min(5, valg.bsting || 2.5));
+  function ga(type, tx, ty) {
+    var n = Math.max(1, Math.ceil(Math.max(Math.abs(tx - x), Math.abs(ty - y)) / MAKS)), fx = x, fy = y;
+    for (var i = 1; i <= n; i++) kom.push([type, x = Math.round(fx + (tx - fx) * i / n), y = Math.round(fy + (ty - fy) * i / n)]);
+  }
+  del.strenger.forEach(function (s, nr) {
+    var sting = pyntMaskinsting(s, del.lengde);
+    sting.forEach(function (p, i) {
+      var px = Math.round(p[0] * 10), py = Math.round(p[1] * 10);
+      if (!i) {
+        if (nr && Math.hypot(px - x, py - y) > 10) { kom.push(['T', x, y]); del.klipp++; }
+        if (px !== x || py !== y) ga('J', px, py);
+      } else if (px === x && py === y) return;
+      ga('S', px, py);
+      del.sting++;
+    });
+  });
+  del.kom = kom;
+}
+
+/* Alle broderifilene: én for hver ramme i hvert felt */
+function pyntBroderi(state) {
+  var ut = [], sett = {};
+  if (!pyntPaa(state)) return ut;
+  byggDeler(state).forEach(function (d) {
+    pyntSting(state, d).forEach(function (f) {
+      if (f.flate === 'side2' && state.details.pynt.flater.side2.lik) return;
+      f.felt.forEach(function (q) {
+        var deler = pyntRammeDeler(pyntValg(state, f.flate), q);
+        if (!deler.length) return;
+        var tittel = (PYNT_FLATENAVN[f.flate] + ' ' + q.navn).trim();
+        sett[tittel] = (sett[tittel] || 0) + 1;
+        if (sett[tittel] > 1) tittel += ' ' + sett[tittel];
+        deler.forEach(function (del, i) {
+          var navn = tittel + (deler.length > 1 ? ' ramme ' + (i + 1) + ' av ' + deler.length : '');
+          ut.push(Object.assign({}, del, {
+            tittel: navn, monster: PYNT[q.valg.monster].navn, antall: d.id === 'ettStykke' ? 1 : d.klippAntall,
+            navn: navn.toLowerCase().replace(/ø/g, 'o').replace(/å/g, 'a').replace(/æ/g, 'ae').replace(/[^a-z0-9]+/g, '-')
+          }));
+        });
+      });
+    });
+  });
+  return ut;
+}
+/* Samme søm som linjer i ekte størrelse, til redigering i Inkscape med Ink/Stitch */
+function pyntBroderiSVG(del) {
+  var w = (del.snudd ? del.h : del.w) + 4, h = (del.snudd ? del.w : del.h) + 4, bw = w.toFixed(2), bh = h.toFixed(2);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:inkstitch="http://inkstitch.org/namespace" width="' +
+    bw + 'mm" height="' + bh + 'mm" viewBox="0 0 ' + bw + ' ' + bh + '">\n<title>' + esc(del.tittel + ' · ' + del.monster) + '</title>\n' +
+    '<g inkscape:groupmode="layer" inkscape:label="' + esc(del.tittel) + '" fill="none" stroke="#0e1f7c" stroke-width="0.4">\n' + del.strenger.map(function (s) {
+      return '<path d="' + stiTilD(s.map(function (p) { return [p[0] + w / 2, p[1] + h / 2]; }), false) + '" inkstitch:stroke_method="running_stitch" inkstitch:running_stitch_length_mm="' + del.lengde + '"/>';
+    }).join('\n') + '\n</g>\n</svg>\n';
+}
+
+/* v0.6.45: filene broderimaskinene leser. Oppbygningen følger pyembroidery
+   (EmbroidePy, MIT-lisens, © 2018). Én trådfarge. */
+var PYNT_FARGE = [0x0e, 0x1f, 0x7c];
+function byteListe() {
+  var b = [];
+  return {
+    b: b,
+    tall: function (v, n, stor) { /* n byte, minste først hvis ikke stor */
+      v = Math.trunc(v);
+      for (var i = 0; i < n; i++) b.push((v >> 8 * (stor ? n - 1 - i : i)) & 255);
+    },
+    bytes: function (l) { l.forEach(function (v) { b.push(v & 255); }); },
+    fyll: function (v, n) { while (n-- > 0) b.push(v); },
+    tekst: function (s) { for (var i = 0; i < s.length; i++) b.push(s.charCodeAt(i) & 255); },
+    flyt: function (v) { var u = new Uint8Array(4); new DataView(u.buffer).setFloat32(0, v, true); this.bytes(Array.from(u)); },
+    rett: function (pos, v, n, stor) { for (var i = 0; i < n; i++) b[pos + i] = (v >> 8 * (stor ? n - 1 - i : i)) & 255; }
+  };
+}
+function broderiGrenser(kom) {
+  var g = { x0: 0, y0: 0, x1: 0, y1: 0 }, forste = true;
+  kom.forEach(function (k) {
+    if (k[0] !== 'S') return;
+    if (forste) { g = { x0: k[1], y0: k[2], x1: k[1], y1: k[2] }; forste = false; }
+    g.x0 = Math.min(g.x0, k[1]); g.x1 = Math.max(g.x1, k[1]); g.y0 = Math.min(g.y0, k[2]); g.y1 = Math.max(g.y1, k[2]);
+  });
+  g.w = g.x1 - g.x0; g.h = g.y1 - g.y0;
+  return g;
+}
+/* kaller gjor(type, dx, dy) for hver kommando */
+function broderiSteg(kom, gjor) {
+  var x = 0, y = 0;
+  kom.forEach(function (k) { gjor(k[0], k[1] - x, k[2] - y, k); x = k[1]; y = k[2]; });
+}
+var BRODERIFIL = {
+  dst: function (kom, navn) {
+    var data = byteListe(), n = 0, ut = byteListe(), g = broderiGrenser(kom), siste = kom[kom.length - 1];
+    /* bit for hvert av tallene 81, 27, 9, 3 og 1: [byte, pluss, minus] */
+    var X = [[81, 2, 2, 3], [27, 1, 2, 3], [9, 0, 2, 3], [3, 1, 0, 1], [1, 0, 0, 1]], Y = [[81, 2, 5, 4], [27, 1, 5, 4], [9, 0, 5, 4], [3, 1, 7, 6], [1, 0, 7, 6]];
+    function post(dx, dy, hopp) {
+      var b = [0, 0, hopp ? 0x83 : 0x03];
+      [[X, dx], [Y, -dy]].forEach(function (akse) {
+        var v = akse[1];
+        akse[0].forEach(function (t) {
+          var grense = (t[0] - 1) / 2;
+          if (v > grense) { b[t[1]] |= 1 << t[2]; v -= t[0]; } else if (v < -grense) { b[t[1]] |= 1 << t[3]; v += t[0]; }
+        });
+      });
+      data.bytes(b); n++;
+    }
+    broderiSteg(kom, function (type, dx, dy) {
+      /* små hopp fram og tilbake er tegnet på at tråden skal klippes */
+      if (type === 'T') { post(2, 2, true); post(-4, -4, true); post(2, 2, true); } else post(dx, dy, type === 'J');
+    });
+    function hoyre(v, b) { return String(v).padStart(b, ' '); }
+    function fortegn(v) { return (v < 0 ? '-' : '+') + hoyre(Math.abs(v), 5); }
+    ut.tekst('LA:' + navn.slice(0, 16).padEnd(16, ' ') + '\rST:' + hoyre(n, 7) + '\rCO:' + hoyre(0, 3) + '\r+X:' + hoyre(Math.abs(g.x1), 5) + '\r-X:' + hoyre(Math.abs(g.x0), 5) +
+      '\r+Y:' + hoyre(Math.abs(g.y1), 5) + '\r-Y:' + hoyre(Math.abs(g.y0), 5) + '\rAX:' + fortegn(siste[1]) + '\rAY:' + fortegn(-siste[2]) + '\rMX:' + fortegn(0) + '\rMY:' + fortegn(0) + '\rPD:******\r\x1a');
+    ut.fyll(0x20, 512 - ut.b.length);
+    return ut.b.concat(data.b, [0, 0, 0xf3]);
+  },
+  exp: function (kom) {
+    var ut = byteListe();
+    broderiSteg(kom, function (type, dx, dy) {
+      if (type === 'T') ut.bytes([0x80, 0x80, 0x07, 0x00]);
+      else ut.bytes((type === 'J' ? [0x80, 0x04] : []).concat([dx, -dy]));
+    });
+    return ut.b;
+  },
+  jef: function (kom) {
+    var ut = byteListe(), g = broderiGrenser(kom), hw = Math.round(g.w / 2), hh = Math.round(g.h / 2), n = 1, naa = new Date();
+    function to(v) { return String(v).padStart(2, '0'); }
+    kom.forEach(function (k) { n += k[0] === 'S' ? 1 : k[0] === 'J' ? 2 : 6; });
+    ut.tall(0x74 + 8, 4); ut.tall(0x14, 4);
+    ut.tekst(naa.getFullYear() + [naa.getMonth() + 1, naa.getDate(), naa.getHours(), naa.getMinutes(), naa.getSeconds()].map(to).join(''));
+    ut.tall(0, 2); ut.tall(1, 4); ut.tall(n, 4);
+    ut.tall(g.w < 500 && g.h < 500 ? 1 : g.w < 1260 && g.h < 1100 ? 3 : g.w < 1400 && g.h < 2000 ? 2 : g.w < 2000 && g.h < 2000 ? 4 : 0, 4);
+    [hw, hh, hw, hh].forEach(function (v) { ut.tall(v, 4); });
+    /* luft til kanten i maskinens faste rammer, eller -1 når det ikke er plass */
+    [[550, 550], [250, 250], [700, 1000], [700, 1000]].forEach(function (r) {
+      var a = r[0] - hw, b = r[1] - hh, plass = Math.min(a, b) >= 0;
+      [a, b, a, b].forEach(function (v) { ut.tall(plass ? v : -1, 4); });
+    });
+    ut.tall(60, 4); /* mørk blå */
+    ut.tall(0x0d, 4);
+    broderiSteg(kom, function (type, dx, dy) {
+      if (type === 'T') ut.bytes([0x80, 2, 0, 0, 0x80, 2, 0, 0, 0x80, 2, 0, 0]);
+      else ut.bytes((type === 'J' ? [0x80, 0x02] : []).concat([dx, -dy]));
+    });
+    return ut.b.concat([0x80, 0x10]);
+  },
+  pes: function (kom, navn) {
+    var ut = byteListe(), g = broderiGrenser(kom), BLAA = 1, blokker = [], forrige = null, sx = 0, sy = 0;
+    /* PES-delen: hopp og sømmer hver for seg */
+    kom.forEach(function (k) {
+      if (k[0] === 'T') { forrige = null; return; }
+      if (!forrige || forrige.type !== k[0]) blokker.push(forrige = { type: k[0], p: k[0] === 'J' ? [[sx, sy], [k[1], k[2]]] : [] });
+      if (k[0] === 'J') forrige.p[1] = [k[1], k[2]]; else { forrige.p.push([k[1], k[2]]); sx = k[1]; sy = k[2]; }
+    });
+    function navnMedLengde(s) { ut.tall(s.length, 2); ut.tekst(s); }
+    ut.tekst('#PES0001'); ut.tall(0, 4);
+    [1, 1, 1, 0xffff, 0].forEach(function (v) { ut.tall(v, 2); });
+    navnMedLengde('CEmbOne');
+    ut.fyll(0, 16);
+    [1, 0, 0, 1, 350 + 650 - g.w / 2, 100 + g.h + 900 - g.h / 2].forEach(function (v) { ut.flyt(v); });
+    [1, 0, 0, g.w, g.h].forEach(function (v) { ut.tall(v, 2); });
+    ut.fyll(0, 8);
+    ut.tall(blokker.length, 2);
+    ut.tall(0xffff, 2); ut.tall(0, 2);
+    navnMedLengde('CSewSeg');
+    blokker.forEach(function (b, i) {
+      if (i) ut.tall(0x8003, 2);
+      ut.tall(b.type === 'J' ? 1 : 0, 2); ut.tall(BLAA, 2); ut.tall(b.p.length, 2);
+      b.p.forEach(function (p) { ut.tall(p[0] - g.x0, 2); ut.tall(p[1] - g.y1, 2); });
+    });
+    ut.tall(1, 2); ut.tall(0, 2); ut.tall(BLAA, 2);
+    ut.tall(0, 4);
+    ut.rett(8, ut.b.length, 4);
+    /* PEC-delen: stingene maskinen syr */
+    ut.tekst('LA:' + navn.slice(0, 8).padEnd(16, ' ') + '\r');
+    ut.fyll(0x20, 12); ut.bytes([0xff, 0, 6, 38]); ut.fyll(0x20, 12); ut.bytes([0, BLAA]); ut.fyll(0x20, 462);
+    var start = ut.b.length;
+    ut.bytes([0, 0, 0, 0, 0, 0x31, 0xff, 0xf0]);
+    ut.tall(g.w, 2); ut.tall(g.h, 2); ut.tall(0x1e0, 2); ut.tall(0x1b0, 2);
+    function verdi(v, flagg) {
+      if (!flagg && v > -64 && v < 63) ut.b.push(v & 127);
+      else { v = v & 0xfff | 0x8000 | flagg << 8; ut.bytes([v >> 8, v]); }
+    }
+    var forst = true;
+    broderiSteg(kom, function (type, dx, dy) {
+      if (type === 'T') return;
+      var flagg = type === 'S' ? 0 : forst ? 0x10 : 0x20;
+      verdi(dx, flagg); verdi(dy, flagg);
+      forst = false;
+    });
+    ut.b.push(0xff);
+    ut.rett(start + 2, ut.b.length - start, 3);
+    /* to små bilder til skjermen, 48 × 38 punkter */
+    [4, 6].forEach(function (kant) {
+      var bilde = [], s = Math.min((48 - kant) / (g.w || 1), (38 - kant) / (g.h || 1));
+      function prikk(x, y) { if (x >= 0 && y >= 0 && x < 48 && y < 38) bilde[y * 6 + (x >> 3)] |= 1 << (x & 7); }
+      for (var i = 0; i < 228; i++) bilde.push(0);
+      for (var x = 4; x < 44; x++) { prikk(x, 1); prikk(x, 36); }
+      for (var y = 4; y < 34; y++) { prikk(1, y); prikk(46, y); }
+      [[3, 2], [2, 3], [44, 2], [45, 3], [3, 35], [2, 34], [44, 35], [45, 34]].forEach(function (p) { prikk(p[0], p[1]); });
+      kom.forEach(function (k) { if (k[0] === 'S') prikk(Math.floor((k[1] - (g.x0 + g.x1) / 2) * s + 24), Math.floor((k[2] - (g.y0 + g.y1) / 2) * s + 19)); });
+      ut.bytes(bilde);
+    });
+    return ut.b;
+  },
+  vp3: function (kom) {
+    var ut = byteListe(), g = broderiGrenser(kom), siste = kom[kom.length - 1], plasser = [], MERKE = 'Produced by     Software Ltd';
+    var mx = Math.trunc((g.x0 + g.x1) / 2), my = Math.trunc((g.y0 + g.y1) / 2), hw = Math.trunc(g.w / 2), hh = Math.trunc(g.h / 2);
+    function tall(l) { l.forEach(function (v) { ut.tall(v, 4, true); }); }
+    function bred(s) { ut.tall(s.length * 2, 2, true); for (var i = 0; i < s.length; i++) ut.tall(s.charCodeAt(i), 2, true); }
+    function smal(s) { ut.tall(s.length, 2, true); ut.tekst(s); }
+    function apne(b) { ut.bytes(b); plasser.push(ut.b.length); ut.tall(0, 4); }
+    function lukk() { var p = plasser.pop(); ut.rett(p, ut.b.length - p - 4, 4, true); }
+    ut.tekst('%vsm%'); ut.b.push(0); bred(MERKE);
+    apne([0, 2, 0]); bred('');
+    tall([g.x1 * 100, g.y0 * -100, g.x0 * 100, g.y1 * -100, kom.length]);
+    ut.bytes([0, 1, 12, 0, 1]);
+    apne([0, 3, 0]);
+    tall([mx * 100, my * -100]); ut.bytes([0, 0, 0]);
+    tall([hw * -100, hw * 100, hh * -100, hh * 100, g.w * 100, g.h * 100]);
+    bred(''); ut.bytes([0x64, 0x64]); tall([4096, 0, 0, 4096]);
+    ut.tekst('xxPP'); ut.bytes([1, 0]); bred(MERKE); ut.tall(1, 2, true);
+    apne([0, 5, 0]);
+    tall([-mx * 100, my * 100]);
+    ut.bytes([1, 0].concat(PYNT_FARGE, [0, 0, 0, 5, 0x28])); smal(''); smal('#0e1f7c'); smal('');
+    tall([siste[1] * 100, siste[2] * -100]);
+    apne([0, 1, 0]); ut.bytes([0x0a, 0xf6, 0]);
+    var x = 0, y = 0;
+    kom.forEach(function (k) {
+      if (k[0] === 'T') ut.bytes([0x80, 3]);
+      if (k[0] !== 'S') return; /* hopp er bare lange sting i denne filen */
+      var dx = k[1] - x, dy = k[2] - y;
+      if (Math.abs(dx) <= 127 && Math.abs(dy) <= 127 && (dx & 255) !== 0x80) ut.bytes([dx, dy]);
+      else { ut.bytes([0x80, 1]); ut.tall(dx, 2, true); ut.tall(dy, 2, true); ut.bytes([0x80, 2]); }
+      x = k[1]; y = k[2];
+    });
+    ut.bytes([0x80, 3]); lukk();
+    ut.b.push(0); lukk(); lukk(); lukk();
+    return ut.b;
+  },
+  xxx: function (kom) {
+    var ut = byteListe(), g = broderiGrenser(kom), siste = kom[kom.length - 1];
+    ut.fyll(0, 0x17); ut.tall(kom.length, 4); ut.fyll(0, 0x0c); ut.tall(1, 4); ut.tall(0, 2);
+    [g.w, g.h, siste[1], -siste[2], -g.x0, g.y1].forEach(function (v) { ut.tall(v, 2); });
+    ut.fyll(0, 0x42 + 4 + 0x73); ut.tall(0x20, 2); ut.fyll(0, 8);
+    var slutt = ut.b.length;
+    ut.tall(0, 4);
+    broderiSteg(kom, function (type, dx, dy) {
+      ut.bytes((type === 'S' ? [] : [0x7f, type === 'T' ? 3 : 1]).concat([dx, -dy]));
+    });
+    ut.rett(slutt, ut.b.length, 4);
+    ut.bytes([0x7f, 0x7f, 2, 0x14, 0, 0, 0].concat(PYNT_FARGE)); ut.fyll(0, 80);
+    ut.bytes([0, 0xff, 0xff, 0xff, 0, 1]);
+    return ut.b;
+  }
+};
+/* Alt som skal i zip-filen: broderifilene, de redigerbare linjene og en
+   oversikt over rammene */
+function pyntBroderiFiler(state) {
+  var fil = state.details.pynt.fil, typer = fil === 'alle' ? Object.keys(BRODERIFIL) : [Object.prototype.hasOwnProperty.call(BRODERIFIL, fil) ? fil : 'dst'];
+  var deler = pyntBroderi(state), ut = [], tekst = [];
+  function cm(v) { return (Math.round(v) / 10).toFixed(1).replace('.', ','); }
+  deler.forEach(function (d) {
+    typer.forEach(function (t) { ut.push({ navn: (typer.length > 1 ? t + '/' : '') + d.navn + '.' + t, innhold: new Uint8Array(BRODERIFIL[t](d.kom, d.navn)) }); });
+    ut.push({ navn: 'rediger/' + d.navn + '.svg', innhold: pyntBroderiSVG(d) });
+    tekst.push(d.tittel + '\r\n  Fil: ' + d.navn + '\r\n  Mønster: ' + d.monster + '\r\n  Størrelse: ' + cm(d.snudd ? d.h : d.w) + ' × ' + cm(d.snudd ? d.w : d.h) + ' cm\r\n  Ramme: ' + d.ramme.navn + ' (' + cm(d.ramme.w) + ' × ' + cm(d.ramme.h) + ' cm)' +
+      '\r\n  Stoffet i rammen: ' + (d.snudd ? 'på tvers, med toppen av delen mot høyre' : 'på langs, med toppen av delen opp') + '\r\n  Sting: ' + d.sting + ', trådklipp: ' + d.klipp + (d.antall > 1 ? '\r\n  Sys ' + d.antall + ' ganger' : ''));
+  });
+  if (ut.length) ut.push({ navn: 'les-meg.txt', innhold: '\ufeffBroderifiler fra Urtica OpenBagDesigner\r\n\r\nLegg midten av rammen på krysset i sirkelen på mønsterdelen.\r\nMappen «rediger» har de samme linjene som SVG i ekte størrelse. De kan endres i Inkscape med Ink/Stitch.\r\nPrøv på en stoffrest først.\r\n\r\n' + tekst.join('\r\n\r\n') + '\r\n' });
+  return ut;
+}
+/* Merket på mønsterdelen der midten av rammen skal ligge */
+function pyntRammeKryss(state, f) {
+  var ut = [], v = pyntValg(state, f.flate);
+  f.felt.forEach(function (q) {
+    pyntRammeDeler(v, q).forEach(function (del) {
+      function p(x, y) { return f.snu ? [f.x + f.w - x, f.y + f.h - y] : [f.x + x, f.y + y]; }
+      ut.push([p(del.mx - 7, del.my), p(del.mx + 7, del.my)], [p(del.mx, del.my - 7), p(del.mx, del.my + 7)], pyntBue(del.mx, del.my, 4, 0, 2 * Math.PI).map(function (q2) { return p(q2[0], q2[1]); }));
+    });
+  });
+  return ut;
+}
 /* v0.6.42: syveiledning som egen side i PDF-en. Stegene følger valgene
    i designet. Rekkefølgen er den vanlige for vesker: lommer og fester
    mens delene ligger flatt, så kroppen, fôret og til slutt åpningen. */
@@ -2613,11 +3489,7 @@ function syveiledning(state) {
   var aapn = aapning(state), topp = toppstykkePaa(state), zipTopp = lt === 'glidelaas' && !topp;
   var steg = [];
   steg.push('Klipp alle delene. Antallet står på hver del. Overfør merkene for lommer, hank og lukning til stoffet.');
-  var pyntDer = pyntPaa(state) ? pyntSteder(state, deler) : '';
-  if (pyntDer) {
-    steg.push('Pyntesøm på ' + pyntDer + ': overfør mønsteret ' + PYNT[d.pynt.monster].navn + ' til retten av stoffet, for eksempel med kopipapir for stoff eller en merkepenn som kan vaskes ut. Tette sting kan trekke stoffet litt sammen. Klipp derfor gjerne disse delene 1 cm større rundt, og klipp dem til etter mønsteret når du er ferdig.');
-    steg.push('Sy mønsteret mens delene ligger flatt, med forsting og sashikotråd eller annen tykk bomullstråd. Hvert sting er tegnet. La det være et lite, åpent rom der linjene krysser, og glatt ut stoffet etter hver linje. Du trenger omtrent ' + pyntTraad(state, deler) + ' m tråd. Press fra vrangen.');
-  }
+  steg = steg.concat(pyntSteg(state, deler));
   var stiv = d.stivhet && d.stivhet.deler && Object.keys(d.stivhet.deler).some(function (k) { return d.stivhet.deler[k]; }) && deler.some(function (x) { return /-stiv$/.test(x.id); });
   if (stiv) steg.push('Fest ' + (d.stivhet.type === 'vattering' ? 'vatteringen' : 'stabilisatoren') + ' på vrangen av delene den hører til, før du syr noe annet.');
   var ute = ['yterlomme', 'flaskelomme'].some(har), inne = ['innerlomme', 'telefonlomme', 'nokkelstropp'].some(har);
@@ -2688,19 +3560,20 @@ function figur3D(state) {
   if (pyntPaa(state)) byggDeler(state).forEach(function (x) {
     pyntSting(state, x).forEach(function (f) { if (!pynt[f.flate]) pynt[f.flate] = f; });
   });
+  if (!pynt.side2) pynt.side2 = pynt.side;
   /* pyntF: flaten i pynt, og hvor et punkt på den havner i rommet.
      vei = -1 når hjørnene i p går med klokken sett utenfra */
   function flate(p, type, lag, pyntF, tilRom, vei) {
     var sting = pyntF && pynt[pyntF] ? pynt[pyntF].uv.map(function (l) {
-      return [tilRom(l[0][0], l[0][1], pynt[pyntF]), tilRom(l[1][0], l[1][1], pynt[pyntF])];
-    }).filter(function (l) { return l[0] && l[1]; }) : null;
+      return l.map(function (q) { return tilRom(q[0], q[1], pynt[pyntF]); });
+    }) : null;
     flater.push({ p: p, type: type, lag: lag || 0, sting: sting, vei: vei || 1 });
   }
   function ned3D(v, f) { return H - v * H / (f.h - f.bunn); }
   flate([[x0, 0, z1], [x1, 0, z1], [x1, H, z1], [x0, H, z1]], 'ytter', 0, 'forside', function (u, v, f) { return [x0 + u * W / f.w, ned3D(v, f), z1]; });
   flate([[x1, 0, z0], [x0, 0, z0], [x0, H, z0], [x1, H, z0]], 'ytter', 0, 'bakside', function (u, v, f) { return [x1 - u * W / f.w, ned3D(v, f), z0]; });
   flate([[x1, 0, z1], [x1, 0, z0], [x1, H, z0], [x1, H, z1]], 'side', 0, 'side', function (u, v, f) { return [x1, ned3D(v, f), z1 - u * D / f.w]; });
-  flate([[x0, 0, z0], [x0, 0, z1], [x0, H, z1], [x0, H, z0]], 'side', 0, 'side', function (u, v, f) { return [x0, ned3D(v, f), z0 + u * D / f.w]; });
+  flate([[x0, 0, z0], [x0, 0, z1], [x0, H, z1], [x0, H, z0]], 'side', 0, 'side2', function (u, v, f) { return [x0, ned3D(v, f), z0 + u * D / f.w]; });
   flate([[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]], 'bunn');
   var lk = d.lukning || {}, lt = LUKKE_VALG.indexOf(lk.type) >= 0 ? lk.type : 'aapen';
   if (lt === 'glidelaas') {
@@ -3143,7 +4016,7 @@ function valider(state) {
     }
   }
   /* v0.6.37: alle lommene sjekkes, også når det er flere av samme slag */
-  var ruter = d.lommer ? lommeRuter(state) : [], dekorRute = dekor && !ett && !(pyntPaa(state) && d.pynt.forside) ? dekorFeltPaaForside(state) : null;
+  var ruter = d.lommer ? lommeRuter(state) : [], dekorRute = dekor && !ett && !pyntFlatePaa(state, 'forside') ? dekorFeltPaaForside(state) : null;
   ruter.forEach(function (q, i) {
     if (q.k === 'nokkel') return;
     var side = q.foran ? 'forsiden' : 'baksiden';
@@ -3188,9 +4061,10 @@ function valider(state) {
     }
   }
   if (pyntPaa(state)) byggDeler(state).forEach(function (x) {
-    if (x.pynt && pyntSting(state, x).some(function (f) { return !f.sting.length; })) {
-      advarsler.push('Det blir ikke plass til pyntesømmen på «' + x.navn + '». Gjør avstanden til sømmen mindre, la mønsteret gå høyere, eller velg bort delen.');
-    }
+    pyntSting(state, x).forEach(function (f) {
+      var aktive = pyntAktive(pyntValg(state, f.flate)), tomme = aktive.length && !f.felt.length ? [{ navn: '' }] : f.felt.filter(function (q) { return aktive.indexOf(PYNT_FELT[q.nr]) >= 0 && !q.uv.length; });
+      if (tomme.length) advarsler.push('Det blir ikke plass til mønsteret på «' + x.navn + '»' + (tomme[0].navn ? ' ' + tomme.map(function (q) { return q.navn; }).join(' og ') : '') + '. Gjør avstanden til sømmen mindre, la mønsteret gå høyere, eller velg færre felt.');
+    });
   });
   return advarsler;
 }
@@ -3289,7 +4163,7 @@ function delNokkel(id) {
   if (id === 'Forside' || id === 'Forside-halv') return 'forside';
   if (id === 'Bakside' || id === 'Bakside-halv') return 'bakside';
   if (id === 'bunn' || id === 'bunn-halv' || id === 'bunnside') return 'bunn';
-  if (id === 'side') return 'side';
+  if (id === 'side' || id === 'side2') return 'side';
   if (id === 'hank' || id === 'hank-nedre' || id === 'hank-loekke') return 'hank';
   return id;
 }
@@ -4256,10 +5130,22 @@ function byggDelerAlle(state) {
     deler.push(x);
   });
   justerAapning(state, deler);
+  /* v0.6.45: sidepanelene blir to ulike mønsterdeler når de skal ha hvert sitt mønster */
+  if (!b.brett && !d.pynt.flater.side2.lik && (pyntFlatePaa(state, 'side') || pyntFlatePaa(state, 'side2'))) {
+    var ene = deler.filter(function (x) { return x.id === 'side'; })[0];
+    if (ene) {
+      var andre = Object.assign({}, ene, { id: 'side2', navn: ene.navn + ' 2', klippAntall: 1 });
+      ene.klippAntall = 1;
+      ene.navn += ' 1';
+      deler.splice(deler.indexOf(ene) + 1, 0, andre);
+    }
+  }
   /* v0.6.44: pyntesømmen tar plassen til dekorasjonsfeltet */
   if (pyntPaa(state)) deler.forEach(function (x) {
     var f = pyntFlater(state, x);
-    if (f.length) { x.pynt = f; x.dekorFelt = null; }
+    if (!f.some(function (q) { return pyntFlatePaa(state, q.flate); })) return;
+    x.pynt = f;
+    if (x.id !== 'ettStykke' || pyntFlatePaa(state, 'forside')) x.dekorFelt = null;
   });
   return deler;
 }
@@ -5387,6 +6273,7 @@ function kodeTilDesign(kode) {
     for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
     var raa = JSON.parse(new TextDecoder().decode(b));
     if (!raa || raa.v !== 1 || !raa.d || typeof raa.d !== 'object' || Array.isArray(raa.d)) return null;
+    if (raa.d.details && raa.d.details.pynt) raa.d.details.pynt = pyntOppgrader(raa.d.details.pynt);
     var d = raa.d, std = standardState(), har = function (o, k) { return !!o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k); };
     var ut = { designNavn: deleNavn(d.designNavn, 80) || std.designNavn,
       base: deleRens(d.base, std.base), details: deleRens(d.details, std.details), delerNavn: {}, delerPaa: {} };
@@ -5418,7 +6305,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     UOBD_VERSJON: UOBD_VERSJON, ENHETER: ENHETER, LAG: LAG, MALER: MALER,
     standardState: standardState, mmTilEnhet: mmTilEnhet, enhetTilMm: enhetTilMm,
-    formatMm: formatMm, valider: valider, byggDeler: byggDeler, dekorFeltPaaForside: dekorFeltPaaForside, PYNT: PYNT, pyntSting: pyntSting,
+    formatMm: formatMm, valider: valider, byggDeler: byggDeler, dekorFeltPaaForside: dekorFeltPaaForside, PYNT: PYNT, pyntSting: pyntSting, pyntBroderi: pyntBroderi, pyntBroderiFiler: pyntBroderiFiler, BRODERIFIL: BRODERIFIL,
     omkretsMatch: omkretsMatch, pakkDeler: pakkDeler, stoffEstimat: stoffEstimat,
     romSjekk: romSjekk, lagSVG: lagSVG, eksportFilnavn: eksportFilnavn,
     logoSvgGruppe: logoSvgGruppe, designTilKode: designTilKode, kodeTilDesign: kodeTilDesign, deleUtdrag: deleUtdrag
@@ -5602,7 +6489,7 @@ if (typeof module !== 'undefined' && module.exports) {
               if (pk && pk.type === undefined) { pk.type = LOMMETYPE_VALG[k][0]; pk.dybde = 30; }
             });
           }
-          if (!s.details.pynt) s.details.pynt = std.details.pynt;
+          s.details.pynt = pyntOppgrader(s.details.pynt) || std.details.pynt;
           if (!s.details.aapning) s.details.aapning = std.details.aapning;
           if (!s.details.stivhet) s.details.stivhet = std.details.stivhet;
           if (s.details.stivhet && !s.details.stivhet.soemrom) s.details.stivhet.soemrom = 'med';
@@ -5753,9 +6640,174 @@ if (typeof module !== 'undefined' && module.exports) {
     koble('fYterKlaffH', 20, function () { return state.details.lommer.yter.h; }),
     koble('fLosKlaffH', 20, function () { return state.details.lommer.los.h; }),
     koble('fDekorMargin', 5, 60),
-    koble('fPyntRute', 10, function () { var m = PYNT[state.details.pynt.monster]; return m ? m.maks : 60; }, 1), koble('fPyntAvstand', 0, 40, 1)
+    koble('fPyntRute', 10, function () { var m = PYNT[pyntNaa().felt.monster]; return m ? m.maks : 60; }, 1), koble('fPyntAvstand', 0, 40, 1), koble('fPyntRammeB', 30, 500, 5), koble('fPyntRammeH', 30, 500, 5)
   ];
-  var PYNT_VALG = ['Forside', 'Bakside', 'Side', 'Klaff', 'Lommer'];
+  /* v0.6.45: siden og feltet som vises i skjemaet for pyntesøm */
+  var pyntSted = { flate: 'forside', felt: 'a' };
+  function pyntNaa() {
+    var v = state.details.pynt.flater[pyntSted.flate];
+    return { flate: v, felt: v.felt[pyntSted.felt] };
+  }
+  function pyntMuligeFlater() {
+    var ut = {};
+    byggDelerAlle(state).forEach(function (x) { pyntFlater(state, x).forEach(function (f) { ut[f.flate] = true; }); });
+    if (ut.side) ut.side2 = true;
+    return Object.keys(PYNT_FLATENAVN).filter(function (k) { return ut[k]; });
+  }
+  function valgListe(id, liste) {
+    var ny = liste.map(function (p) { return '<option value="' + p[0] + '">' + esc(p[1]) + '</option>'; }).join(''), el = $(id);
+    if (el.dataset.liste !== ny) { el.innerHTML = ny; el.dataset.liste = ny; }
+  }
+  /* listene som aldri endrer seg */
+  function fyllPyntLister() {
+    function valg(id, tekst) { return '<option value="' + id + '">' + esc(tekst) + '</option>'; }
+    function gruppe(navn, liste) { return '<optgroup label="' + esc(navn) + '">' + liste.join('') + '</optgroup>'; }
+    $('fPynt').innerHTML = valg('ingen', 'Ingen') + PYNT_GRUPPER.map(function (g) {
+      return gruppe(g[1], Object.keys(PYNT).filter(function (k) { return PYNT[k].gr === g[0]; }).map(function (k) { return valg(k, PYNT[k].navn); }));
+    }).join('');
+    $('fPyntDeling').innerHTML = Object.keys(PYNT_DELING).map(function (k) { return valg(k, PYNT_DELING[k].navn); }).join('');
+    $('fPyntTeknikk').innerHTML = Object.keys(PYNT_TEKNIKK).map(function (k) { return valg(k, PYNT_TEKNIKK[k]); }).join('');
+    $('fPyntFil').innerHTML = Object.keys(PYNT_FILER).map(function (k) { return valg(k, PYNT_FILER[k]); }).join('');
+    $('fPyntRamme').innerHTML = PYNT_RAMMER.map(function (m) {
+      return gruppe(m[0], m[1].map(function (r) { return valg(r[0], (r[1] ? r[1] + ', ' : '') + r[2] / 10 + ' × ' + r[3] / 10 + ' cm' + (r[0] === 'janome-re36b' ? ' (MC 550E)' : '')); }));
+    }).join('').replace(/(\d)\.(\d)/g, '$1,$2') + valg('egen', 'Egne mål');
+  }
+  function fyllPynt() {
+    var n = pyntNaa(), e = state.enhet;
+    $('fPyntDeling').value = PYNT_DELING[n.flate.deling] ? n.flate.deling : 'hel';
+    $('fPyntSkille').value = String(n.flate.skille);
+    $('fPyntLinje').checked = n.flate.linje !== false;
+    $('fPyntHoyde').value = String(n.flate.hoyde);
+    $('fPyntLik').checked = !!state.details.pynt.flater.side2.lik;
+    $('fPynt').value = pyntHarMonster(n.felt) ? n.felt.monster : 'ingen';
+    $('fPyntTeknikk').value = PYNT_TEKNIKK[n.felt.teknikk] ? n.felt.teknikk : 'haand';
+    $('fPyntSting').value = String(n.felt.sting);
+    $('fPyntVinkel').value = String(n.felt.vinkel);
+    $('fPyntBsting').value = String(n.felt.bsting);
+    $('fPyntRamme').value = n.flate.ramme;
+    if (!$('fPyntRamme').value) $('fPyntRamme').value = 'egen';
+    $('fPyntFil').value = PYNT_FILER[state.details.pynt.fil] ? state.details.pynt.fil : 'dst';
+    settMm('fPyntRammeB', n.flate.rammeB, e);
+    settMm('fPyntRammeH', n.flate.rammeH, e);
+    settMm('fPyntRute', n.felt.rute, e);
+    settMm('fPyntAvstand', state.details.pynt.avstand, e);
+  }
+  function lesPynt(e) {
+    var n = pyntNaa();
+    state.details.pynt.avstand = Math.max(0, Math.min(100, feltMm('fPyntAvstand', 0, e)));
+    state.details.pynt.flater.side2.lik = $('fPyntLik').checked;
+    n.flate.deling = $('fPyntDeling').value;
+    n.flate.skille = Number($('fPyntSkille').value) || 50;
+    n.flate.linje = $('fPyntLinje').checked;
+    n.flate.hoyde = Number($('fPyntHoyde').value) || 100;
+    n.felt.monster = $('fPynt').value;
+    n.felt.teknikk = $('fPyntTeknikk').value;
+    n.felt.sting = Number($('fPyntSting').value) || 4;
+    n.felt.bsting = Number($('fPyntBsting').value) || 2.5;
+    n.flate.ramme = $('fPyntRamme').value;
+    n.flate.rammeB = Math.max(30, Math.min(1000, feltMm('fPyntRammeB', 140, e)));
+    n.flate.rammeH = Math.max(30, Math.min(1000, feltMm('fPyntRammeH', 200, e)));
+    state.details.pynt.fil = $('fPyntFil').value;
+    n.felt.vinkel = Number($('fPyntVinkel').value) || 0;
+    n.felt.rute = Math.max(10, Math.min(60, feltMm('fPyntRute', 20, e)));
+  }
+  function velgPynt(flate, felt) {
+    pyntSted = { flate: flate, felt: felt };
+    fyllPynt();
+    oppdater();
+  }
+  function synkPynt() {
+    var mulige = pyntMuligeFlater();
+    if (mulige.indexOf(pyntSted.flate) < 0) { pyntSted = { flate: 'forside', felt: 'a' }; fyllPynt(); }
+    if (PYNT_FELT.indexOf(pyntSted.felt) >= pyntDelt(pyntNaa().flate).n) { pyntSted.felt = 'a'; fyllPynt(); }
+    var n = pyntNaa(), v = n.flate, d = pyntDelt(v), F = FORKLARING, monster = pyntHarMonster(n.felt), likeSider = state.details.pynt.flater.side2.lik;
+    valgListe('fPyntFlate', mulige.map(function (k) {
+      var navn = k === 'side' ? (likeSider ? 'Sidene' : 'Den første siden') : PYNT_FLATENAVN[k];
+      return [k, navn + (pyntFlatePaa(state, k) && !(k === 'side2' && likeSider) ? ' ✓' : '')];
+    }));
+    $('fPyntFlate').value = pyntSted.flate;
+    visRad('radPyntLik', pyntSted.flate === 'side2');
+    visRad('pyntEgen', !(pyntSted.flate === 'side2' && likeSider));
+    visRad('radPyntSkille', !!d.skille);
+    visRad('radPyntLinje', d.n > 1);
+    visRad('radPyntFelt', d.n > 1);
+    /* flaten slik den er på mønsterdelen, også før den har et mønster */
+    var del = null, flate = null;
+    byggDelerAlle(state).forEach(function (x) {
+      if (del) return;
+      pyntFlater(state, x).forEach(function (f, i) {
+        var id = pyntSted.flate === 'side2' && x.id === 'side' ? 'side2' : f.flate;
+        if (id !== pyntSted.flate || del) return;
+        del = x;
+        f.flate = id;
+        flate = pyntSting(state, Object.assign({}, x, { pynt: [f] }))[0];
+      });
+    });
+    var felt = flate ? flate.felt : [];
+    valgListe('fPyntFelt', felt.map(function (q) { return [PYNT_FELT[q.nr], (q.nr + 1) + ', ' + q.navn + (pyntHarMonster(q.valg) ? ' ✓' : '')]; }));
+    $('fPyntFelt').value = pyntSted.felt;
+    var kart = '';
+    if (flate) {
+      /* broderirammene til det valgte feltet, også når de stikker utenfor delen */
+      var rammeKart = [], u = [0, 0, flate.w, flate.h];
+      felt.forEach(function (q) {
+        if (PYNT_FELT[q.nr] !== pyntSted.felt) return;
+        pyntRammeDeler(v, q).forEach(function (r) {
+          var rw = r.snudd ? r.ramme.h : r.ramme.w, rh = r.snudd ? r.ramme.w : r.ramme.h, x = r.mx - rw / 2, y = r.my - rh / 2;
+          rammeKart.push([x, y, rw, rh]);
+          u = [Math.min(u[0], x), Math.min(u[1], y), Math.max(u[2], x + rw), Math.max(u[3], y + rh)];
+        });
+      });
+      kart = '<svg viewBox="' + [u[0] - 2, u[1] - 2, u[2] - u[0] + 4, u[3] - u[1] + 4].map(fmt).join(' ') + '" role="img" aria-label="Siden med feltene"><rect width="' + flate.w.toFixed(1) + '" height="' + flate.h.toFixed(1) + '" fill="#1f3a68"/>' +
+        '<path fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" d="' + flate.uv.map(function (l) { return stiTilD(l, false); }).join('') + '"/>';
+      felt.forEach(function (q) {
+        var valgt = PYNT_FELT[q.nr] === pyntSted.felt, midt = q.navn === 'i sirkelen' || q.navn === 'i midten' && v.deling === 'ramme';
+        /* i en delt flate uten egne ruter står tallet i hjørnet, der feltet er */
+        var tx = q.x + (v.deling === 'skraa' && q.nr ? q.w - 14 : midt ? q.w / 2 : 14), ty = q.y + (v.deling === 'skraa' && q.nr ? q.h - 14 : midt ? q.h / 2 : 14);
+        if (d.n < 2) return;
+        kart += (v.deling === 'skraa' ? '' : '<rect data-felt="' + PYNT_FELT[q.nr] + '" x="' + q.x.toFixed(1) + '" y="' + q.y.toFixed(1) + '" width="' + Math.max(0, q.w).toFixed(1) + '" height="' + Math.max(0, q.h).toFixed(1) + '" fill="#fff" fill-opacity="' + (valgt && !midt && v.deling !== 'ramme' && v.deling !== 'sirkel' ? 0.15 : 0) + '"/>') +
+          '<g data-felt="' + PYNT_FELT[q.nr] + '" style="cursor:pointer"><circle cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="10" fill="' + (valgt ? '#f2c14e' : '#fff') + '"/><text x="' + tx.toFixed(1) + '" y="' + (ty + 4.5).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f3a68">' + (q.nr + 1) + '</text></g>';
+      });
+      rammeKart.forEach(function (r) {
+        kart += '<rect x="' + r[0].toFixed(1) + '" y="' + r[1].toFixed(1) + '" width="' + r[2] + '" height="' + r[3] + '" rx="6" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="7 4" pointer-events="none"/>';
+      });
+      kart += '</svg>';
+    }
+    if ($('pyntKart').innerHTML !== kart) $('pyntKart').innerHTML = kart;
+    var paa = pyntPaa(state), tett = monster && PYNT[n.felt.monster].tett, haand = n.felt.teknikk === 'haand';
+    ['Teknikk', 'Rute', 'Vinkel'].forEach(function (k) { visRad('radPynt' + k, monster); });
+    visRad('radPyntSting', monster && haand && !tett);
+    visRad('radPyntHoyde', pyntAktive(v).length > 0);
+    visRad('btnPyntAlle', pyntAktive(v).length > 0 && mulige.length > 1);
+    visRad('radPyntAvstand', paa);
+    $('pyntHoydeVerdi').textContent = v.hoyde >= 100 ? 'hele flaten' : v.hoyde + ' % nedenfra';
+    $('pyntStingVerdi').textContent = fmtMaal(n.felt.sting) + ' mm';
+    $('pyntBstingVerdi').textContent = fmtMaal(n.felt.bsting) + ' mm';
+    $('pyntVinkelVerdi').textContent = n.felt.vinkel + '°';
+    var traad = pyntTraad(state, byggDeler(state)), denne = felt[PYNT_FELT.indexOf(pyntSted.felt)];
+    forklar('hintPynt', (monster ? PYNT[n.felt.monster].om : F.pyntIngen) + (traad ? ' Til alt som sys for hånd på vesken, trenger du omtrent ' + traad + ' m tråd.' : ''));
+    visRad('hintPyntTeknikk', monster);
+    if (monster) forklar('hintPyntTeknikk', F.pyntTeknikk[n.felt.teknikk]);
+    var maskin = monster && n.felt.teknikk === 'broderi', rammer = maskin && denne ? pyntRammeDeler(v, denne) : [], filer = pyntBroderi(state);
+    visRad('radPyntBsting', maskin);
+    visRad('radPyntRamme', maskin);
+    visRad('radPyntRammeB', n.flate.ramme === 'egen');
+    visRad('radPyntRammeH', n.flate.ramme === 'egen');
+    if (maskin) {
+      var sumSting = 0, sumKlipp = 0;
+      rammer.forEach(function (x) { sumSting += x.sting; sumKlipp += x.klipp; });
+      forklar('hintPyntRamme', !rammer.length ? 'Feltet er for lite til mønsteret.' : 'Rammen er stiplet på tegningen. ' +
+        (rammer.length > 1 ? 'Feltet er større enn rammen og er delt i ' + rammer.length + ' rammer.' : 'Hele feltet får plass i rammen.') + (rammer[0].snudd ? ' Stoffet ligger på tvers i rammen.' : '') +
+        ' ' + sumSting + ' sting og ' + sumKlipp + ' trådklipp.' + (sumKlipp > 150 ? ' Mønstre med lange linjer gir færre klipp.' : ''));
+    }
+    visRad('radPyntFil', filer.length > 0);
+    forklar('hintPyntFil', F.pyntFil);
+  }
+  function lastNedBroderi() {
+    lesSkjema();
+    var filer = pyntBroderiFiler(state);
+    if (filer.length) lastNedFil(lagZip(filer), 'application/zip', eksportFilnavn(state).replace(/\.svg$/, '') + '-broderi.zip');
+  }
   function lagMaalSlidere() {
     MAAL_SLIDERE.forEach(function (m) {
       /* v0.6.41: en nedlastet kopi av appen har slideren fra før, og skal ikke få to */
@@ -5885,13 +6937,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('fDekorOn').checked = state.details.dekor.paa;
     settMm('fDekorMargin', state.details.dekor.margin, e);
     $('fDekorBak').checked = !!state.details.dekor.paaBak;
-    var pynt = state.details.pynt;
-    $('fPynt').value = PYNT[pynt.monster] ? pynt.monster : 'ingen';
-    PYNT_VALG.forEach(function (k) { $('fPynt' + k).checked = !!pynt[k.toLowerCase()]; });
-    settMm('fPyntRute', pynt.rute, e);
-    settMm('fPyntAvstand', pynt.avstand, e);
-    $('fPyntHoyde').value = String(pynt.hoyde);
-    $('fPyntSting').value = String(pynt.sting);
+    fyllPynt();
     $('fKileSammenhengende').checked = !!state.base.kileSammenhengende;
     $('fForOn').checked = !!(state.details.for && state.details.for.paa);
     $('fForSammen').checked = !!(state.details.for && state.details.for.sammen);
@@ -6137,13 +7183,7 @@ if (typeof module !== 'undefined' && module.exports) {
     state.details.dekor.paa = $('fDekorOn').checked;
     state.details.dekor.margin = Math.max(5, Math.round(feltMm('fDekorMargin', 15, e)));
     state.details.dekor.paaBak = $('fDekorBak').checked;
-    var pynt = state.details.pynt;
-    pynt.monster = $('fPynt').value;
-    PYNT_VALG.forEach(function (k) { pynt[k.toLowerCase()] = $('fPynt' + k).checked; });
-    pynt.rute = Math.max(10, Math.min(60, feltMm('fPyntRute', 20, e)));
-    pynt.avstand = Math.max(0, Math.min(100, feltMm('fPyntAvstand', 0, e)));
-    pynt.hoyde = Number($('fPyntHoyde').value) || 100;
-    pynt.sting = Number($('fPyntSting').value) || 4;
+    lesPynt(e);
     if (!state.base.avrundet) state.base.avrundet = { paa: false, radius: 30 };
     lesRunding();
     lesAapning();
@@ -6290,18 +7330,13 @@ if (typeof module !== 'undefined' && module.exports) {
   /* v0.6.33: forklaringene følger valget. Det står bare én forklaring
      hvert sted, og den handler om det som er valgt akkurat nå. */
   var FORKLARING = {
-    pynt: {
-      ingen: 'Pynt vesken med sashiko, japansk broderi med forsting, eller en enkel stikning. Mønsteret tegnes på mønsterdelene.',
-      asanoha: 'Hampblad: stjerner av seks blader. Hamp vokser fort og rett, og mønsteret er et ønske om god vekst.',
-      shippo: 'Sju skatter: sirkler som overlapper hverandre. Sy de lange, bølgende linjene, ikke én sirkel om gangen.',
-      seigaiha: 'Havbølger: buer i lag på lag. Sy én bue om gangen.',
-      kikko: 'Skilpaddeskjold: doble sekskanter, et symbol for langt liv.',
-      kaki: 'Persimmonblomst: korte sting på tvers og langs danner blomster. Sy alle radene på tvers først, og så alle på langs.',
-      rader: 'Rette rader med forsting. Enklest å sy, og en fin start.',
-      ruter: 'Skrå linjer som krysser hverandre. Passer godt når delen også har vattering.',
-      sikksakk: 'Rader med spisser. La et sting slutte i hver spiss, så blir den skarp.',
-      bolger: 'Myke bølger. Ta få sting på nålen om gangen, så blir buen jevn.'
+    pyntTeknikk: {
+      haand: 'Sys med forsting. Hvert sting er tegnet på mønsterdelen.',
+      maskin: 'Sys med rett søm på vanlig symaskin. Linjene er tegnet hele. Mønstre med lange linjer er enklest.',
+      broderi: 'Sys i ramme på broderimaskin. Hver linje sys fram og tilbake, så maskinen hopper lite.'
     },
+    pyntFil: 'DST passer til de fleste maskiner, også Janome MC 550E. Velg maskinens egen filtype hvis du heller vil det. ZIP-filen har én fil til hver ramme, og de samme linjene som SVG, som kan endres i Inkscape med Ink/Stitch.',
+    pyntIngen: 'Pynt vesken med sashiko, japansk broderi med forsting, eller en enkel stikning. Mønsteret tegnes på mønsterdelene.',
     konstruksjon: {
       flat: 'Forside og bakside sys rett sammen, uten bunn og sider. Enklest å sy, som et handlenett.',
       boxed: 'De to nederste hjørnene sys på tvers, så vesken får bunn og dybde uten ekstra deler.',
@@ -6532,14 +7567,8 @@ if (typeof module !== 'undefined' && module.exports) {
     visRad('radDekorMargin', dekor);
     visRad('radDekorPaaLommer', dekor && (paa.los || (paa.yter && lommeListe(state, 'yter').some(function (l) { return l.type === 'flat' || l.type === 'belg'; }))));
     /* Sashiko og pyntesøm */
-    var pynt = pyntPaa(state), glattLomme = function (l) { return l.type === 'flat' || l.type === 'belg'; };
     visRad('rutePynt', !b.brett);
-    var pyntMulig = { Forside: true, Bakside: true, Side: kile, Klaff: klaff, Lommer: paa.los || (paa.yter && lommeListe(state, 'yter').some(glattLomme)) };
-    PYNT_VALG.forEach(function (k) { visRad('radPynt' + k, pynt && pyntMulig[k]); });
-    ['Rute', 'Hoyde', 'Avstand'].forEach(function (k) { visRad('radPynt' + k, pynt); });
-    visRad('radPyntSting', pynt && !PYNT[d.pynt.monster].tett);
-    $('pyntHoydeVerdi').textContent = d.pynt.hoyde >= 100 ? 'hele flaten' : d.pynt.hoyde + ' % nedenfra';
-    $('pyntStingVerdi').textContent = formatMm(d.pynt.sting, state.enhet);
+    if (!b.brett) synkPynt();
 
     var stiv = { Forside: !ett, Bakside: !ett, Klaff: klaff && !ett, Hank: hank, Yter: paa.yter && lommeListe(state, 'yter').some(lommeAapning), Los: paa.los, Inner: paa.inner && lommeListe(state, 'inner').some(lommeAapning) };
     var stivMulig = false, stivValgt = false;
@@ -6589,10 +7618,6 @@ if (typeof module !== 'undefined' && module.exports) {
     else forklar('hintSideoem', (lmS2.sidesoem.type === 'rund' ? 'Rund bunn samler mindre smuss og er lett å vende. ' : '') + 'To lommeposer sys inn i sidesømmene, så for- og baksiden forblir fri.' + (b.kileSammenhengende ? '' : ' Merket på sidepanelet viser hvor åpningen skal sitte.'));
     forklar('hintLos', F.los[lmS2.los.festing] + ' ' + LT[lommeType('los', lmS2.los) === 'belg' ? 'losBelg' : lommeType('los', lmS2.los)]);
     forklar('hintFoer', !d.for.paa ? (ett ? 'Det ene av de to like stykkene klippes i fôrstoff.' : 'Delene til selve vesken klippes én gang til i fôrstoff.') + ' Med fôr kan vesken også få innerlomme og telefonlomme.' : (forSammen ? 'Fôret har samme form som ytterstoffet. Arket viser én mønsterdel, og du bruker den én gang til hvert stoff. Innvendige lommer merkes bare på fôret.' : 'Fôret får egne mønsterdeler på arket. Innvendige lommer merkes på fôret.'));
-    var pyntDeler = pynt ? byggDeler(state) : [], pyntM = pyntTraad(state, pyntDeler);
-    forklar('hintPynt', (pynt ? F.pynt[d.pynt.monster] : F.pynt.ingen) + (!pynt ? '' : pyntM
-      ? ' Hvert sting er tegnet på mønsterdelen. Sy mønsteret før vesken sys sammen. Du trenger omtrent ' + pyntM + ' m tråd.'
-      : ' Kryss av hvor mønsteret skal være.'));
     forklar('hintStivhet', stivValgt ? F.stivhet[d.stivhet.type === 'vattering' ? 'vattering' : 'stabilisator'][d.stivhet.soemrom === 'uten' ? 'uten' : 'med'] + (stivSammen ? (d.stivhet.soemrom === 'uten' ? ' Klipp stoffet først. Klipp så papiret ned til sømlinjen, og bruk det til stivheten.' : ' Bruk papiret én gang til hvert materiale.') : '') : 'Kryss av delene som skal være stive eller vatterte. Appen lager egne klippebiter til dem.');
 
     function klaffVerdiTekst(id, verdi, autoTekst) {
@@ -6693,7 +7718,7 @@ if (typeof module !== 'undefined' && module.exports) {
     'Forside': ['base', null], 'Bakside': ['base', null],
     'Forside-halv': ['base', null], 'Bakside-halv': ['base', null],
     'bunn': ['base', null], 'bunn-halv': ['base', null],
-    'bunnside': ['base', null], 'side': ['base', null]
+    'bunnside': ['base', null], 'side': ['base', null], 'side2': ['base', null]
   };
   var sistVerktoyDel = null, sistVerktoyEl = null;
   function synkVerktoyForValgtDel() {
@@ -7186,7 +8211,7 @@ if (typeof module !== 'undefined' && module.exports) {
       { tittel: 'Veske i ett stykke', stoff: sv.forside, matcher: function (x) { return x.id === 'ettStykke'; } },
       { tittel: 'Forside', stoff: sv.forside, matcher: function (x) { return x.id.indexOf('Forside') === 0 && !/-for$/.test(x.id) && !/-stiv$/.test(x.id); } },
       { tittel: 'Bakside og klaff', stoff: sv.bakside, matcher: function (x) { return (x.id.indexOf('Bakside') === 0 && !/-for$/.test(x.id) && !/-stiv$/.test(x.id)) || x.id === 'klaff'; } },
-      { tittel: 'Bunn, sidepanel og toppstykke', stoff: sv.bunn, matcher: function (x) { return /^(bunn|bunn-halv|bunnside|side|toppstykke)$/.test(x.id); } },
+      { tittel: 'Bunn, sidepanel og toppstykke', stoff: sv.bunn, matcher: function (x) { return /^(bunn|bunn-halv|bunnside|side|side2|toppstykke)$/.test(x.id); } },
       { tittel: 'Belegg til åpningen', stoff: sv.forside, matcher: function (x) { return /^belegg/.test(x.id); } },
       { tittel: 'Hank', stoff: sv.hank, matcher: function (x) { return x.id.indexOf('hank') === 0 && !/-stiv$/.test(x.id); } },
       { tittel: 'Lommer', stoff: sv.lommer, matcher: function (x) { return /lomme|klaff|nokkel/i.test(x.id) && x.id !== 'klaff' && !/-for$/.test(x.id) && !/-stiv$/.test(x.id); } }
@@ -7460,6 +8485,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('logoBunn').innerHTML = '<img src="' + LOGO_DATAURI + '" alt="Urtica design" style="height:18px;width:auto;display:block">';
     byggOmInnhold();
 
+    fyllPyntLister();
     state = lastState();
     lagMaalSlidere();
     fyllSkjema();
@@ -7525,10 +8551,26 @@ if (typeof module !== 'undefined' && module.exports) {
       }
       kort.addEventListener('toggle', function () { if (kort.open) aapneLommekort(p[0]); });
     });
+    $('fPyntFlate').addEventListener('change', function () { velgPynt(this.value, 'a'); });
+    $('fPyntFelt').addEventListener('change', function () { velgPynt(pyntSted.flate, this.value); });
+    $('pyntKart').addEventListener('click', function (ev) {
+      var el = ev.target.closest('[data-felt]');
+      if (el) velgPynt(pyntSted.flate, el.getAttribute('data-felt'));
+    });
+    $('btnPyntAlle').addEventListener('click', function () {
+      lesSkjema();
+      var fra = JSON.stringify(Object.assign({}, pyntNaa().flate, { lik: undefined }));
+      pyntMuligeFlater().forEach(function (k) {
+        if (k !== pyntSted.flate) Object.assign(state.details.pynt.flater[k], JSON.parse(fra), k === 'side2' ? { lik: true } : {});
+      });
+      if (pyntSted.flate === 'side2') state.details.pynt.flater.side2.lik = true;
+      velgPynt(pyntSted.flate, pyntSted.felt);
+    });
+    $('btnBroderi').addEventListener('click', lastNedBroderi);
     var feltIds = ['fAapning', 'fAapningMonn', 'fInnerType', 'fYterType', 'fTelefonType', 'fNokkelType', 'fFlaskeType', 'fSideoemType', 'fLosType', 'fInnerDybde', 'fYterDybde', 'fFlaskeDybde', 'fLosDybde', 'fBredde', 'fHoyde', 'fDybde', 'fKonstruksjon', 'fStoff', 'fHjorne', 'fHjorneStorrelse', 'fSoemrom', 'fSoemtype',
       'fBrett', 'fHankOn', 'fHankLengde', 'fHankBredde', 'fHankTeknikk', 'fHankKurve', 'fDekorOn', 'fDekorMargin',
       'fAvrunding', 'fKileSammenhengende', 'fForOn', 'fForSammen', 'fStivSammen', 'fDekorBak', 'fDekorPaaLommer',
-      'fPynt', 'fPyntForside', 'fPyntBakside', 'fPyntSide', 'fPyntKlaff', 'fPyntLommer', 'fPyntRute', 'fPyntHoyde', 'fPyntSting', 'fPyntAvstand',
+      'fPynt', 'fPyntDeling', 'fPyntSkille', 'fPyntLinje', 'fPyntLik', 'fPyntTeknikk', 'fPyntVinkel', 'fPyntRute', 'fPyntHoyde', 'fPyntSting', 'fPyntAvstand', 'fPyntBsting', 'fPyntRamme', 'fPyntRammeB', 'fPyntRammeH', 'fPyntFil',
       'fStivhetType', 'fStivhetSoem', 'fStivForside', 'fStivBakside', 'fStivKlaff', 'fStivHank', 'fStivYter', 'fStivLos', 'fStivInner',
       'fStoffForside', 'fStoffBakside', 'fStoffBunn', 'fStoffHank', 'fStoffLommer',
       'fHankType', 'fInnerOn', 'fInnerB', 'fInnerH', 'fInnerLukking', 'fInnerSkyv',
@@ -7877,8 +8919,13 @@ if (typeof module !== 'undefined' && module.exports) {
           if (o.f.sting && nz * o.f.vei > 0) {
             g.beginPath();
             o.f.sting.forEach(function (l) {
-              var s1 = px(snu(l[0])), s2 = px(snu(l[1]));
-              g.moveTo(s1[0], s1[1]); g.lineTo(s2[0], s2[1]);
+              var penn = false; /* punkter utenfor flaten er tomme */
+              l.forEach(function (p) {
+                if (!p) { penn = false; return; }
+                var q = px(snu(p));
+                if (penn) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]);
+                penn = true;
+              });
             });
             g.lineCap = 'round'; g.lineWidth = Math.max(0.8, 1.1 * skala); g.strokeStyle = '#1f3a68'; g.stroke();
           }
@@ -8532,9 +9579,9 @@ function byggTegningEtt(state, deler, opts, rader) {
       lagLinjer['layer-seam'].push({ p: l.map(function (pt) { return [pt[0] + ox, pt[1] + oy]; }), lukket: false });
     });
 
-    /* v0.6.44: sashiko og pyntesøm, ett linjestykke per sting */
+    /* v0.6.44: sashiko og pyntesøm. Kryssene viser midten av broderirammen. */
     pyntSting(state, d).forEach(function (pf) {
-      pf.sting.forEach(function (l) {
+      pf.sting.concat(pf.kryss).forEach(function (l) {
         lagLinjer['layer-sashiko'].push({ p: l.map(function (pt) { return [pt[0] + ox, pt[1] + oy]; }), lukket: false });
       });
     });
@@ -8913,7 +9960,7 @@ function lagZip(filer) {
   var tid = naa.getHours() << 11 | naa.getMinutes() << 5 | naa.getSeconds() >> 1;
   var dato = (naa.getFullYear() - 1980) << 9 | (naa.getMonth() + 1) << 5 | naa.getDate();
   filer.forEach(function (f) {
-    var navn = koder.encode(f.navn), data = koder.encode(f.innhold), crc = 0xFFFFFFFF;
+    var navn = koder.encode(f.navn), data = typeof f.innhold === 'string' ? koder.encode(f.innhold) : f.innhold, crc = 0xFFFFFFFF;
     for (var i = 0; i < data.length; i++) crc = tabell[(crc ^ data[i]) & 255] ^ (crc >>> 8);
     crc = (crc ^ 0xFFFFFFFF) >>> 0;
     var felles = [[20, 2], [0, 2], [0, 2], [tid, 2], [dato, 2], [crc, 4], [data.length, 4], [data.length, 4], [navn.length, 2], [0, 2]];

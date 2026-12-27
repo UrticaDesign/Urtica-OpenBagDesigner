@@ -2,6 +2,18 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.45 (desember 2026)
+
+- 33 nye mønstre til sashiko og pyntesøm, 42 i alt: flere sashikomønstre (blant annet kagome, yabane, higaki, uroko og fundō), hitomezashi (tett sashiko), og linjer og kviltemønstre som doble rader, skotskrutet, spiral, ringer, vifte og solstråler.
+- Hver side av vesken har sitt eget design: forsiden, baksiden, hver av de to sidene, klaffen og lommene.
+- Hver side kan deles i opptil seks felt: over hverandre, ved siden av hverandre, i ruter, på skrå, som ramme eller med en sirkel. Du ser feltene på et lite kart og trykker på det du vil endre.
+- Hvert felt har sitt eget mønster, størrelse og vinkel, og sys for hånd, på symaskin eller på broderimaskin. Til håndsøm tegnes hvert sting, til maskin tegnes hele linjer.
+- Broderifiler til felt som sys på broderimaskin. DST er standard. Du kan også velge JEF (Janome og Elna), PES (Brother og Baby Lock), EXP (Bernina og Melco), VP3 (Husqvarna Viking og Pfaff), XXX (Singer) eller alle på én gang.
+- Velg broderiramme til hver side av vesken: rammer fra Janome, Brother, Baby Lock, Bernina, Husqvarna Viking, Pfaff og Singer, eller egne mål. Standard er RE36b (20 × 36 cm) til Janome MC 550E. Er feltet større enn rammen, deles det på flere rammer, og midten av hver ramme er merket på mønsterdelen.
+- De samme linjene følger med som SVG i ekte størrelse, så de kan endres i Inkscape med Ink/Stitch.
+- Design fra v0.6.44 åpnes som før.
+- Broderifilene er kontrollert ved å lese dem tilbake med et annet program, men er ikke prøvd på en broderimaskin. Prøv på en stoffrest først.
+
 ## v0.6.44 (desember 2026)
 
 - Nytt under «Detaljer»: sashiko og pyntesøm. Velg mellom fem sashikomønstre (asanoha, shippō, seigaiha, kikkō og kaki no hana) og fire enkle (rette rader, ruter på skrå, sikksakk og bølger).
