@@ -32,4 +32,11 @@ Urtica Design (prosjekteieren) godkjenner alle endringer før de tas inn. Pull r
 
 ## Oversettelser
 
-Appen er skrevet på norsk. Vil du bidra med en oversettelse, opprett først en sak slik vi kan avklare hvordan flere språk bør løses i én enkelt fil.
+Appen finnes på norsk, dansk, svensk, tysk og engelsk. Norsk er utgangspunktet.
+
+- Alle oversettelsene ligger i ordlisten `ORD` i `index.html`: `"norsk tekst": ["dansk", "svensk", "tysk", "engelsk"]`. Vil du rette en oversettelse, endrer du teksten der.
+- Ny tekst i koden skrives på norsk inne i `tt('…')`. Verdier settes inn med `{}`: `tt('Last ned ark {}', merke)`. Legg så teksten til i `ORD`. Teksten som står fast i HTML-delen, trenger bare å stå i `ORD`.
+- Oversettelsen må ha like mange `{}` som den norske teksten. Må rekkefølgen være en annen, bruker du `{1}` og `{2}`.
+- Mangler en oversettelse, vises den norske teksten.
+
+Rettelser fra folk som syr og har språket som morsmål, er særlig velkomne. Opprett gjerne en sak hvis du ikke vil endre koden selv.
