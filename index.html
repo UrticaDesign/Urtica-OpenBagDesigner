@@ -9,7 +9,8 @@
   Urtica OpenBagDesigner v0.6.42
   ------------------------------------------------------------
   Nytt i v0.6.42: arkene legges i flere rader når det ikke koster
-  flere ark, så tegningen fyller vinduet.
+  flere ark, så tegningen fyller vinduet. Projektorfil med lyse linjer
+  på svart og ruter på 5 × 5 cm, og syveiledning som siste side i PDF-en.
   ------------------------------------------------------------
   Nytt i v0.6.41: mal for japansk rispose (komebukuro), snor gjennom
   stoffløkker, og en grense på 2 meter for mål som skrives inn.
@@ -1610,6 +1611,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
       <div class="gruppe">
         <h3 class="gruppe-tittel">Ark og kontrollrute</h3>
         <div class="sjeks" id="radOversiktskart"><input type="checkbox" id="cOversiktskart" checked><label for="cOversiktskart">Oversiktskart som side 1 (anbefalt)</label></div>
+        <div class="sjeks"><input type="checkbox" id="cSyveiledning" checked><label for="cSyveiledning">Syveiledning som siste side i PDF-en</label></div>
         <div class="sjeks" id="radKalibrering"><input type="checkbox" id="cKalibrering" checked><label for="cKalibrering">Kalibreringsside med 50 × 50 mm-kontrollrute til slutt (anbefalt)</label></div>
         <div class="sjeks"><input type="checkbox" id="cKontrollrute" checked><label for="cKontrollrute">Kontrollrute på symønsterarket</label></div>
         <div class="felt" id="radKontrollDel">
@@ -2014,6 +2016,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
     <h3>Trinn 3: Utskrift og eksport</h3>
     <ul>
       <li>Vanlig skriver: PDF-en fordeles (flislegges) over flere A4- eller A3-ark som limes sammen til ett stort ark.</li>
+      <li>Projektor: hele mønsteret på én side. Still inn projektoren til rutene er 5 × 5 cm på bordet.</li>
       <li>Penplotter eller skjæremaskin (Cricut, ScanNCut m.m.): velg maskinen din og last ned SVG eller DXF.</li>
     </ul>
     <h3>Forhåndsvisningen</h3>
@@ -2168,7 +2171,7 @@ function standardState() {
       lagStil: {},
       /* v0.6.21: trinn-boksene starter lukket */
       trinnAapn: { base: false, detaljer: false, eksport: false },
-      oversiktskart: true, kalibrering: true, kontrollrute: true,
+      oversiktskart: true, kalibrering: true, syveiledning: true, kontrollrute: true,
       /* v0.6.34: del = '' er automatisk plass; x og y er prosent av delen */
       kontroll: { del: '', x: 50, y: 50 },
       /* saks: 'en' = bare på delens lengste klippekant (standard),
@@ -2275,6 +2278,76 @@ function lokkePlasser(state) {
 }
 /* Hver snor går hele veien rundt, og får 30 cm til knute og tak */
 function lokkeSnor(state) { return Math.ceil((lokkePlasser(state).rundt + 300) / 50) * 50; }
+
+/* v0.6.42: syveiledning som egen side i PDF-en. Stegene følger valgene
+   i designet. Rekkefølgen er den vanlige for vesker: lommer og fester
+   mens delene ligger flatt, så kroppen, fôret og til slutt åpningen. */
+function syveiledning(state) {
+  var b = state.base, d = state.details, deler = byggDeler(state), enhet = state.enhet || 'cm';
+  var har = function (id) { return deler.some(function (x) { return x.id === id || x.id.replace(/-\d$/, '') === id; }); };
+  var lk = d.lukning || {}, lt = LUKKE_VALG.indexOf(lk.type) >= 0 ? lk.type : 'aapen';
+  var forPaa = !!(d.for && d.for.paa), klaff = !!lk.klaff && har('klaff'), ett = ettStykkePaa(state);
+  var aapn = aapning(state), topp = toppstykkePaa(state), zipTopp = lt === 'glidelaas' && !topp;
+  var steg = [];
+  steg.push('Klipp alle delene. Antallet står på hver del. Overfør merkene for lommer, hank og lukning til stoffet.');
+  var stiv = d.stivhet && d.stivhet.deler && Object.keys(d.stivhet.deler).some(function (k) { return d.stivhet.deler[k]; }) && deler.some(function (x) { return /-stiv$/.test(x.id); });
+  if (stiv) steg.push('Fest ' + (d.stivhet.type === 'vattering' ? 'vatteringen' : 'stabilisatoren') + ' på vrangen av delene den hører til, før du syr noe annet.');
+  var ute = ['yterlomme', 'flaskelomme'].some(har), inne = ['innerlomme', 'telefonlomme', 'nokkelstropp'].some(har);
+  if (ute) steg.push('Lag de påsatte lommene ferdige, og sy dem på der merkene viser, mens delene ligger flatt.');
+  if (inne) steg.push('Sy ' + (har('nokkelstropp') ? (['innerlomme', 'telefonlomme'].some(har) ? 'innerlommene og nøkkelstroppen' : 'nøkkelstroppen') : 'innerlommene') + ' på ' + (forPaa ? 'fôret' : 'innsiden') + (ute ? ' på samme måte, ved merkene.' : ', ved merkene, mens delene ligger flatt.'));
+  if (har('sidelomme')) steg.push('Legg sidelommene på sidepanelene og sy dem fast nederst. Sidene sys med i sidesømmene.');
+  if (har('sidesomslomme')) steg.push('Sy lommeposene til sidesømslommen på sømrommet der merkene viser. Når du syr sidesømmen, syr du rundt lommeposen i stedet for tvers over åpningen.');
+  if (har('loslomme')) steg.push('Sy den løse lommen for seg, og fest den slik du valgte i appen.');
+  if (lt === 'trykknapp' || lt === 'velcro' || lt === 'knapp') steg.push('Fest ' + { trykknapp: 'trykknappen', velcro: 'velcrobåndet', knapp: 'knappen og løkken' }[lt] + ' ved merkene, før vesken sys sammen.');
+  if (d.hank && d.hank.paa && har('hank')) {
+    var tek = stroppKurve(state) ? 'Sy de buede stroppbitene sammen to og to, rett mot rett, og vend dem.' : ({
+      enkel: 'Brett hver stripe på midten på langs, og sy langs den åpne kanten.',
+      dobbel: 'Brett langkantene inn mot midten, brett stripen på midten, og sy langs begge kanter.',
+      ror: 'Brett stripen rett mot rett, sy langs den åpne kanten, og vend den.',
+      innbrett: 'Brett sømrommet inn på begge langkanter, og sy stripen flatt fra retten.'
+    }[d.hank.teknikk] || 'Brett hver stripe på midten på langs, og sy langs den åpne kanten.');
+    steg.push((ryggsekkPaa(state) ? 'Stropper: ' : 'Hank: ') + tek);
+    if (ryggsekkPaa(state)) steg.push('Fest bærehanken og skulderstroppene øverst på baksiden, og de nedre stroppene nederst, ved merkene.');
+  }
+  if (klaff && !ett) steg.push(har('klaff-for')
+    ? 'Sy klaffen og fôret til klaffen rett mot rett langs sidene og nederkanten. Klipp hakk i buer og hjørner, vend og press.'
+    : 'Brett sømrommet på sidene og nederkanten av klaffen inn to ganger, og sy.');
+  if (topp) steg.push('Sy glidelåsen mellom de to toppstykkene.');
+  if (zipTopp) steg.push('Sy glidelåsen til toppkanten av forsiden og baksiden før du syr sidene.' + (forPaa ? ' Legg glidelåsen mellom ytterstoffet og fôret.' : '') + ' La glidelåsen stå halvveis åpen, så du kan vende vesken.');
+  if (ett) steg.push('Vesken klippes i ett stykke. Brett ved brettelinjene, rett mot rett, og sy sidene.');
+  else if (b.konstruksjon === 'kile') steg.push((b.kileSammenhengende ? '' : 'Sy sidepanelene til hver sin ende av bunnen, så du får én lang remse. ') +
+    'Sy remsen til forsiden: ned den ene siden, langs bunnen og opp den andre. Klipp et lite hakk i sømrommet på remsen ved hvert hjørne. Sy baksiden til på samme måte.');
+  else {
+    steg.push('Legg forsiden og baksiden rett mot rett, og sy sidene og bunnen.');
+    if (b.konstruksjon === 'boxed') steg.push((b.hjornemerking || 'strek') === 'strek'
+      ? 'Hjørner: brett hvert nederste hjørne så sidesømmen ligger oppå bunnsømmen, og sy tvers over langs streken.'
+      : 'Hjørner: legg kantene i hvert utklipp sammen, med sidesømmen oppå bunnsømmen, og sy tvers over.');
+  }
+  if (forPaa && !ett && !(d.for.sammen)) steg.push('Sy fôret på samme måte' + (aapn.type === 'soem' && !zipTopp ? ', men la 10 til 12 cm stå åpent i bunnsømmen til å vende gjennom.' : '.'));
+  if (lt === 'lokker') steg.push('Stoffløkker: brett hver stripe to ganger på langs og sy langs kanten. Brett den på midten, og fest den ved merkene med de rå endene mot kanten av åpningen.');
+  var mellom = [d.hank && d.hank.paa && har('hank') && !ryggsekkPaa(state) ? 'hankene' : '', lt === 'lokker' ? 'løkkene' : '', klaff && !ett ? 'klaffen' : ''].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' og $1');
+  if ((zipTopp || ett) && mellom) steg.push('Fest ' + mellom + ' ved merkene.');
+  if (topp) steg.push('Sy toppstykket til åpningen hele veien rundt' + (mellom ? ', med ' + mellom + ' festet ved merkene' : '') + '.');
+  else if (!zipTopp && !ett) {
+    if (aapn.type === 'soem' && forPaa) steg.push('Sett vesken, med retten ut, ned i fôret, som har vrangen ut.' + (mellom ? ' Legg ' + mellom + ' mellom lagene ved merkene, med endene mot kanten.' : '') +
+      ' Sy rundt hele åpningen. Vend vesken gjennom åpningen i fôret, sy åpningen igjen, og dytt fôret ned i vesken. Press, og sy en stikning rundt kanten.');
+    else if (aapn.type === 'belegg') steg.push('Sy belegget til åpningen, rett mot rett' + (mellom ? ', med ' + mellom + ' mellom lagene ved merkene' : '') + '. Brett belegget inn i vesken, press, og sy en stikning rundt kanten.');
+    else if (aapn.type === 'baand') steg.push((forPaa ? 'Sett fôret ned i vesken, vrange mot vrange. ' : '') + 'Kant åpningen med båndet' + (mellom ? ', og fest ' + mellom + ' ved merkene' : '') + '.');
+    else steg.push((forPaa ? 'Sett fôret ned i vesken, vrange mot vrange. Brett ytterstoffet over fôret ved brettelinjen, brett den rå kanten 1 cm inn, og sy fast.'
+      : 'Brett kanten øverst inn ved brettelinjen (' + formatMm(aapn.monn, enhet) + '), brett den rå kanten 1 cm inn, press og sy.') + (mellom ? ' Fest ' + mellom + ' ved merkene.' : ''));
+  }
+  if (d.hank && d.hank.paa && har('hank') && !ryggsekkPaa(state)) steg.push('Sy over hankefestene med en firkant med kryss inni, så tåler de mer vekt.');
+  if (lt === 'snor' && !klaff) steg.push('Sy kanalen til snoren slik merket viser, og trekk snoren gjennom.');
+  if (lt === 'lokker') steg.push('Trekk én snor gjennom alle løkkene fra hver side, og knyt endene. Du trenger to snorer på ' + formatMm(lokkeSnor(state), enhet) + '.');
+  return {
+    tittel: 'Slik syr du: ' + (state.designNavn || 'vesken'),
+    maal: 'Ferdig mål: bredde ' + formatMm(b.bredde, enhet) + ', høyde ' + formatMm(b.hoyde, enhet) + (b.konstruksjon === 'flat' ? '' : ', dybde ' + formatMm(b.dybde, enhet)) +
+      '. Sømrom: ' + formatMm(b.soemrom, enhet) + ' (' + (SOEMTYPE_NAVN[b.soemtype] || SOEMTYPE_NAVN.vanlig).toLowerCase() + '). Sømrommet er med i mønsteret.',
+    deler: deler.map(function (x) { return x.navn + ': ' + (x.klippTekst ? x.klippTekst.charAt(0).toLowerCase() + x.klippTekst.slice(1) : 'klipp ' + x.klippAntall + 'x') + ', ' + formatMm(Math.round(x.b.w), enhet) + ' × ' + formatMm(Math.round(x.b.h), enhet); }),
+    steg: steg,
+    slutt: 'Veiledningen er laget automatisk ut fra valgene dine, og er ikke prøvesydd. Sy gjerne en prøve i rimelig stoff først.'
+  };
+}
 
 /* Malene (MALER) brukes direkte fra UI: MALER[navn].base / .details flettes inn i state. */
 
@@ -5402,6 +5475,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('cMaalSjekk').checked = state.ui.maalSjekk !== false;
     $('cOversiktskart').checked = state.ui.oversiktskart !== false;
     $('cKalibrering').checked = state.ui.kalibrering !== false;
+    $('cSyveiledning').checked = state.ui.syveiledning !== false;
     $('cKontrollrute').checked = state.ui.kontrollrute !== false;
     $('cGridEksport').checked = state.ui.gridEksport;
     $('cVisLagOversikt').checked = state.ui.visLagOversikt !== false;
@@ -5647,6 +5721,7 @@ if (typeof module !== 'undefined' && module.exports) {
     state.ui.maalSjekk = $('cMaalSjekk').checked;
     state.ui.oversiktskart = $('cOversiktskart').checked;
     state.ui.kalibrering = $('cKalibrering').checked;
+    state.ui.syveiledning = $('cSyveiledning').checked;
     state.ui.kontrollrute = $('cKontrollrute').checked;
     state.ui.gridEksport = $('cGridEksport').checked;
     state.ui.visLagOversikt = $('cVisLagOversikt').checked;
@@ -6697,6 +6772,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var advarsler = valider(state);
     var pdf = genererPDF(lagTegning(byggDeler(state), state.ui.gridEksport, format), {
       projektor: projektor ? { mork: state.ui.projFarge === 'mork', strek: state.ui.projStrek || 1, ruter: state.ui.projRuter !== false } : null,
+      sy: state.ui.syveiledning !== false && !projektor ? syveiledning(state) : null,
       flislagt: !!format,
       format: format,
       oversiktskart: state.ui.oversiktskart !== false,
@@ -6964,7 +7040,7 @@ if (typeof module !== 'undefined' && module.exports) {
       });
     });
     $('cDashSegmenter').addEventListener('change', oppdater);
-    ['cOversiktskart', 'cKalibrering', 'cKontrollrute'].forEach(function (id) {
+    ['cOversiktskart', 'cKalibrering', 'cSyveiledning', 'cKontrollrute'].forEach(function (id) {
       $(id).addEventListener('change', oppdater);
     });
     oppdaterHovedKnapper();
@@ -8210,7 +8286,34 @@ function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekst
   return { ops: ops.join('') + tekstOps, harInnhold: harInnhold, harMonster: harMonster };
 }
 
+/* Syveiledningen brutt til sidebredden, på så mange A4-sider som trengs */
+function sySider(sy) {
+  var p = PAPIR.A4, bredde = p.w - 2 * PDF_MARG - 10, sider = [], ops = '', y = PDF_MARG + 5;
+  function avsnitt(str, size, fet, luft) {
+    var linjer = delTekst(str, size, fet, 'sans-serif', bredde - 5), hoyde = linjer.length * size * 1.35 + luft;
+    if (y + hoyde > p.h - PDF_MARG - 8) { sider.push(ops); ops = ''; y = PDF_MARG + 5; }
+    linjer.forEach(function (l, i) {
+      y += size * 1.35 + (i ? 0 : luft);
+      ops += pdfTekstOp(PDF_MARG + 5 + (i && /^\d+\. /.test(str) ? 5 : 0), y, l, size, p.h, fet ? 'F2' : 'F1');
+    });
+  }
+  avsnitt(sy.tittel, 5, true, 0);
+  avsnitt(sy.maal, 3.5, false, 1);
+  avsnitt('Klipp (mål med sømrom, bredde × høyde)', 3.8, true, 3);
+  sy.deler.forEach(function (d) { avsnitt(d, 3.5, false, 0.3); });
+  avsnitt('Sy', 3.8, true, 3);
+  sy.steg.forEach(function (st, i) { avsnitt((i + 1) + '. ' + st, 3.5, false, 0.8); });
+  avsnitt(sy.slutt, 3.2, false, 3);
+  sider.push(ops);
+  return sider.map(function (o, i) {
+    return { w: p.w, h: p.h, syveiledning: true, ops: '0 0 0 rg\n' + o + pdfTekstOp(PDF_MARG, p.h - PDF_MARG, 'Urtica OpenBagDesigner (M) ' + UOBD_VERSJON + ' · syveiledning' + (sider.length > 1 ? ' ' + (i + 1) + ' av ' + sider.length : ''), 3, p.h) };
+  });
+}
 function byggPDFSider(tegning, innst) {
+  var sider = byggPDFMonster(tegning, innst);
+  return innst.sy ? sider.concat(sySider(innst.sy)) : sider;
+}
+function byggPDFMonster(tegning, innst) {
   var sider = [];
   var inklTekst = innst.tekst !== false; /* cTekst: tekst i PDF som i SVG/DXF */
   if (!innst.flislagt) {

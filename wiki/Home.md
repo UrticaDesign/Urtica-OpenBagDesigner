@@ -40,6 +40,8 @@ Tegningen endrer seg mens du jobber, og appen sier fra hvis noe ikke får plass.
 3. Mål kontrollruten med linjal. Den skal være **50 × 50 mm**. Stemmer den ikke, må du rette innstillingene i skriveren og skrive ut på nytt.
 4. Lim arkene sammen etter merkene. Arkene heter 1A, 1B, 2A og så videre.
 
+PDF-en slutter med en syveiledning som følger valgene dine. Har du projektor, velger du «Projektor» i Trinn 3 og stiller den inn til rutene er 5 × 5 cm på bordet.
+
 Har du penplotter eller skjæremaskin, velger du maskinen i Trinn 3 og laster ned SVG eller DXF.
 
 ## 4. Klipp og sy
