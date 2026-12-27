@@ -2,6 +2,13 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.41 (desember 2026)
+
+- Ny mal: japansk rispose (komebukuro), med fire like sider, kvadratisk bunn og fôr.
+- Ny lukning: snor gjennom stoffløkker. Du velger 4 til 16 løkker. Merker rundt åpningen viser hvor de sys, og appen sier hvor lange snorene må være.
+- Veiledningen på GitHub har fått historien bak risposen, handlenettet, postvesken, ryggsekken og toalettvesken, med kilder.
+- Rettet: appen kunne henge i flere minutter hvis du skrev et altfor stort mål, for eksempel 9999. Mål over 2 meter og sømrom over 10 cm settes nå ned til det.
+
 ## v0.6.40 (desember 2026)
 
 - Mønsterdelene ligger tettere, så de fleste vesker trenger færre ark. Hverdagsvesken går fra 9 til 8 ark i A4, og ryggsekken fra 32 til 28.
