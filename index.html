@@ -6,7 +6,11 @@
 <title>Urtica OpenBagDesigner (M)</title>
 <!--
   ============================================================
-  Urtica OpenBagDesigner v0.6.39
+  Urtica OpenBagDesigner v0.6.40
+  ------------------------------------------------------------
+  Nytt i v0.6.40: oversiktskartet i PDF-en viser bare arkene som
+  skrives ut, med navn på delene og arkmerker som sitter midt i
+  ringen.
   ------------------------------------------------------------
   Nytt i v0.6.39: buede skulderstropper til ryggsekk, sidelommer
   utenpå sidepanelene, og glidelås i et eget toppstykke som dekker
@@ -653,7 +657,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
     <h1>Urtica OpenBagDesigner (M)</h1>
-    <span class="versjon" id="versjonTekst">v0.6.39 · skala 1:1 · 100 % offline</span>
+    <span class="versjon" id="versjonTekst">v0.6.40 · skala 1:1 · 100 % offline</span>
   </div>
   <button type="button" id="navLastNed" class="nedlast">Last ned PDF</button>
   <div class="topp-knapper">
@@ -2019,7 +2023,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.39';
+var UOBD_VERSJON = 'v0.6.40';
 
 /* v0.6.4: sømtype – 'vanlig' (standard) syes langs den stiplede
    sømlinjen; 'fransk' sys først langs den ekstra korte linjen midt
@@ -7447,18 +7451,6 @@ function byggTegning(state, deler, opts) {
       });
     }
 
-    /* Trådretning: pil etter valg (kort/lang, midt eller ved venstre kant) */
-    var tr = (state.ui && state.ui.traadretning) || 'kort';
-    var gx = ox + d.soem.x + d.soem.w / 2;
-    if (tr === 'venstre') gx = ox + d.soem.x + Math.min(15, d.soem.w / 2);
-    var pilH = (tr === 'lang') ? Math.max(12, d.soem.h - 8) : Math.min(30, Math.max(10, d.soem.h - 8));
-    if (d.tekstFelt) { gx = ox + d.b.w / 2; pilH = Math.min(pilH, d.tekstFelt.h); }
-    var midtY = oy + d.soem.y + d.soem.h / 2;
-    var gy1 = midtY - pilH / 2, gy2 = midtY + pilH / 2;
-    lagLinjer['layer-fold'].push({ p: [[gx, gy1], [gx, gy2]], lukket: false });
-    lagLinjer['layer-fold'].push({ p: [[gx - 2, gy1 + 4], [gx, gy1], [gx + 2, gy1 + 4]], lukket: false });
-    lagLinjer['layer-fold'].push({ p: [[gx - 2, gy2 - 4], [gx, gy2], [gx + 2, gy2 - 4]], lukket: false });
-
     (d.hakk ? d.hakk.map(function (q) { return [ox + q[0], oy + q[1], q[2], q[3]]; }) :
      [[ox + d.b.w / 2, oy, 0, 4], [ox + d.b.w / 2, oy + d.b.h, 0, -4],
       [ox, oy + d.b.h / 2, 4, 0], [ox + d.b.w, oy + d.b.h / 2, -4, 0]]).forEach(function (t) {
@@ -7567,6 +7559,40 @@ function byggTegning(state, deler, opts) {
     } else {
       tekster.push({ x: ox + (midtBunn ? soemX : d.soem.x + 4), anker: midtBunn ? 'middle' : undefined, y: oy + d.b.h - 2, str: soemTekst, size: Math.max(1.5, Math.min(smaa, smaa * soemPlass / soemL)), lag: 'layer-text' });
     }
+
+    /* Trådretning: pil etter valg (kort/lang, midt eller ved venstre kant).
+       v0.6.40: står det tekst eller en brettelinje der, flyttes pilen til
+       nærmeste ledige plass på delen. */
+    var tr = (state.ui && state.ui.traadretning) || 'kort';
+    var gx = ox + d.soem.x + d.soem.w / 2;
+    if (tr === 'venstre') gx = ox + d.soem.x + Math.min(15, d.soem.w / 2);
+    var pilH = (tr === 'lang') ? Math.max(12, d.soem.h - 8) : Math.min(30, Math.max(10, d.soem.h - 8));
+    if (d.tekstFelt) { gx = ox + d.b.w / 2; pilH = Math.min(pilH, d.tekstFelt.h); }
+    var midtY = oy + d.soem.y + d.soem.h / 2;
+    var pilHinder = tekster.slice(teksterFor).map(tekstRute).concat((d.brettLinjer || []).map(function (bx) { return { x: ox + bx, y: oy, w: 0, h: d.b.h }; }));
+    var pilPlass = null, pilHel = pilH;
+    /* er det ikke plass til hele pilen, blir den kortere */
+    [1, 0.7, 0.45, 0.25].some(function (del) {
+      pilH = Math.max(Math.min(12, pilHel), pilHel * del);
+      for (var px = d.soem.x + 4; px <= d.soem.x + d.soem.w - 4; px += 2) {
+        for (var py = d.soem.y + pilH / 2 + 2; py <= d.soem.y + d.soem.h - pilH / 2 - 2; py += 4) {
+          var pilAvst = Math.hypot(ox + px - gx, oy + py - midtY);
+          if (pilPlass && pilAvst >= pilPlass.avst) continue;
+          var ledig = [-3, 3].every(function (dx) {
+            return [-pilH / 2, 0, pilH / 2].every(function (dy) { return innenforPoly(d.poly, px + dx, py + dy); });
+          }) && !pilHinder.some(function (h) {
+            return h.x < ox + px + 3 && h.x + h.w > ox + px - 3 && h.y < oy + py + pilH / 2 + 1 && h.y + h.h > oy + py - pilH / 2 - 1;
+          });
+          if (ledig) pilPlass = { x: ox + px, y: oy + py, avst: pilAvst };
+        }
+      }
+      return !!pilPlass;
+    });
+    if (pilPlass) { gx = pilPlass.x; midtY = pilPlass.y; } else pilH = pilHel;
+    var gy1 = midtY - pilH / 2, gy2 = midtY + pilH / 2;
+    lagLinjer['layer-fold'].push({ p: [[gx, gy1], [gx, gy2]], lukket: false });
+    lagLinjer['layer-fold'].push({ p: [[gx - 2, gy1 + 4], [gx, gy1], [gx + 2, gy1 + 4]], lukket: false });
+    lagLinjer['layer-fold'].push({ p: [[gx - 2, gy2 - 4], [gx, gy2], [gx + 2, gy2 - 4]], lukket: false });
 
     if (d.snudd) {
       /* alt som nå er tegnet for delen, dreies samlet */
@@ -7813,6 +7839,17 @@ function pdfTekstOp(xMm, yMm, str, sizeMm, sideHoydeMm, font, dreid) {
     ((sideHoydeMm - yMm) * PDF_PT).toFixed(2) + ' Tm (' + pdfEsc(str) + ') Tj ET\n';
 }
 
+/* v0.6.40: tekstbredden i PDF-ens egen skrift (Helvetica), så tekst som
+   skal stå midt på noe, virkelig gjør det. Tegnene 32–126, i 1/1000. */
+var PDF_TEGN = '278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ');
+var PDF_TEGN_FET = '278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584'.split(' ');
+function pdfTekstBredde(str, size, fet) {
+  var spes = { 'æ': 889, 'Æ': 1000, 'ø': 611, 'Ø': 778, 'å': 556, 'Å': fet ? 722 : 667, 'ô': fet ? 611 : 556, '·': 278, '×': 584 };
+  return str.split('').reduce(function (sum, t) {
+    return sum + (spes[t] || +(fet ? PDF_TEGN_FET : PDF_TEGN)[t.charCodeAt(0) - 32] || 556);
+  }, 0) * size / 1000;
+}
+
 /* Tegner alle lag på én side. prosj: symønster-mm → side-mm (y nedover).
    Returnerer {ops, harInnhold}. */
 /* Symønsterlag = delenes egne geometri (klipp, søm, brett, merker, dekor).
@@ -7868,7 +7905,7 @@ function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekst
       /* v0.6.26: tekster med midt-anker sentreres med et estimert
          halv-bredde-trekk (PDF har ikke text-anchor). */
       var pdfX = p[0], pdfY = p[1];
-      var halv = t.anker === 'middle' ? t.str.length * t.size * skala * (t.fet ? 0.28 : 0.25) : 0;
+      var halv = t.anker === 'middle' ? pdfTekstBredde(t.str, t.size * skala, t.fet) / 2 : 0;
       if (t.rot) pdfY += t.rot > 0 ? -halv : halv; else pdfX -= halv;
       var fRef = (t.font === 'serif') ? (t.fet ? 'F4' : 'F3') : (t.font === 'monospace') ? (t.fet ? 'F6' : 'F5') : (t.fet ? 'F2' : 'F1');
       tekstOps += pdfTekstOp(pdfX, pdfY, t.str, t.size * skala, sideHoydeMm, fRef, t.rot);
@@ -7905,12 +7942,11 @@ function byggPDFSider(tegning, innst) {
       if (!side.harMonster) continue;
       var ops = side.ops;
       /* koordinatmerke + hjørnekryss */
-      ops += pdfTekstOp(PDF_MARG + 2, PDF_MARG + 8, flisMerk(c, r2), 6, papir.h);
-      ops += sirkelOps(PDF_MARG + 6.4, PDF_MARG + 6.3, 5.6, papir.h);
+      ops += arkMerkeOps(PDF_MARG + 6.6, PDF_MARG + 6.6, flisMerk(c, r2), 5.6, papir.h, false);
       [[PDF_MARG, PDF_MARG], [papir.w - PDF_MARG, PDF_MARG], [PDF_MARG, papir.h - PDF_MARG], [papir.w - PDF_MARG, papir.h - PDF_MARG]].forEach(function (hj) {
         ops += korsOps(hj[0], hj[1], 4, papir.h);
       });
-      flisSider.push({ w: papir.w, h: papir.h, ops: ops, merkelapp: flisMerk(c, r2) });
+      flisSider.push({ w: papir.w, h: papir.h, ops: ops, merkelapp: flisMerk(c, r2), c: c, r: r2 });
     }
   }
 
@@ -7926,53 +7962,85 @@ function byggPDFSider(tegning, innst) {
     if (!tegning.maalSjekk) notater.push('Målesjekken er slått av: delenes mål står i deloversikten.');
     if (!tegning.kontroll) notater.push('Kontrollruten på symønsterarket er slått av: kontroller målestokken med kalibreringssiden eller en mållinje.');
     if (innst.kalibrering === false) notater.push('Kalibreringssiden er slått av: skriv ut i 100 % og mål en B-/H-mållinje med linjal for å sjekke 1:1.');
-    var nLinjer = delerPa.length + notater.length + 1;
-    var listeHoyde = (nLinjer + 1) * 4.5 + 8;
-    var s = Math.min(ix / tegning.arkW, (iy - 20 - listeHoyde) / tegning.arkH);
-    if (s <= 0) s = Math.min(ix / tegning.arkW, (iy - 20) / tegning.arkH);
-    var oversikt = pdfSideOps(tegning, function (p) { return [PDF_MARG + p[0] * s, PDF_MARG + 10 + p[1] * s]; }, papir.h, null, s, false);
-    var oOps = oversikt.ops +
-      pdfTekstOp(PDF_MARG, PDF_MARG + 6, 'Oversiktskart (montering) · flislegging ' + kol + ' x ' + rad + ' ark · ' + flisSider.length + ' ark skrives ut', 5, papir.h);
-    /* rutenett for flisene på oversiktskartet */
-    for (var c2 = 0; c2 <= kol; c2++) {
-      var lx = PDF_MARG + Math.min(c2 * ix, tegning.arkW) * s;
-      oOps += '0.8 0.8 0.8 RG 0.5 w [] 0 d\n' +
-        (lx * PDF_PT).toFixed(2) + ' ' + ((papir.h - PDF_MARG - 10) * PDF_PT).toFixed(2) + ' m ' +
-        (lx * PDF_PT).toFixed(2) + ' ' + ((papir.h - PDF_MARG - 10 - tegning.arkH * s) * PDF_PT).toFixed(2) + ' l S\n';
-    }
-    for (var r3 = 0; r3 <= rad; r3++) {
-      var ly = PDF_MARG + 10 + Math.min(r3 * iy, tegning.arkH) * s;
-      oOps += '0.8 0.8 0.8 RG 0.5 w [] 0 d\n' +
-        (PDF_MARG * PDF_PT).toFixed(2) + ' ' + ((papir.h - ly) * PDF_PT).toFixed(2) + ' m ' +
-        ((PDF_MARG + tegning.arkW * s) * PDF_PT).toFixed(2) + ' ' + ((papir.h - ly) * PDF_PT).toFixed(2) + ' l S\n';
-    }
-    for (c2 = 0; c2 < kol; c2++) for (r3 = 0; r3 < rad; r3++) {
-      var merk = flisMerk(c2, r3);
-      var mx = PDF_MARG + (c2 * ix + ix / 2) * s, my = PDF_MARG + 10 + (r3 * iy + iy / 2) * s;
-      var ms = Math.max(2, 4 * s);
-      oOps += pdfTekstOp(mx, my, merk, ms, papir.h);
-      oOps += sirkelOps(mx, my - 0.35 * ms, Math.max(2.5, 1.05 * ms), papir.h);
-    }
-    /* Deloversikt: navn, klippestørrelse og hvilke fliser hver del ligger på */
-    var yTekst = papir.h - PDF_MARG - listeHoyde + 6;
-    oOps += pdfTekstOp(PDF_MARG, yTekst, 'Deloversikt (klippestørrelse):', 4, papir.h);
-    yTekst += 4.5;
+    var arkTekst = flisSider.length + ' ark i ' + (PAPIR[innst.format] ? innst.format : 'A4');
+    var linjeH = Math.min(4.5, 110 / (delerPa.length + notater.length + 1)), listeS = linjeH * 0.78;
+    var listeHoyde = 8 + (delerPa.length + notater.length) * linjeH + 9;
+    /* Kartet viser bare området med ark som skrives ut */
+    function ytterst(k, f) { return f.apply(null, flisSider.map(function (fs) { return fs[k]; })); }
+    var kc0 = ytterst('c', Math.min), kr0 = ytterst('r', Math.min);
+    var kw = (ytterst('c', Math.max) - kc0 + 1) * ix, kh = (ytterst('r', Math.max) - kr0 + 1) * iy;
+    var kartY = PDF_MARG + 10, s = Math.min(ix / kw, (iy - 10 - listeHoyde) / kh);
+    function kart(p) { return [PDF_MARG + (p[0] - kc0 * ix) * s, kartY + (p[1] - kr0 * iy) * s]; }
+    function punktOp(p) { return (p[0] * PDF_PT).toFixed(2) + ' ' + ((papir.h - p[1]) * PDF_PT).toFixed(2); }
+    function pdfTilpasset(y, str, size) { return pdfTekstOp(PDF_MARG, y, str, Math.min(size, size * ix / pdfTekstBredde(str, size)), papir.h); }
+    var oOps = pdfTekstOp(PDF_MARG, PDF_MARG + 6, 'Oversiktskart: slik limes de ' + arkTekst + ' sammen', 5, papir.h);
+    /* 1. arkene, svakt tonet */
+    flisSider.forEach(function (fs) {
+      var hj = kart([fs.c * ix, (fs.r + 1) * iy]);
+      oOps += '0.93 0.96 1 rg 0.55 0.62 0.72 RG 0.5 w [] 0 d ' + punktOp(hj) + ' ' + (ix * s * PDF_PT).toFixed(2) + ' ' + (iy * s * PDF_PT).toFixed(2) + ' re B\n';
+    });
+    /* 2. delene: bare klippekanten, så kartet er lett å lese */
     delerPa.forEach(function (d) {
+      oOps += '1 1 1 rg 0.1 0.1 0.1 RG 0.9 w [] 0 d ' + d.poly.map(function (p, i) {
+        return punktOp(kart([d.pos.x + p[0], d.pos.y + tegning.tittelHoyde + p[1]])) + (i ? ' l' : ' m');
+      }).join(' ') + ' h B\n';
+    });
+    /* arkgrensene synes også over delene */
+    flisSider.forEach(function (fs) {
+      oOps += '0.55 0.62 0.72 RG 0.4 w [3 2] 0 d ' + punktOp(kart([fs.c * ix, (fs.r + 1) * iy])) + ' ' + (ix * s * PDF_PT).toFixed(2) + ' ' + (iy * s * PDF_PT).toFixed(2) + ' re S\n';
+    });
+    /* 3. arkmerkene står øverst til venstre, som på arkene */
+    var mr = Math.max(1.8, Math.min(3.2, 0.16 * Math.min(ix, iy) * s)), merkeFelt = [];
+    flisSider.forEach(function (fs) {
+      var m = kart([fs.c * ix, fs.r * iy]), mx = m[0] + mr + 0.6, my = m[1] + mr + 0.6;
+      merkeFelt.push({ x: mx - mr, y: my - mr, w: 2 * mr, h: 2 * mr });
+      oOps += arkMerkeOps(mx, my, fs.merkelapp, mr, papir.h, true);
+    });
+    /* 4. nummer og navn på delene. Er delen for liten til navnet, står
+       bare nummeret, og navnet finnes i listen under. */
+    oOps += '0 g\n';
+    delerPa.forEach(function (d, i) {
+      var hj = kart([d.pos.x, d.pos.y + tegning.tittelHoyde]), dw = d.b.w * s, dh = d.b.h * s, valgt = null;
+      [(i + 1) + '. ' + d.navn, String(i + 1)].some(function (str, nr) {
+        [3.2, 2.6, 2.1].concat(nr ? [1.6] : []).some(function (size) {
+          return [50, 70, 30, 85, 15].some(function (pst) {
+            var t = leggTekst([{ str: str, size: size, fet: true }], { x: hj[0] + 0.8, y: hj[1] + 0.8, w: dw - 1.6, h: dh - 1.6 }, 50, pst, 'auto', 'sans-serif');
+            var fri = t.every(function (l) {
+              var q = tekstRute(l);
+              return l.size >= size && q.x >= hj[0] && q.y >= hj[1] - 0.3 && q.x + q.w <= hj[0] + dw && q.y + q.h <= hj[1] + dh + 0.3 && !merkeFelt.some(function (f) {
+                return q.x < f.x + f.w && f.x < q.x + q.w && q.y < f.y + f.h && f.y < q.y + q.h;
+              });
+            });
+            if (fri) valgt = t;
+            return fri;
+          });
+        });
+        return !!valgt;
+      });
+      (valgt || []).forEach(function (l) {
+        var halv = pdfTekstBredde(l.str, l.size, true) / 2;
+        oOps += pdfTekstOp(l.rot ? l.x : l.x - halv, l.rot ? l.y + halv : l.y, l.str, l.size, papir.h, 'F2', l.rot);
+      });
+    });
+    /* Deloversikt: navn, klippestørrelse og hvilke ark hver del ligger på */
+    var yTekst = kartY + kh * s + 7;
+    oOps += pdfTekstOp(PDF_MARG, yTekst, 'Delene (klippestørrelse, bredde × høyde):', 3.8, papir.h);
+    yTekst += linjeH + 0.5;
+    delerPa.forEach(function (d, i) {
       var cf = Math.min(kol - 1, Math.max(0, Math.floor((d.pos.x - 0.01) / ix)));
       var ct = Math.min(kol - 1, Math.max(0, Math.floor((d.pos.x + d.b.w + 0.01) / ix)));
       var rf = Math.min(rad - 1, Math.max(0, Math.floor((d.pos.y + tegning.tittelHoyde - 0.01) / iy)));
       var rt = Math.min(rad - 1, Math.max(0, Math.floor((d.pos.y + tegning.tittelHoyde + d.b.h + 0.01) / iy)));
-      var span = (cf === ct && rf === rt) ? flisMerk(cf, rf) : flisMerk(cf, rf) + '-' + flisMerk(ct, rt);
-      oOps += pdfTekstOp(PDF_MARG, yTekst, d.navn + ': ' + fmtMaal((d.maal || d.b).w) + ' x ' + fmtMaal((d.maal || d.b).h) + ' mm' + (d.snudd ? ', snudd' : '') + ', flis ' + span + ' (' + (d.klippTekst || 'Klipp ' + d.klippAntall + 'x').toLowerCase() + ')', 3.5, papir.h);
-      yTekst += 4.5;
+      var paa = flisSider.filter(function (fs) { return fs.c >= cf && fs.c <= ct && fs.r >= rf && fs.r <= rt; }).map(function (fs) { return fs.merkelapp; });
+      var klipp = d.klippTekst || 'Klipp ' + d.klippAntall + 'x';
+      oOps += pdfTilpasset(yTekst, (i + 1) + '. ' + d.navn + ': ' + fmtMaal((d.maal || d.b).w) + ' × ' + fmtMaal((d.maal || d.b).h) + ' mm. ' + klipp + '. Ark ' + paa.join(', ') + (d.snudd ? '. Ligger på siden' : ''), listeS);
+      yTekst += linjeH;
     });
-    oOps += pdfTekstOp(PDF_MARG, yTekst, 'Bare de ' + flisSider.length + ' arkene som inneholder symønsterdeler skrives ut (' + flisSider.map(function (fs) { return fs.merkelapp; }).join(', ') + ').', 3.5, papir.h);
-    yTekst += 4.5;
     notater.forEach(function (n) {
-      oOps += pdfTekstOp(PDF_MARG, yTekst, n, 3.5, papir.h);
-      yTekst += 4.5;
+      oOps += pdfTilpasset(yTekst, n, listeS);
+      yTekst += linjeH;
     });
-    oOps += pdfTekstOp(PDF_MARG, papir.h - PDF_MARG, 'Dette kartet er ikke 1:1. Klipp symønsterarkene og lim dem sammen etter koordinatene (1A, 2B ...).', 3.5, papir.h);
+    oOps += pdfTekstOp(PDF_MARG, papir.h - PDF_MARG, 'Kartet er ikke i full størrelse. Lim arkene sammen etter merkene (1A, 1B, 2A ...), og klipp så ut delene.', 3.5, papir.h);
     sideNr = 1;
     oOps += pdfTekstOp(PDF_MARG, papir.h - 4, 'Side ' + sideNr + ' av ' + antSider, 3, papir.h);
     sider.push({ w: papir.w, h: papir.h, ops: oOps, oversikt: true });
@@ -8005,6 +8073,14 @@ function byggPDFSider(tegning, innst) {
   }
 
   return sider;
+}
+
+/* Arkmerket midt i ringen sin */
+function arkMerkeOps(cx, cy, merke, r, sideHoydeMm, fylt) {
+  var size = Math.min(r * 1.05, 1.6 * r / pdfTekstBredde(merke, 1));
+  var ring = sirkelOps(cx, cy, r, sideHoydeMm);
+  if (fylt) ring = '1 1 1 rg\n' + ring.replace(/S\n$/, 'B\n') + '0 g\n';
+  return ring + pdfTekstOp(cx - pdfTekstBredde(merke, size) / 2, cy + size * 0.36, merke, size, sideHoydeMm);
 }
 
 function korsOps(cx, cy, arm, sideHoydeMm) {
