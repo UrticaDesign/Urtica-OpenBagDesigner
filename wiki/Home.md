@@ -60,7 +60,9 @@ Har du penplotter eller skjæremaskin, velger du maskinen i Trinn 3 og laster ne
 4. Brett inn kanten øverst ved merket, press og sy.
 5. Sy fast hankene med en firkant med kryss inni, så tåler de mer vekt.
 
-**Sashiko og pyntesøm:** Hvert sting er tegnet på mønsterdelen. Overfør mønsteret til retten av stoffet, og sy det med forsting mens delene ligger flatt, før vesken sys sammen. Appen sier omtrent hvor mye tråd du trenger.
+**Sashiko og pyntesøm:** Hvert sting er tegnet på mønsterdelen. Overfør mønsteret til retten av stoffet, og sy det med forsting mens delene ligger flatt, før vesken sys sammen. Appen sier omtrent hvor mye tråd du trenger. Hver side av vesken kan deles i felt med hvert sitt mønster. Et felt kan også sys på symaskin eller broderimaskin.
+
+**Broderimaskin:** Velg «Broderimaskin» til feltet, og velg rammen du har. Standard er RE36b til Janome MC 550E, og du kan skrive inn egne mål. Last ned filene, og legg midten av rammen på krysset i sirkelen på mønsterdelen. DST passer til de fleste maskiner. Vil du endre linjene, åpner du SVG-filen i Inkscape med Ink/Stitch. Prøv alltid på en stoffrest først.
 
 Vesker med fôr, klaff, glidelås eller egne sidepaneler har flere steg. Bruk «Forklaring» i appen ved hvert valg. Sy gjerne en prøveveske i rimelig stoff først.
 
