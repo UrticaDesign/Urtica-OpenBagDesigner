@@ -2,6 +2,16 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.46 (desember 2026)
+
+- Appen finnes nå på fem språk: norsk, dansk, svensk, tysk og engelsk. Velg språk øverst. Alt byttes med en gang, også hjelpen, syveiledningen, teksten på mønsterdelene og filene du laster ned. Designet ditt endres ikke, og appen husker språket.
+- En delingslenke åpnes på språket til den som får den. Navn du har skrevet selv, oversettes ikke.
+- «Skjæremaskin» heter nå «vinylkutter».
+- Tommer (inch) er tatt bort som måleenhet. Du velger mellom cm og mm. Et design som var lagret med tommer, åpnes i cm med de samme målene.
+- DXF-filer og filnavn: ô, ä, ü, ß og lignende bokstaver blir til vanlige bokstaver i stedet for mellomrom. I PDF-en står ō i mønsternavnene som o i stedet for spørsmålstegn.
+- Knappen som laster ned en kopi av appen, gir nå en helt ren kopi, så «Forklaring»-knappene virker i den også.
+- Oversettelsene er ikke lest av noen som syr og har språket som morsmål. Finner du noe rart, si gjerne ifra på GitHub.
+
 ## v0.6.45 (desember 2026)
 
 - 33 nye mønstre til sashiko og pyntesøm, 42 i alt: flere sashikomønstre (blant annet kagome, yabane, higaki, uroko og fundō), hitomezashi (tett sashiko), og linjer og kviltemønstre som doble rader, skotskrutet, spiral, ringer, vifte og solstråler.

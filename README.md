@@ -4,7 +4,7 @@ Gratis symønstergenerator for vesker, som **én enkelt HTML-fil**.
 
 Last ned [Urtica-OpenBagDesigner.html](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/releases/latest/download/Urtica-OpenBagDesigner.html), åpne filen i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
 
-**Nåværende versjon: v0.6.43** (versjonsnummeret står øverst i appen).
+**Nåværende versjon: v0.6.46** (versjonsnummeret står øverst i appen).
 
 **[Åpne appen i nettleseren](https://urticadesign.github.io/Urtica-OpenBagDesigner/)** – uten å laste ned noe. Hold inne lenken (eller Ctrl/Cmd-klikk) for å åpne den i ny fane.
 
@@ -12,7 +12,7 @@ Last ned [Urtica-OpenBagDesigner.html](https://github.com/UrticaDesign/Urtica-Op
 
 1. Åpne appen med lenken over, eller [last ned appen](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/releases/latest/download/Urtica-OpenBagDesigner.html). Filen heter `Urtica-OpenBagDesigner.html`.
 2. Har du lastet den ned: åpne filen i en vanlig nettleser, f.eks. Firefox, Chrome, Edge eller Safari – også på iPad.
-3. Skriv inn målene dine, se mønsteret tegne seg live, og last ned mønsteret som PDF (flislagt A4/A3 eller hel side til storformat), SVG til penplotter i A4, A3 eller A2, eller SVG/DXF til skjæremaskin.
+3. Skriv inn målene dine, se mønsteret tegne seg live, og last ned mønsteret som PDF (flislagt A4/A3 eller hel side til storformat), SVG til penplotter i A4, A3 eller A2, eller SVG/DXF til vinylkutter.
 4. Skriv alltid ut i 100 % / faktisk størrelse, og mål kontrollruten (50 × 50 mm) med linjal før du klipper stoff.
 
 Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
@@ -36,6 +36,7 @@ Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
 - Del et design med en lenke. Designet ligger i selve lenken og lagres ikke noe sted
 - Eksport: flislagt PDF (A4/A3), penplotter i A4, A3 eller A2 (én SVG per ark) eller som ett samlet ark, hel side 1:1 (storformat/projektor), SVG (Inkscape, Cricut, ScanNCut, Cameo Designer+) og DXF (Silhouette Cameo Basic)
 - Egen navn på designet, delene og versjonen, med i filnavn og på arket
+- Fem språk: norsk, dansk, svensk, tysk og engelsk. Språket velges øverst i appen, og gjelder også PDF-en, syveiledningen og teksten på mønsterdelene
 - Nybegynnermodus med forklaringer i hvert felt, og erfarne får full kontroll
 
 ## Om Urtica
@@ -59,7 +60,6 @@ Sjekk versjonsnummeret ditt øverst i appen. Er det en nyere versjon her på Git
 
 - Kilhjørne med dreie som fjerde konstruksjon (samme bunn som boxed corners, uten å kutte stoff – bra for resirkulerte tekstiler)
 - Ekte vektor-logo på mønsterarkene (plassholderen står der nå)
-- Flere språk
 
 ## Bidra
 
