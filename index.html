@@ -6,7 +6,13 @@
 <title>Urtica OpenBagDesigner (M)</title>
 <!--
   ============================================================
-  Urtica OpenBagDesigner v0.6.37
+  Urtica OpenBagDesigner v0.6.38
+  ------------------------------------------------------------
+  Nytt i v0.6.38: mal for ryggsekk, og ryggsekkstropper som ny
+  hanketype. Lukkingen på forsiden tar hensyn til at klaffen går
+  over dybden på vesker med bunn og sider. Kanten rundt åpningen
+  har egen standard med og uten fôr, og kan endres. Fôret dekker
+  også bunn og sider.
   ------------------------------------------------------------
   Nytt i v0.6.37: vesken kan ha flere lommer av samme slag, opptil
   seks av hver, med egen type, størrelse og plassering. Tykke
@@ -260,7 +266,7 @@
   linjen over forhåndsvisningen – ned står der du ser designet.
   Blafringsraden med trinnlenkene er gjenreist som egen nav-rad
   (den hadde mistet elementet sitt og lå løst i siden). Flis-
-  koordinatmerkene på arkene og oversiktskartet (A1, B2, A3,
+  koordinatmerkene på arkene og oversiktskartet (1A, 2B, 3A,
   A4 ...) får en tegnet ring rundt seg, slik at de ikke kan
   forveksles med papirformater. Ny sømguide i Trinn 1: hvilken
   søm du bør velge til vesker – sammenføyning, finish og
@@ -504,6 +510,8 @@ body.erfaren .steg-merkelapp{display:none}
 /* v0.2.9: alle nedlastingsknapper i eksportboksen er like store:
    full bredde, samme tekststørrelse og luft, pil-ikon til venstre. */
 #hovedKnapper{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+#hovedKnapper .ark-knapper{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.85rem}
+#hovedKnapper .ark-knapper button{min-width:44px;min-height:36px;padding:4px 10px;border:1px solid #1d5fa8;border-radius:8px;background:#fff;color:#1d5fa8;font:inherit;font-weight:600;cursor:pointer}
 #hovedKnapper .nedlast{width:100%;white-space:normal;text-align:left;justify-content:flex-start;padding:7px 12px;font-size:.85rem}
 #navLastNed{background:#0e7a5f;color:#fff;border:none;border-radius:6px;padding:5px 11px;font-size:.8rem;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 #navLastNed::before{content:"";width:.9em;height:.9em;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v11m-5-4 5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -641,7 +649,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
     <h1>Urtica OpenBagDesigner (M)</h1>
-    <span class="versjon" id="versjonTekst">v0.6.37 · skala 1:1 · 100 % offline</span>
+    <span class="versjon" id="versjonTekst">v0.6.38 · skala 1:1 · 100 % offline</span>
   </div>
   <button type="button" id="navLastNed" class="nedlast">Last ned PDF</button>
   <div class="topp-knapper">
@@ -663,6 +671,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <option value="pcveske">PC-veske, 13–14 tommer</option>
           </optgroup>
           <optgroup label="Tur og fritid">
+            <option value="ryggsekk">Ryggsekk med klaff</option>
             <option value="strandveske">Strandveske</option>
             <option value="matveske">Matveske, isolert</option>
             <option value="flaskeveske">Flaskeveske, 0,5 liter</option>
@@ -831,7 +840,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <h3 class="gruppe-tittel">Fôr</h3>
       <div class="sjeks">
         <input type="checkbox" id="fForOn">
-        <label for="fForOn">Fôr til for- og bakside</label>
+        <label for="fForOn">Fôr i vesken</label>
       </div>
       <div class="sjeks" id="radForSammen">
         <input type="checkbox" id="fForSammen">
@@ -852,6 +861,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             <option value="baer" selected>Hanke (to like hanker)</option>
             <option value="skulder">Skulderstropp (én lang rem)</option>
             <option value="justerbar">Justerbar stropp (med spenne)</option>
+            <option value="ryggsekk">Ryggsekkstropper (to justerbare)</option>
             <option value="handledd">Håndleddsrem (rundt håndleddet)</option>
           </select>
           <span class="hint" id="hintHankType"></span>
@@ -877,7 +887,22 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
       </div>
       </div>
       <div class="gruppe">
-        <h3 class="gruppe-tittel">Lukning av vesken</h3>
+        <h3 class="gruppe-tittel">Åpning og lukning</h3>
+      <div class="felt" id="radAapning">
+        <label for="fAapning"><span id="merkAapning">Kanten rundt åpningen</span></label>
+        <select id="fAapning">
+          <option value="soem">Sys sammen med fôret og vendes</option>
+          <option value="kant">Brettes inn</option>
+          <option value="belegg">Belegg på innsiden</option>
+          <option value="baand">Kantes med bånd</option>
+        </select>
+        <span class="hint" id="hintAapning"></span>
+      </div>
+      <div class="felt" id="radAapningMonn">
+        <label for="fAapningMonn"><span id="merkAapningMonn">Hvor mye som brettes inn</span>: <span class="slider-verdi" id="aapningMonnVerdi"></span></label>
+        <input type="range" id="fAapningMonn" min="10" max="100" step="5" value="40">
+      </div>
+      <div class="hurtig" id="radAapningStandard"><button type="button" id="btnAapningStandard">Bruk standard</button></div>
       <div class="felt">
         <label for="velgLukning">Lukning</label>
         <select id="velgLukning">
@@ -1505,7 +1530,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <div class="felt" id="radProfilPlotter" style="display:none;margin-top:8px">
           <label for="velgProfilPlotter">Maskin</label>
           <select id="velgProfilPlotter">
-            <option value="idraw">iDraw (via Inkscape) – SVG</option>
+            <option value="idraw">Penplotter, f.eks. iDraw (SVG via Inkscape)</option>
             <option value="cameo-basic">Silhouette Cameo 1–5 Basic, gratis (DXF)</option>
             <option value="cameo-designer">Silhouette Cameo Designer+ (SVG)</option>
             <option value="cricut">Cricut Design Space (SVG)</option>
@@ -1518,6 +1543,16 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
             </select>
           </div>
         </div>
+        <div class="felt" id="radPlotterArk" style="margin-top:8px">
+          <label for="velgPlotterArk">Arkstørrelse i penplotteren</label>
+          <select id="velgPlotterArk">
+            <option value="a4">A4 (21 × 29,7 cm)</option>
+            <option value="a3">A3 (29,7 × 42 cm)</option>
+            <option value="a2">A2 (42 × 59,4 cm)</option>
+            <option value="hel">Ett samlet ark, like stort som mønsterdelene</option>
+          </select>
+        </div>
+        <div class="sjeks" id="radSnuDeler"><input type="checkbox" id="cSnuDeler" checked><label for="cSnuDeler">Snu mønsterdeler når det sparer ark. Trådretningen følger med.</label></div>
         <div class="sjeks" id="dashRad" style="display:none">
           <input type="checkbox" id="cDashSegmenter" checked>
           <label for="cDashSegmenter">Konverter stiplede linjer til ekte segmenter</label>
@@ -1585,7 +1620,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
       </details>
       <details class="brett-boks" id="grpTekstPlass">
         <summary>Tekst på arket (valgfritt)</summary>
-        <p class="hint">Flytt navnet på delene, og velg størrelse og skrifttype. Det gjelder både tegningen og filene du laster ned. «Merker og småtekst» er plasseringsmerker, sømrom-tekst, mållinjer og kontrollruten.</p>
+        <p class="hint">Flytt navnet på delene, og velg størrelse og skrifttype. Lang tekst deles i flere linjer, og blir mindre hvis den ikke får plass på delen. Det gjelder både tegningen og filene du laster ned. «Merker og småtekst» er plasseringsmerker, sømrom-tekst, mållinjer og kontrollruten.</p>
         <div class="felt">
           <label for="fTekstX">Teksten står: <span class="slider-verdi" id="TekstXVerdi">i midten</span></label>
           <input type="range" id="fTekstX" min="0" max="100" step="1" value="50">
@@ -1593,6 +1628,14 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
         <div class="felt">
           <label for="fTekstY">... og i høyden: <span class="slider-verdi" id="TekstYVerdi">i midten</span></label>
           <input type="range" id="fTekstY" min="0" max="100" step="1" value="50">
+        </div>
+        <div class="felt">
+          <label for="fTekstRetning">Tekstretning på delene</label>
+          <select id="fTekstRetning">
+            <option value="auto">Automatisk etter formen på delen (standard)</option>
+            <option value="tvers">På tvers</option>
+            <option value="langs">På langs</option>
+          </select>
         </div>
         <div class="felt">
           <label for="fTekstStorrelse">Navn på delene: <span class="slider-verdi" id="TekstStorrelseVerdi">7 mm</span></label>
@@ -1964,7 +2007,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.37';
+var UOBD_VERSJON = 'v0.6.38';
 
 /* v0.6.4: sømtype – 'vanlig' (standard) syes langs den stiplede
    sømlinjen; 'fransk' sys først langs den ekstra korte linjen midt
@@ -1992,7 +2035,7 @@ var KLAFFFORM_NAVN = { rett: 'Rett', rundet: 'Avrundet', spiss: 'Spiss (V-form)'
 var STOFFVALG_LISTE = ['hoved', 'stoff2', 'stoff3'];
 var STOFFVALG_NAVN = { hoved: 'Hovedstoff', stoff2: 'Stoff 2', stoff3: 'Stoff 3' };
 /* v0.6.9: hanketyper og festing til den løse lommen */
-var HANKTYPE_VALG = ['baer', 'skulder', 'justerbar', 'handledd'];
+var HANKTYPE_VALG = ['baer', 'skulder', 'justerbar', 'ryggsekk', 'handledd'];
 var LOSFESTING_VALG = ['hankeloopper', 'trykknapp', 'velcro', 'knapp'];
 
 /* ---------- Enhetskonvertering ---------- */
@@ -2059,7 +2102,9 @@ function standardState() {
       stivhet: { type: 'stabilisator', soemrom: 'med', sammen: false, deler: { forside: false, bakside: false, klaff: false, hank: false, yter: false, los: false, inner: false } },
       stoffvelg: { forside: 'hoved', bakside: 'hoved', bunn: 'hoved', hank: 'hoved', lommer: 'hoved' },
       /* sammen (v0.6.33): fôr/stivhet klippes etter ytterstoffets mønsterdel */
-      for: { paa: false, sammen: false }
+      for: { paa: false, sammen: false },
+      /* v0.6.38: åpningen med og uten fôr; tomt er standard */
+      aapning: { med: { type: '', monn: 0 }, uten: { type: '', monn: 0 } }
     },
     /* Egne navn på delene (nøkkel = del-id, f.eks. forside, hank) */
     delerNavn: {},
@@ -2071,7 +2116,7 @@ function standardState() {
       visGrid: true, gridEksport: false, tekst: true, visLagOversikt: true, maalSjekk: true,
       eksportNavn: '', designVersjon: '',
       stoffbredde: 145, monsterretning: false,
-      utskriftType: 'skriver', profilSkriver: 'a4', profilPlotter: 'idraw',
+      utskriftType: 'skriver', profilSkriver: 'a4', profilPlotter: 'idraw', plotterArk: 'a3', snuDeler: true,
       matte: '12x12', dashSegmenter: true,
       /* v0.6.20: farge og linjestil per linjetype (valgene i arket) */
       lagStil: {},
@@ -2119,6 +2164,12 @@ var MALER = {
     details: { hank: { paa: true, lengde: 450, bredde: 40 }, for: { paa: true }, lukning: { type: 'glidelaas' }, dekor: { paa: false },
       stivhet: { type: 'vattering', deler: { forside: true, bakside: true } },
       lommer: { yter: { paa: true, type: 'innfelt', w: 240, h: 170 } } } },
+  /* Innerlommen rommer en PC på 13 tommer */
+  ryggsekk: { navn: 'Ryggsekk', base: { bredde: 280, hoyde: 400, dybde: 130, konstruksjon: 'kile' },
+    details: { hank: { paa: true, lengde: 450, bredde: 60, type: 'ryggsekk' }, for: { paa: true },
+      lukning: { type: 'trykknapp', klaff: true, klaffHoyde: 280, klaffForm: 'rundet' }, dekor: { paa: false },
+      stivhet: { type: 'vattering', deler: { bakside: true, hank: true } },
+      lommer: { yter: { paa: true, type: 'belg', w: 200, h: 150, dybde: 40, skyvY: 90 }, inner: { paa: true, w: 240, h: 300, lukking: 'velcro', skyvY: 20 } } } },
   strandveske: { navn: 'Strandveske', base: { bredde: 500, hoyde: 400, dybde: 160, konstruksjon: 'boxed' },
     details: { hank: { paa: true, lengde: 700, bredde: 50 }, dekor: { paa: false },
       lommer: { yter: { paa: true, type: 'legg', w: 200, h: 180, dybde: 40, skyvY: -50 }, nokkel: { paa: true, type: 'karabin' } } } },
@@ -2280,9 +2331,86 @@ function plasserNyLomme(state, k) {
   }
   l.w = w0; l.h = h0;
 }
+/* v0.6.38: ryggsekkstropper festes på en egen bakside, og går derfor
+   ikke sammen med veske i ett stykke */
+var RYGGSEKK_NEDRE = 25;
+function ryggsekkPaa(state) {
+  var h = state.details.hank;
+  return !!(h && h.paa && h.type === 'ryggsekk');
+}
+/* Så mye av klaffen som går over veskens dybde før den når forsiden */
+function klaffOver(state) { return state.base.konstruksjon === 'kile' ? state.base.dybde : 0; }
+/* v0.6.38: kanten rundt åpningen. Den er forskjellig med og uten fôr,
+   og hvert tilfelle har sin egen standard og sitt eget valg:
+     soem    – fôr og ytterstoff sys sammen og vendes (bare med fôr)
+     kant    – kanten brettes inn (med fôr: over fôret)
+     belegg  – en egen remse på innsiden (bare uten fôr)
+     baand   – kanten klippes ved ferdig mål og kantes med bånd
+   Tom type og monn 0 betyr standard. */
+var AAPNING_NAVN = { soem: 'Sys sammen med fôret og vendes', kant: 'Brettes inn', belegg: 'Belegg på innsiden', baand: 'Kantes med bånd' };
+var AAPNING_VALG = { med: ['soem', 'kant', 'baand'], uten: ['kant', 'belegg', 'baand'] };
+function aapningSak(state) { return state.details.for && state.details.for.paa ? 'med' : 'uten'; }
+function aapningStandard(state, type) {
+  var l = state.details.lukning || {}, sak = aapningSak(state);
+  var t = type || AAPNING_VALG[sak][0];
+  if (t === 'belegg') return { type: t, monn: 60 };
+  /* Glidelås i toppkanten sys i bretten, og trenger bare en smal kant */
+  return { type: t, monn: l.type === 'glidelaas' && l.plassering !== 'flyttbar' ? 15 : 40 };
+}
+function aapning(state) {
+  var sak = aapningSak(state), v = (state.details.aapning && state.details.aapning[sak]) || {};
+  var st = aapningStandard(state, AAPNING_VALG[sak].indexOf(v.type) >= 0 ? v.type : '');
+  var l = state.details.lukning || {};
+  /* En snor i bretten trenger plass til kanalen */
+  var minst = st.type === 'kant' && l.type === 'snor' && !l.klaff ? 30 : 10;
+  return { type: st.type, min: minst, monn: Math.max(minst, Math.min(v.monn || st.monn, 100, state.base.hoyde / 2)) };
+}
+/* Hvor mye stoff delen har over den ferdige åpningen */
+function aapningMonn(state, id) {
+  var a = aapning(state), sa = state.base.soemrom;
+  if (a.type === 'soem' || a.type === 'belegg') return sa;
+  return a.type === 'kant' && !/-(for|stiv)$/.test(id) ? a.monn : 0;
+}
+/* Delene bygges med sømrom øverst. Her får de riktig monn i stedet, og
+   alt på delen flyttes like mye. */
+function justerAapning(state, deler) {
+  if (ettStykkePaa(state)) return;
+  var a = aapning(state), sa = state.base.soemrom;
+  deler.forEach(function (d) {
+    var remse = /^bunnside(-for|-stiv)?$/.test(d.id);
+    if (d.utenSoemrom || !(remse || /^(Forside|Bakside|side)(-halv)?(-for|-stiv)?$/.test(d.id))) return;
+    var e = aapningMonn(state, d.id) - sa, h0 = d.b.h;
+    var flytt = function (p) { return [p[0], p[1] < 0.01 ? 0 : p[1] + e + (remse && p[1] > h0 - 0.01 ? e : 0)]; };
+    d.b = { x: d.b.x, y: d.b.y, w: d.b.w, h: h0 + (remse ? 2 : 1) * e };
+    d.soem = { x: d.soem.x, y: d.soem.y + e, w: d.soem.w, h: d.soem.h };
+    d.poly = d.poly.map(flytt);
+    ['soemPoly', 'halvPoly'].forEach(function (k) {
+      if (d[k]) d[k] = d[k].map(function (p) { return [p[0], Math.max(0, p[1] + e)]; });
+    });
+    if (d.dekorFelt) d.dekorFelt = Object.assign({}, d.dekorFelt, { y: d.dekorFelt.y + e });
+    if (d.brettLinjerHorisontale) d.brettLinjerHorisontale = d.brettLinjerHorisontale.map(function (y) { return y + e; });
+    d.merkelapper = d.merkelapper.map(function (m) { return Object.assign({}, m, { y: m.y + e }); });
+    if (a.type === 'kant' && aapningMonn(state, d.id) > 0) {
+      d.aapningLinjer = remse ? [d.soem.y, d.soem.y + d.soem.h] : [d.soem.y];
+      d.aapningTekst = 'Åpning: brett kanten inn her (' + String(Math.round(a.monn) / 10).replace('.', ',') + ' cm)';
+    } else if (a.type === 'baand') {
+      d.aapningTekst = 'Åpning: ferdig kant, kantes med bånd';
+    }
+  });
+}
+function beleggDeler(state) {
+  if (ettStykkePaa(state) || aapning(state).type !== 'belegg') return [];
+  var b = state.base, sa = b.soemrom, h = aapning(state).monn, ut = [];
+  function remse(id, navn, w) {
+    ut.push(lagBrikke({ id: id, navn: navn, klippAntall: 2, b: { x: 0, y: 0, w: w + 2 * sa, h: h + 2 * sa }, soem: { x: sa, y: sa, w: w, h: h }, ingenAvPaa: true }));
+  }
+  remse('belegg', 'Belegg til for- og bakside', b.bredde);
+  if (b.konstruksjon === 'kile') remse('belegg-side', 'Belegg til sidene', b.dybde);
+  return ut;
+}
 function ettStykkePaa(state) {
   var b = state.base, l = state.details.lukning;
-  return !!(l && l.klaff && l.ettStykke && l.type !== 'glidelaas' && b.konstruksjon === 'flat' && !b.brett);
+  return !!(l && l.klaff && l.ettStykke && l.type !== 'glidelaas' && b.konstruksjon === 'flat' && !b.brett && !ryggsekkPaa(state));
 }
 function dekorPaa(state) {
   return !!(state.details.dekor && state.details.dekor.paa && !state.base.brett);
@@ -2327,6 +2455,7 @@ function valider(state) {
   if (b.soemtype === 'fransk' && sa < 12) advarsler.push('Fransk søm blir finest med minst 12 mm sømrom (1,2 cm). Øk sømrommet, eller hold deg til vanlig søm.');
   if (b.soemtype === 'innbrettet' && sa < 10) advarsler.push('Innbrettet kant blir finest med minst 10 mm sømrom (1 cm). Øk sømrommet, eller hold deg til vanlig søm.');
   if (b.soemtype === 'flatfell' && sa < 15) advarsler.push('Flatfellsøm blir best med minst 15 mm sømrom (1,5 cm), slik at det ene sømrommet rekker rundt det andre. Øk sømrommet, eller hold deg til vanlig søm.');
+  if (ryggsekkPaa(state) && 2 * d.hank.bredde + 50 > W) advarsler.push('Skulderstroppene er for brede til å sitte ved siden av hverandre på ryggsekken. Gjør dem smalere, eller gjør ryggsekken bredere.');
   if (d.hank.paa) {
     if (!(d.hank.lengde >= 50 && d.hank.lengde <= 2000)) advarsler.push('Hanklengde må være mellom 5 cm og 200 cm.');
     if (!(d.hank.bredde >= 15 && d.hank.bredde <= 120)) advarsler.push('Hankbredde må være mellom 1,5 cm og 12 cm.');
@@ -2397,10 +2526,13 @@ function valider(state) {
   /* v0.6.9: lukning av vesken */
   if (d.lukning) {
     if (d.lukning.klaff && (LUKKE_VALG.indexOf(d.lukning.type) >= 0 ? d.lukning.type : 'aapen') === 'aapen') {
-      advarsler.push('Klaffen trenger noe å lukke med: velg ett av de andre valgene under «Lukning av vesken».');
+      advarsler.push('Klaffen trenger noe å lukke med: velg ett av de andre valgene under «Åpning og lukning».');
     }
-    if (d.lukning.klaff && (d.lukning.klaffHoyde || 100) > H) {
+    if (d.lukning.klaff && (d.lukning.klaffHoyde || 100) > H + klaffOver(state)) {
       advarsler.push('Klaffen er lengre enn vesken er høy – da blir den for stor. Sett klaffens høyde lavere.');
+    }
+    if (d.lukning.klaff && klaffOver(state) && (d.lukning.klaffHoyde || 100) < klaffOver(state) + 40) {
+      advarsler.push('Klaffen er for kort: den må gå over veskens dybde og minst 4 cm ned på forsiden. Sett klaffens høyde til minst ' + ((klaffOver(state) + 40) / 10).toFixed(1).replace('.', ',') + ' cm.');
     }
   }
   return advarsler;
@@ -2444,7 +2576,8 @@ function tekstInnstillinger(s) {
     filnavn: taall(sr.filnavn, 12, 5, 40)
   };
   var fo = ['sans-serif', 'serif', 'monospace'].indexOf(t.font) >= 0 ? t.font : 'sans-serif';
-  return { x: x, y: y, storrelse: storrelser.delnavn, storrelser: storrelser, font: fo };
+  return { x: x, y: y, storrelse: storrelser.delnavn, storrelser: storrelser, font: fo,
+           retning: ['tvers', 'langs'].indexOf(t.retning) >= 0 ? t.retning : 'auto' };
 }
 
 function lagBrikke(opt) {
@@ -2500,7 +2633,7 @@ function delNokkel(id) {
   if (id === 'Bakside' || id === 'Bakside-halv') return 'bakside';
   if (id === 'bunn' || id === 'bunn-halv' || id === 'bunnside') return 'bunn';
   if (id === 'side') return 'side';
-  if (id === 'hank') return 'hank';
+  if (id === 'hank' || id === 'hank-nedre' || id === 'hank-loekke') return 'hank';
   return id;
 }
 
@@ -2911,7 +3044,7 @@ function byggDelerAlle(state) {
     /* v0.6.9: hanketype – hanke (to like hanker), skulderstropp
        (én lang rem) eller justerbar stropp med spenne */
     var htype = HANKTYPE_VALG.indexOf(d.hank.type) >= 0 ? d.hank.type : 'baer';
-    var antallHanke = (htype === 'baer') ? 2 : 1;
+    var antallHanke = (htype === 'baer' || htype === 'ryggsekk') ? 2 : 1;
     var hl = d.hank.lengde + 2 * sa;
     var hb, brettLinjer = null, hankNavn, hankSoem;
     if (teknikk === 'dobbel') {
@@ -2950,7 +3083,21 @@ function byggDelerAlle(state) {
       hankBrikke.navn = 'Skulderstropp, justerbar (med spenne)';
       hankBrikke.merkelapper.push({ x: sa, y: sa, w: hb - 2 * sa, h: Math.min(60, Math.max(20, d.hank.lengde / 4)), tekst: 'Spenne her: lag en løkke, tre stroppen gjennom og sy fast enden' });
     }
+    if (htype === 'ryggsekk') hankBrikke.navn = hankBrikke.navn.replace('Hank', 'Skulderstropp');
     deler.push(hankBrikke);
+    /* v0.6.38: ryggsekk – de nedre stroppene går gjennom spennene på
+       skulderstroppene, og bærehanken sitter mellom dem. Begge
+       brettes på midten. */
+    if (htype === 'ryggsekk') [
+      { id: 'hank-nedre', navn: 'Nedre stropp (går gjennom spennen)', antall: 2, bredde: RYGGSEKK_NEDRE, lengde: 350 },
+      { id: 'hank-loekke', navn: 'Bærehank øverst (brettes på midten)', antall: 1, bredde: 30, lengde: 200 }
+    ].forEach(function (o) {
+      deler.push(lagBrikke({
+        id: o.id, navn: o.navn, klippAntall: o.antall,
+        b: { x: 0, y: 0, w: 2 * o.bredde + 2 * sa, h: o.lengde + 2 * sa },
+        soem: { x: sa, y: sa, w: 2 * o.bredde, h: o.lengde }, brettAxe: 'x', brettLinjer: [sa + o.bredde], ingenAvPaa: true
+      }));
+    });
   }
   /* Egne delnavn fra brukeren (state.delerNavn) overstyrer standardnavnene */
   if (state.delerNavn) {
@@ -2964,11 +3111,12 @@ function byggDelerAlle(state) {
      Fôrbitene arver formen (også avrundede hjørner og brett), men
      uten dekorasjonsfelt. De har navnefelt, men ikke av/på-valg. */
   if (d.for && d.for.paa) {
-    ['Forside', 'Bakside', 'ettStykke'].forEach(function (hoved) {
+    /* v0.6.38: bunn og sider får også fôr, ellers kan ikke åpningen sys sammen med fôret */
+    ['Forside', 'Bakside', 'ettStykke', 'bunn', 'side', 'bunnside'].forEach(function (hoved) {
       var kilde = deler.filter(function (x) { return x.id === hoved || x.id === hoved + '-halv'; })[0];
       if (!kilde) return;
       deler.push(lagBrikke({
-        id: kilde.id + '-for', navn: kilde.navn + ' (fôr)', klippAntall: 1,
+        id: kilde.id + '-for', navn: kilde.navn + ' (fôr)', klippAntall: kilde.klippAntall,
         b: kilde.b, poly: kilde.poly, soem: kilde.soem,
         /* v0.6.32: sømlinje og hjørnemerker følger med til fôret */
         soemPoly: kilde.soemPoly, halvPoly: kilde.halvPoly,
@@ -3254,19 +3402,40 @@ function byggDelerAlle(state) {
       soem: { x: sa, y: sa, w: W, h: kh }, ingenAvPaa: true
     }));
   }
+  /* v0.6.38: her festes ryggsekkstroppene på baksiden */
+  if (ryggsekkPaa(state)) {
+    var rygg = deler.filter(function (x) { return x.id.indexOf('Bakside') === 0 && !/-for$/.test(x.id); })[0];
+    if (rygg && delErPaa(state, 'hank')) {
+      var rb = d.hank.bredde, midt = panelB / 2, ry = sa + H - 40 - (b.konstruksjon === 'boxed' ? hjorneSide(state) : 0);
+      if (b.konstruksjon !== 'boxed' && soemRadius(state) > 0) ry -= soemRadius(state);
+      ry = Math.max(sa + 60, ry);
+      rygg.merkelapper.push(
+        { x: midt - 20, y: sa, w: 40, h: 20, tekst: 'Bærehank' },
+        { x: midt + 25, y: sa, w: rb, h: 40, tekst: 'Skulderstropp her' },
+        { x: sa + W - RYGGSEKK_NEDRE, y: ry, w: RYGGSEKK_NEDRE, h: 30, tekst: 'Nedre stropp' });
+      /* Ved «klipp mot brett» ligger de to sidene oppå hverandre */
+      if (!b.brett) rygg.merkelapper.push(
+        { x: midt - 25 - rb, y: sa, w: rb, h: 40, tekst: 'Skulderstropp her' },
+        { x: sa, y: ry, w: RYGGSEKK_NEDRE, h: 30, tekst: 'Nedre stropp' });
+    }
+  }
   /* v0.6.9: merker for veskens lukning – på forside, bakside og klaff */
   if (d.lukning) {
     var lt = (LUKKE_VALG.indexOf(d.lukning.type) >= 0) ? d.lukning.type : 'aapen';
-    var khM = Math.max(30, d.lukning.klaffHoyde || 100);
+    var khM = Math.max(30, d.lukning.klaffHoyde || 100), aapn = aapning(state).type;
+    /* v0.6.38: kanalen lages på ulike måter etter kanten rundt åpningen */
+    var snorTekst = aapn === 'kant' ? 'Kanal til snor: brett kanten inn, sy 25 mm under bretten, og trekk snoren gjennom'
+      : (aapn === 'baand' ? 'Kanal til snor: sy på et bånd her, og trekk snoren gjennom' : 'Kanal til snor: sy to sømmer med 20 mm mellom, og trekk snoren gjennom');
     var fsLk = deler.filter(function (x) { return x.id.indexOf('Forside') === 0 && !/-for$/.test(x.id); })[0];
     var bkLk = deler.filter(function (x) { return x.id.indexOf('Bakside') === 0 && !/-for$/.test(x.id); })[0];
     if (d.lukning.klaff) {
-      if (bkLk) bkLk.merkelapper.push({ x: sa, y: sa, w: W, h: 15, lukking: 'aapen', tekst: 'Klaffen sys her (i topp-sømmen)' });
+      if (bkLk) bkLk.merkelapper.push({ x: sa, y: sa, w: W, h: 15, lukking: 'aapen', tekst: aapn === 'soem' || aapn === 'belegg' ? 'Klaffen sys her (i topp-sømmen)' : 'Klaffen sys utenpå her' });
       var klaffB = deler.filter(function (x) { return x.id === 'klaff'; })[0];
       /* v0.6.12: alle klaffelukninger (også snor) merkes her */
       if (klaffB && lt !== 'aapen' && lt !== 'glidelaas') klaffLukkeMerke(klaffB, lt, W, sa);
       if (fsLk && (lt === 'trykknapp' || lt === 'velcro' || lt === 'knapp')) {
-        var mLukY = sa + Math.max(20, khM - 20);
+        /* v0.6.38: med bunn og sider går klaffen først over dybden */
+        var mLukY = sa + Math.max(20, khM - 20 - klaffOver(state));
         if (lt === 'velcro') fsLk.merkelapper.push({ x: sa + 15, y: mLukY, w: W - 30, h: 25, lukking: 'velcro', tekst: 'Velcrobånd her (mot klaffen)' });
         else fsLk.merkelapper.push({ x: sa + W / 2 - 20, y: mLukY, w: 40, h: 50, lukking: lt, tekst: (lt === 'trykknapp' ? 'Trykknapp' : 'Knapp') + ' her (mot klaffen)' });
       }
@@ -3294,13 +3463,13 @@ function byggDelerAlle(state) {
     } else if (lt !== 'aapen' && !d.lukning.klaff) {
       if (fsLk) {
         if (lt === 'velcro') fsLk.merkelapper.push({ x: sa + 15, y: sa, w: W - 30, h: 25, lukking: 'velcro', tekst: 'Velcrobånd her (under kanten)' });
-        else if (lt === 'snor') fsLk.merkelapper.push({ x: sa, y: sa, w: W, h: 25, lukking: 'snor', tekst: 'Snorhemm her: brett 20 mm kant til en kanal, trekk snoren gjennom' });
+        else if (lt === 'snor') fsLk.merkelapper.push({ x: sa, y: sa, w: W, h: 25, lukking: 'snor', tekst: snorTekst });
         else fsLk.merkelapper.push({ x: sa + W / 2 - 20, y: sa, w: 40, h: 50, lukking: lt, tekst: (lt === 'trykknapp' ? 'Trykknapp her' : 'Knapp her') });
       }
       if (bkLk) {
         if (lt === 'velcro') bkLk.merkelapper.push({ x: sa + 15, y: sa, w: W - 30, h: 25, lukking: 'velcro', tekst: 'Velcrobånd her (under kanten)' });
         else if (lt === 'knapp') bkLk.merkelapper.push({ x: sa + W / 2 - 20, y: sa, w: 40, h: 50, lukking: 'knapp', tekst: 'Løkke her (til knappen)' });
-        else if (lt === 'snor') bkLk.merkelapper.push({ x: sa, y: sa, w: W, h: 25, lukking: 'snor', tekst: 'Snorhemm her: brett 20 mm kant til en kanal, trekk snoren gjennom' });
+        else if (lt === 'snor') bkLk.merkelapper.push({ x: sa, y: sa, w: W, h: 25, lukking: 'snor', tekst: snorTekst });
         else bkLk.merkelapper.push({ x: sa + W / 2 - 20, y: sa, w: 40, h: 50, lukking: 'trykknapp', tekst: 'Trykknapp her' });
       }
     }
@@ -3350,7 +3519,7 @@ function byggDelerAlle(state) {
         });
         stiv.merkelapper.push({
           x: 10, y: 10,
-          w: Math.max(20, Math.min(40, sB.w - 20)), h: Math.max(15, Math.min(30, sB.h - 20)),
+          w: Math.max(5, Math.min(40, sB.w - 20)), h: Math.max(15, Math.min(30, sB.h - 20)),
           tekst: (stivType === 'vattering') ?
             'Vattering: klippet uten sømrom, fest innenfor sømlinjen' :
             'Stabilisator: klippet uten sømrom, fest innenfor sømlinjen'
@@ -3363,12 +3532,18 @@ function byggDelerAlle(state) {
           brettLinjerHorisontale: basis.brettLinjerHorisontale || null
         });
         stiv.poly = basis.poly.map(function (p) { return [p[0], p[1]]; });
-        stiv.merkelapper.push({ x: 10, y: 10, w: 40, h: 30, tekst: (stivType === 'vattering') ? 'Vattering: legg mot hovedstoffet og sy fast med lange sting' : 'Stabilisator: sys fast i sømrommet' });
+        stiv.merkelapper.push({ x: 10, y: 10, w: Math.max(5, Math.min(40, basis.b.w - 20)), h: 30, tekst: (stivType === 'vattering') ? 'Vattering: legg mot hovedstoffet og sy fast med lange sting' : 'Stabilisator: sys fast i sømrommet' });
       }
       deler.push(stiv);
       });
     });
   }
+  beleggDeler(state).forEach(function (x) {
+    var navn = state.delerNavn && state.delerNavn[x.id];
+    if (navn && String(navn).trim()) x.navn = String(navn).trim();
+    deler.push(x);
+  });
+  justerAapning(state, deler);
   return deler;
 }
 
@@ -3407,17 +3582,22 @@ function delerPaaArk(state, deler) {
       return;
     }
     if (!h.klippTekst) h.klippTekst = 'Klipp ' + h.klippAntall + 'x stoff';
+    if (h.aapningLinjer && !x.utenSoemrom) {
+      var brettNavn = m[2] === 'for' ? 'Fôr' : (d.stivhet.type === 'vattering' ? 'Vattering' : 'Stabilisator');
+      h.klippTillegg = (h.klippTillegg ? h.klippTillegg + '. ' : '') + brettNavn + ': klipp av ved brettelinjen øverst';
+    }
     if (m[2] === 'for') {
       h.klippTekst += ' + ' + x.klippAntall + 'x fôr';
       x.merkelapper.forEach(function (mk) {
         var nytt = {};
         for (var n in mk) nytt[n] = mk[n];
         nytt.tekst += ' (på fôret)';
+        nytt.y += h.soem.y - x.soem.y; /* fôret kan ha annen monn øverst */
         h.merkelapper.push(nytt);
       });
     } else {
       h.klippTekst += ' + ' + x.klippAntall + 'x ' + (d.stivhet.type === 'vattering' ? 'vattering' : 'stabilisator');
-      if (x.utenSoemrom) h.klippTillegg = (d.stivhet.type === 'vattering' ? 'Vattering' : 'Stabilisator') + ': klipp til slutt, langs sømlinjen';
+      if (x.utenSoemrom) h.klippTillegg = (h.klippTillegg ? h.klippTillegg + '. ' : '') + (d.stivhet.type === 'vattering' ? 'Vattering' : 'Stabilisator') + ': klipp til slutt, langs sømlinjen';
     }
   });
   return ut;
@@ -3674,11 +3854,14 @@ function omkretsMatch(state) {
 }
 
 /* ---------- 2D-pakking (radvis, 20 mm mellomrom) ---------- */
-function pakkDeler(deler, margin, gap, papir) {
+var PAKK_STEG = 1500;
+var pakkMinne = []; /* de siste søkene, så like tegninger ikke regnes ut på nytt */
+function pakkDeler(deler, margin, gap, papir, snu) {
   margin = margin || 25; gap = gap || 20;
+  deler.forEach(function (d) { d.snudd = false; });
   /* Bærekraftig pakking (v0.2.5): delene plasseres tett uten å berøre
      hverandre (gap). Høyeste del først. Når papirformatet er kjent
-     (flislagt A4/A3) søker vi eksakt etter plasseringen som gir
+     (flislagt A4/A3) søker vi etter plasseringen som gir
      FÆRREST utskriftsark; uten format minimeres arkets areal. */
   var sortert = deler.slice().sort(function (a, b2) {
     return (b2.b.h - a.b.h) || (b2.b.w - a.b.w);
@@ -3706,65 +3889,83 @@ function pakkDeler(deler, margin, gap, papir) {
 
   var plasseringer = [];
   if (papir && sortert.length) {
-    /* Eksakt søk: prøv alle fornuftige plasseringer (himmellinje-platåer
-       og fliskanter), behold den som gir færrest utskriftsark. */
+    /* Søket prøver plassene langs himmellinjen og ved fliskantene, og
+       beholder den plasseringen som gir færrest utskriftsark. */
     var dx = margin, dy = margin + (papir.dy || 0);
+    /* En kant som treffer en flisgrense nøyaktig tegnes i begge rutene,
+       så grenseruten må telles med – ellers skrives det ut flere ark
+       enn søket tror. */
     function fliserAv(x, y, w, h) {
       var ut = [];
-      /* En kant som treffer en flisgrense nøyaktig tegnes i begge rutene
-         (klippingen er inkluderende), så grenseruten må telles med –
-         ellers skrives det ut flere ark enn søket tror. */
       var c0 = Math.floor((x + dx - 0.01) / papir.w), c1 = Math.floor((x + dx + w + 0.01) / papir.w);
       var r0 = Math.floor((y + dy - 0.01) / papir.h), r1 = Math.floor((y + dy + h + 0.01) / papir.h);
-      for (var c = c0; c <= c1; c++) for (var r = r0; r <= r1; r++) ut.push(c + ',' + r);
+      for (var c = c0; c <= c1; c++) for (var r = r0; r <= r1; r++) ut.push(c * 1000 + r);
       return ut;
     }
-    var besteAnt = Infinity, bestePos = null;
-    /* v0.6.30: med mange deler og verktøy på blir søket fryktelig
-       stort, og appen virker da frossen i titalls sekunder. Søket får
-       derfor et budsjett av steg: stopper det i tide, brukes den beste
-       plasseringen som er funnet så langt. Dybdesøket prøver de mest
-       lovende kandidatene først, så bremsen merkes bare når det er
-       mange deler, og da er resultatet likevel godt nok til utskrift. */
-    var sokBudsjett = 30000;
-    function kandidater(himmel, w) {
-      var cands = [], brems = 0;
-      himmel.forEach(function (s) { brems = Math.max(brems, s.x); if (cands.indexOf(s.x) < 0) cands.push(s.x); });
-      for (var k = 1; k * papir.w - dx <= brems + w; k++) {
-        var bx = k * papir.w - dx;
-        if (bx >= 0 && cands.indexOf(bx) < 0) cands.push(bx);
+    /* v0.6.38: med snu = true prøves hver del også en kvart omgang
+       dreid. Uten snu prøves bare den vanlige retningen. Det første
+       søket er alltid uten dreining, så dreide deler brukes bare når
+       de faktisk sparer ark. Hvert søk har et budsjett av steg, så
+       appen ikke fryser når det er mange deler. */
+    var beste = { ant: Infinity, pos: null };
+    var nokkel = JSON.stringify([papir, margin, gap, !!snu, sortert.map(function (d) { return [d.b.w, d.b.h]; })]);
+    var kjent = pakkMinne.filter(function (m) { return m.nokkel === nokkel; })[0];
+    function sokMed(rekke, dreie, budsjett) {
+      function plasser(himmel, d, dreid, union) {
+        var bw = dreid ? d.b.h : d.b.w, bh = dreid ? d.b.w : d.b.h, w = bw + gap;
+        var xer = [], brems = 0;
+        function xTil(x) { if (x >= 0 && xer.indexOf(x) < 0) xer.push(x); }
+        himmel.forEach(function (p) { brems = Math.max(brems, p.x); xTil(p.x); });
+        for (var k = 1; k * papir.w - dx <= brems + w; k++) xTil(k * papir.w - dx + 1);
+        var ut = [];
+        xer.forEach(function (x) {
+          var topp = himmelTopp(himmel, x, w);
+          /* rett under det som ligger over, eller fra toppen av neste ark */
+          var neste = Math.ceil((topp + dy) / papir.h) * papir.h - dy + 1;
+          [topp, neste].forEach(function (y, nr) {
+            var f = fliserAv(x, y, bw, bh), nye = 0;
+            f.forEach(function (q) { if (!union[q]) nye++; });
+            if (nr && nye >= ut[ut.length - 1].nye) return;
+            ut.push({ x: x, y: y, w: w, h: bh + gap, dreid: dreid, fliser: f, nye: nye });
+          });
+        });
+        return ut;
       }
-      return cands;
-    }
-    function sok(idx, himmel, union, pos, ant) {
-      if (sokBudsjett <= 0) return;
-      sokBudsjett--;
-      if (idx >= sortert.length) {
-        if (ant < besteAnt) { besteAnt = ant; bestePos = pos.slice(); }
-        return;
+      function sok(idx, himmel, union, pos, ant) {
+        if (budsjett-- <= 0) return;
+        if (idx >= rekke.length) {
+          if (ant < beste.ant) beste = { ant: ant, pos: pos.slice() };
+          return;
+        }
+        var d = rekke[idx];
+        var cands = plasser(himmel, d, false, union);
+        if (dreie && Math.abs(d.b.w - d.b.h) > 1) cands = cands.concat(plasser(himmel, d, true, union));
+        cands.sort(function (a, b2) { return a.nye - b2.nye || (a.y + a.h) - (b2.y + b2.h) || a.x - b2.x; });
+        cands.forEach(function (kand) {
+          if (ant + kand.nye >= beste.ant) return; /* flere ark gir aldri bedre */
+          var nyUnion = Object.assign({}, union);
+          kand.fliser.forEach(function (f) { nyUnion[f] = true; });
+          pos.push({ d: d, x: kand.x, y: kand.y, dreid: kand.dreid });
+          sok(idx + 1, himmelOppdater(himmel, kand.x, kand.y, kand.w, kand.h), nyUnion, pos, ant + kand.nye);
+          pos.pop();
+        });
       }
-      if (ant >= besteAnt) return; /* beskjæring: flere ark gir aldri bedre */
-      var d = sortert[idx];
-      var w = d.b.w + gap, h = d.b.h + gap;
-      var cands = kandidater(himmel, w).map(function (x) {
-        var y = himmelTopp(himmel, x, w);
-        var nye = 0;
-        fliserAv(x, y, d.b.w, d.b.h).forEach(function (f) { if (!union[f]) nye++; });
-        return { x: x, y: y, nye: nye };
-      });
-      cands.sort(function (a, b2) { return a.nye - b2.nye || a.x - b2.x || a.y - b2.y; });
-      cands.forEach(function (kand) {
-        if (ant + kand.nye >= besteAnt) return;
-        var nyUnion = {};
-        for (var kk in union) nyUnion[kk] = true;
-        fliserAv(kand.x, kand.y, d.b.w, d.b.h).forEach(function (f) { nyUnion[f] = true; });
-        pos.push({ x: kand.x, y: kand.y });
-        sok(idx + 1, himmelOppdater(himmel, kand.x, kand.y, w, h), nyUnion, pos, ant + kand.nye);
-        pos.pop();
-      });
+      sok(0, [{ x: 0, y: 0 }], {}, [], 0);
     }
-    sok(0, [{ x: 0, y: 0 }], {}, [], 0);
-    plasseringer = bestePos || sortert.map(function () { return { x: 0, y: 0 }; });
+    if (kjent) beste = { pos: kjent.pos.map(function (p) { return { d: sortert[p.nr], x: p.x, y: p.y, dreid: p.dreid }; }) };
+    else {
+      var etterAreal = sortert.slice().sort(function (a, b2) { return b2.b.w * b2.b.h - a.b.w * a.b.h; });
+      var etterLengde = sortert.slice().sort(function (a, b2) { return Math.max(b2.b.w, b2.b.h) - Math.max(a.b.w, a.b.h); });
+      var rekker = [sortert, etterAreal, etterLengde];
+      rekker.forEach(function (rk) { sokMed(rk, false, PAKK_STEG); });
+      if (snu) rekker.forEach(function (rk) { sokMed(rk, true, PAKK_STEG); });
+      pakkMinne.unshift({ nokkel: nokkel, pos: beste.pos.map(function (p) { return { nr: sortert.indexOf(p.d), x: p.x, y: p.y, dreid: p.dreid }; }) });
+      pakkMinne.length = Math.min(pakkMinne.length, 6);
+    }
+    beste.pos.forEach(function (p) {
+      p.d.snudd = p.dreid;
+      plasseringer[sortert.indexOf(p.d)] = { x: p.x, y: p.y };
+    });
   } else {
     /* Uten format (storformat/projektor): grådig minst fotavtrykk */
     var himmel = [{ x: 0, y: 0 }];
@@ -3804,10 +4005,13 @@ function pakkDeler(deler, margin, gap, papir) {
   var maksB = 0, maksH = 0;
   sortert.forEach(function (d, i) {
     d.pos = { x: plasseringer[i].x + margin, y: plasseringer[i].y + margin };
-    if (plasseringer[i].x + d.b.w > maksB) maksB = plasseringer[i].x + d.b.w;
-    if (plasseringer[i].y + d.b.h > maksH) maksH = plasseringer[i].y + d.b.h;
+    maksB = Math.max(maksB, plasseringer[i].x + (d.snudd ? d.b.h : d.b.w));
+    maksH = Math.max(maksH, plasseringer[i].y + (d.snudd ? d.b.w : d.b.h));
   });
-  return { w: maksB + margin * 2, h: maksH + margin * 2 };
+  /* Mållinjene står til høyre for og under delene. Ved flislegging
+     trenger de plass der, selv om margen er liten. */
+  var ytre = papir ? 30 : margin;
+  return { w: maksB + margin + ytre, h: maksH + margin + ytre };
 }
 
 /* ---------- Stoffberegning ---------- */
@@ -4470,6 +4674,7 @@ if (typeof module !== 'undefined' && module.exports) {
               if (pk && pk.type === undefined) { pk.type = LOMMETYPE_VALG[k][0]; pk.dybde = 30; }
             });
           }
+          if (!s.details.aapning) s.details.aapning = std.details.aapning;
           if (!s.details.stivhet) s.details.stivhet = std.details.stivhet;
           if (s.details.stivhet && !s.details.stivhet.soemrom) s.details.stivhet.soemrom = 'med';
           if (!s.details.stoffvelg) s.details.stoffvelg = std.details.stoffvelg;
@@ -4547,6 +4752,43 @@ if (typeof module !== 'undefined' && module.exports) {
     var rund = rs > 0 && rs >= maks && maksRunding(state) >= state.base.bredde / 2 - 0.5;
     $('avrundingVerdi').textContent = rs === 0 ? 'rette hjørner' : (rund ? 'helt rund bunn' : formatMm(rs, state.enhet));
   }
+  /* v0.6.38: åpningen. Skjemaet viser det som gjelder nå, og bare det
+     brukeren selv endrer, lagres – for vesker med og uten fôr hver for seg. */
+  function visAapning() {
+    var sak = aapningSak(state), a = aapning(state), v = state.details.aapning[sak], sel = $('fAapning'), sl = $('fAapningMonn');
+    ['soem', 'kant', 'belegg', 'baand'].forEach(function (t) { valgMulig('fAapning', t, AAPNING_VALG[sak].indexOf(t) >= 0); });
+    var std = aapningStandard(state, '').type;
+    for (var i = 0; i < sel.options.length; i++) {
+      var o = sel.options[i];
+      o.textContent = (o.value === 'kant' && sak === 'med' ? 'Ytterstoffet brettes over fôret' : AAPNING_NAVN[o.value]) + (o.value === std ? ' (standard)' : '');
+    }
+    sel.value = a.type;
+    sel.dataset.vist = a.type;
+    sel.dataset.sak = sl.dataset.sak = sak;
+    sl.min = String(a.min);
+    sl.max = String(Math.max(a.min, Math.floor(Math.min(100, state.base.hoyde / 2))));
+    sl.value = String(a.monn);
+    sl.dataset.vist = sl.value;
+    var ett = ettStykkePaa(state);
+    visRad('radAapning', !ett);
+    visRad('radAapningMonn', !ett && (a.type === 'kant' || a.type === 'belegg'));
+    visRad('radAapningStandard', !ett && !!(v.type || v.monn));
+    $('merkAapning').textContent = sak === 'med' ? 'Kanten rundt åpningen, med fôr' : 'Kanten rundt åpningen, uten fôr';
+    $('merkAapningMonn').textContent = a.type === 'belegg' ? 'Høyde på belegget' : 'Hvor mye som brettes inn';
+    $('aapningMonnVerdi').textContent = formatMm(a.monn, state.enhet) + (v.monn ? '' : ' (standard)');
+    forklar('hintAapning', FORKLARING.aapning[sak][a.type]);
+  }
+  function lesAapning() {
+    var sel = $('fAapning'), sl = $('fAapningMonn');
+    if (!sel.dataset.sak) return;
+    var v = state.details.aapning[sel.dataset.sak];
+    if (sel.value && sel.value !== sel.dataset.vist) {
+      v.type = sel.value === AAPNING_VALG[sel.dataset.sak][0] ? '' : sel.value;
+      v.monn = 0; /* hver type har sin egen standard */
+    } else if (sl.value !== sl.dataset.vist) v.monn = Number(sl.value) || 0;
+    sel.dataset.vist = sel.value;
+    sl.dataset.vist = sl.value;
+  }
   function lesRunding() {
     var el = $('fAvrunding'), a = state.base.avrundet, v = Number(el.value) || 0;
     if (el.value === el.dataset.vist) {
@@ -4569,7 +4811,7 @@ if (typeof module !== 'undefined' && module.exports) {
   var MAAL_SLIDERE = [
     koble('fBredde', 50, 600), koble('fHoyde', 50, 600), koble('fDybde', 10, 300),
     koble('fHankLengde', 100, 1500, 10), koble('fHankBredde', 15, 80),
-    koble('fKlaffHoyde', 30, function () { return state.base.hoyde; }),
+    koble('fKlaffHoyde', 30, function () { return state.base.hoyde + klaffOver(state); }),
     koble('fInnerB', 30, lommeB), koble('fInnerH', 30, lommeH), koble('fInnerRadius', 0, halvLomme('inner')),
     koble('fTelefonB', 40, lommeB), koble('fTelefonH', 60, lommeH),
     koble('fYterB', 30, lommeB), koble('fYterH', 30, function () { return lommeH() - 30; }), koble('fYterRadius', 0, halvLomme('yter')),
@@ -4674,6 +4916,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   function fyllSkjema() {
     alleValgTilbake();
+    delete $('fAapning').dataset.sak;
     var e = state.enhet;
     /* v0.6.7: feltvisning i verktøypanelet (én eller to kolonner) */
     $('panel').classList.toggle('en-kolonne', state.ui.panelKolonner === 'en');
@@ -4841,6 +5084,8 @@ if (typeof module !== 'undefined' && module.exports) {
     $('fDesignVersjon').value = state.ui.designVersjon || '';
     $('velgProfilSkriver').value = state.ui.profilSkriver;
     $('velgProfilPlotter').value = state.ui.profilPlotter;
+    $('velgPlotterArk').value = state.ui.plotterArk || 'a3';
+    $('cSnuDeler').checked = state.ui.snuDeler !== false;
     $('velgMatte').value = state.ui.matte;
     $('cDashSegmenter').checked = state.ui.dashSegmenter;
     var tIf = tekstInnstillinger(state);
@@ -4852,6 +5097,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('fTekstTittel').value = String(tIf.storrelser.tittel);
     $('fTekstFilnavn').value = String(tIf.storrelser.filnavn);
     $('fTekstFont').value = tIf.font;
+    $('fTekstRetning').value = tIf.retning;
     oppdaterTekstVerdier();
     $('eksportNavn').value = state.ui.eksportNavn || '';
     oppdaterEnhetMerker();
@@ -4881,7 +5127,7 @@ if (typeof module !== 'undefined' && module.exports) {
     /* v0.6.26: «Tekst på arket» – leses med clamp via hjelperen */
     state.ui.tekstPlass = { x: Number($('fTekstX').value), y: Number($('fTekstY').value), storrelse: Number($('fTekstStorrelse').value),
       storrelser: { delnavn: Number($('fTekstStorrelse').value), etikett: Number($('fTekstEtikett').value), merker: Number($('fTekstMerker').value), tittel: Number($('fTekstTittel').value), filnavn: Number($('fTekstFilnavn').value) },
-      font: $('fTekstFont').value };
+      font: $('fTekstFont').value, retning: $('fTekstRetning').value };
     state.ui.tekstPlass = tekstInnstillinger(state);
     oppdaterTekstVerdier();
     state.base.bredde = Math.max(1, feltMm('fBredde', 0, e));
@@ -4943,6 +5189,7 @@ if (typeof module !== 'undefined' && module.exports) {
     state.details.dekor.paaBak = $('fDekorBak').checked;
     if (!state.base.avrundet) state.base.avrundet = { paa: false, radius: 30 };
     lesRunding();
+    lesAapning();
     state.base.kileSammenhengende = $('fKileSammenhengende').checked;
     if (!state.details.for) state.details.for = { paa: false };
     state.details.for.paa = $('fForOn').checked;
@@ -5067,6 +5314,8 @@ if (typeof module !== 'undefined' && module.exports) {
     state.ui.stoffbredde = parseInt($('velgStoffbredde').value, 10) || 145;
     state.ui.profilSkriver = $('velgProfilSkriver').value;
     state.ui.profilPlotter = $('velgProfilPlotter').value;
+    state.ui.plotterArk = $('velgPlotterArk').value;
+    state.ui.snuDeler = $('cSnuDeler').checked;
     state.ui.matte = $('velgMatte').value;
     state.ui.dashSegmenter = $('cDashSegmenter').checked;
     state.ui.saks = $('velgSaks').value;
@@ -5098,6 +5347,7 @@ if (typeof module !== 'undefined' && module.exports) {
       baer: 'To like hanker sys fast i toppen, én på hver side.',
       skulder: 'Én lang rem over skulderen. Ca. 70 cm passer de fleste.',
       justerbar: 'Én rem med spenne. 110–130 cm gir crossbody-lengde. Merket på arket viser hvor spennen skal sitte.',
+      ryggsekk: 'To brede skulderstropper sys fast øverst på baksiden. Sy en spenne i enden av hver. To smale stropper nederst går gjennom spennene, så lengden kan justeres. En liten bærehank sitter i midten. Skulderstropper på 40–50 cm passer de fleste voksne.',
       handledd: 'En kort rem rundt håndleddet, vanlig på småvesker.'
     },
     hankTeknikk: {
@@ -5113,6 +5363,18 @@ if (typeof module !== 'undefined' && module.exports) {
       velcro: 'Holder godt og er lett å justere. Merket viser hvor båndene skal sitte.',
       knapp: 'Knappen sys på den ene siden og løkken på den andre. Merket viser hvor.',
       snor: 'Kanten brettes til en kanal øverst, og snoren trekkes gjennom.'
+    },
+    aapning: {
+      med: {
+        soem: 'Sy fôr og ytterstoff sammen langs åpningen, rett mot rett. La et stykke av bunnsømmen i fôret stå åpent, vend vesken gjennom det, og sy det igjen. Begge deler har vanlig sømrom øverst.',
+        kant: 'Fôret klippes ved ferdig høyde. Ytterstoffet er høyere, brettes over fôret og sys fast. Brett den rå kanten 1 cm inn først.',
+        baand: 'Fôr og ytterstoff klippes ved ferdig høyde, uten sømrom øverst. Sy et bånd rundt begge kantene.'
+      },
+      uten: {
+        kant: 'Brett først den rå kanten 1 cm inn. Brett så kanten inn ved brettelinjen, og sy den fast. Da vises ingen rå kant.',
+        belegg: 'En remse av samme stoff sys til åpningen, brettes inn og sys fast. Gir en stiv og pen kant. Appen lager egne mønsterdeler til belegget.',
+        baand: 'Stoffet klippes ved ferdig høyde, uten sømrom øverst. Sy et bånd rundt den rå kanten.'
+      }
     },
     lukningPlass: {
       topp: 'Glidelåsen sys i toppkanten, der vesken åpnes.',
@@ -5146,6 +5408,7 @@ if (typeof module !== 'undefined' && module.exports) {
       a3: 'Skriv ut i 100 % (skru av «Tilpass til side»), og lim arkene sammen etter merkene. På iPad og iPhone ligger filen i Filer-appen, under Nedlastinger.',
       storformat: 'Hele mønsteret på én side i virkelig størrelse. Be trykkeriet skrive ut i 100 %.',
       idraw: 'Åpne SVG-filen i Inkscape. Den er i virkelig størrelse, så ikke endre målene.',
+      pennArk: 'Åpne SVG-filene i Inkscape, og tegn ett ark om gangen i virkelig størrelse. Lim arkene sammen etter kryssene i hjørnene. ZIP-filen pakkes ut når du åpner den.',
       'cameo-basic': 'Åpne DXF-filen i Silhouette Studio. Gratisutgaven leser ikke SVG.',
       'cameo-designer': 'Åpne SVG-filen i Silhouette Studio. Den er i virkelig størrelse, så ikke endre målene.',
       cricut: 'Last opp SVG-filen i Design Space, og sjekk at målene er riktige før du skjærer.',
@@ -5208,13 +5471,16 @@ if (typeof module !== 'undefined' && module.exports) {
     $('fLukningSkyv').value = String(lk.skyvYv || 0);
     visRad('radKileSammenhengende', kile);
 
+    visAapning();
+
     /* Hank, lukning og klaff */
     visRad('ruteHank', hank);
     visRad('radLukningPlass', lk.type === 'glidelaas');
     visRad('radLukningSkyv', lk.type === 'glidelaas' && lk.plassering === 'flyttbar');
     visRad('radKlaffHoyde', klaff);
     visRad('radKlaffForm', klaff);
-    visRad('radKlaffEttStykke', klaff && flat && !b.brett && lk.type !== 'glidelaas');
+    visRad('radKlaffEttStykke', klaff && flat && !b.brett && lk.type !== 'glidelaas' && !ryggsekkPaa(state));
+    valgMulig('fHankType', 'ryggsekk', !ett);
     valgMulig('velgLukning', 'glidelaas', !ett);
     visRad('radKlaffAvr', klaff && lk.klaffForm === 'rundet');
     visRad('radKlaffAvrH', lk.klaffSym === false);
@@ -5323,7 +5589,7 @@ if (typeof module !== 'undefined' && module.exports) {
     forklar('hintFlaske', merke(lmS2.flaske.type === 'flat' ? 'En dyp lomme til drikkeflaske eller kaffekopp. Den ligger flatt når den er tom.' : LT[lommeType('flaske', lmS2.flaske)], 'forsiden'));
     forklar('hintSideoem', (lmS2.sidesoem.type === 'rund' ? 'Rund bunn samler mindre smuss og er lett å vende. ' : '') + 'To lommeposer sys inn i sidesømmene, så for- og baksiden forblir fri.' + (b.kileSammenhengende ? '' : ' Merket på sidepanelet viser hvor åpningen skal sitte.'));
     forklar('hintLos', F.los[lmS2.los.festing] + ' ' + LT[lommeType('los', lmS2.los) === 'belg' ? 'losBelg' : lommeType('los', lmS2.los)]);
-    forklar('hintFoer', !d.for.paa ? (ett ? 'Det ene av de to like stykkene klippes i fôrstoff.' : 'For- og baksiden klippes én gang til i fôrstoff.') + ' Med fôr kan vesken også få innerlomme og telefonlomme.' : (forSammen ? 'Fôret er like stort som ytterstoffet. Arket viser én mønsterdel, og du bruker den én gang til hvert stoff. Innvendige lommer merkes bare på fôret.' : 'Fôret får egne mønsterdeler på arket. Innvendige lommer merkes på fôret.'));
+    forklar('hintFoer', !d.for.paa ? (ett ? 'Det ene av de to like stykkene klippes i fôrstoff.' : 'Delene til selve vesken klippes én gang til i fôrstoff.') + ' Med fôr kan vesken også få innerlomme og telefonlomme.' : (forSammen ? 'Fôret har samme form som ytterstoffet. Arket viser én mønsterdel, og du bruker den én gang til hvert stoff. Innvendige lommer merkes bare på fôret.' : 'Fôret får egne mønsterdeler på arket. Innvendige lommer merkes på fôret.'));
     forklar('hintStivhet', stivValgt ? F.stivhet[d.stivhet.type === 'vattering' ? 'vattering' : 'stabilisator'][d.stivhet.soemrom === 'uten' ? 'uten' : 'med'] + (stivSammen ? (d.stivhet.soemrom === 'uten' ? ' Klipp stoffet først. Klipp så papiret ned til sømlinjen, og bruk det til stivheten.' : ' Bruk papiret én gang til hvert materiale.') : '') : 'Kryss av delene som skal være stive eller vatterte. Appen lager egne klippebiter til dem.');
 
     function klaffVerdiTekst(id, verdi, autoTekst) {
@@ -5405,7 +5671,7 @@ if (typeof module !== 'undefined' && module.exports) {
      lomme-klaffer, veskeklaffen, hanken, fôret og stivhetsbitene
      har hver sin rute – basisdelene hører til Base-boksen. */
   var DEL_VERKTOY = {
-    'hank': ['detaljer', 'ruteHank'],
+    'hank': ['detaljer', 'ruteHank'], 'hank-nedre': ['detaljer', 'ruteHank'], 'hank-loekke': ['detaljer', 'ruteHank'],
     'innerlomme': ['detaljer', 'ruteInner'],
     'yterlomme': ['detaljer', 'ruteYter'],
     'telefonlomme': ['detaljer', 'ruteTelefon'],
@@ -5917,6 +6183,7 @@ if (typeof module !== 'undefined' && module.exports) {
       { tittel: 'Forside', stoff: sv.forside, matcher: function (x) { return x.id.indexOf('Forside') === 0 && !/-for$/.test(x.id) && !/-stiv$/.test(x.id); } },
       { tittel: 'Bakside og klaff', stoff: sv.bakside, matcher: function (x) { return (x.id.indexOf('Bakside') === 0 && !/-for$/.test(x.id) && !/-stiv$/.test(x.id)) || x.id === 'klaff'; } },
       { tittel: 'Bunn og sidepanel', stoff: sv.bunn, matcher: function (x) { return /^(bunn|bunn-halv|bunnside|side)$/.test(x.id); } },
+      { tittel: 'Belegg til åpningen', stoff: sv.forside, matcher: function (x) { return /^belegg/.test(x.id); } },
       { tittel: 'Hank', stoff: sv.hank, matcher: function (x) { return x.id.indexOf('hank') === 0 && !/-stiv$/.test(x.id); } },
       { tittel: 'Lommer', stoff: sv.lommer, matcher: function (x) { return /lomme|klaff|nokkel/i.test(x.id) && x.id !== 'klaff' && !/-for$/.test(x.id) && !/-stiv$/.test(x.id); } }
     ];
@@ -5940,7 +6207,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var forStk = deler.filter(function (x) { return /-for$/.test(x.id); });
     if (forStk.length) {
       var forRader = '';
-      forStk.forEach(function (s) { forRader += '<div>· ' + esc(s.navn) + ': ' + Math.round(s.b.w) + ' × ' + Math.round(s.b.h) + ' mm</div>'; });
+      forStk.forEach(function (s) { forRader += '<div>· ' + esc(s.navn) + ': ' + Math.round(s.b.w) + ' × ' + Math.round(s.b.h) + ' mm' + (s.klippAntall > 1 ? ' × ' + s.klippAntall : '') + '</div>'; });
       html += '<div style="margin:0 0 6px"><b>Fôr (foringsstoff):</b>' + forRader + '</div>';
     }
     var stivStk = deler.filter(function (x) { return /-stiv$/.test(x.id); });
@@ -5973,15 +6240,12 @@ if (typeof module !== 'undefined' && module.exports) {
       oppdaterValgtDelFelt(arkAlle);
       var advarsler = valider(state).concat(arkAdvarsler(state, deler));
       visStatus(advarsler, null);
-      var visningsPapir = null;
-      if (state.ui.utskriftType === 'skriver' && state.ui.profilSkriver !== 'storformat') {
-        var fp = (state.ui.profilSkriver === 'a3') ? PAPIR.A3 : PAPIR.A4;
-        visningsPapir = { w: fp.w - 2 * PDF_MARG, h: fp.h - 2 * PDF_MARG };
-      }
-      var tegning = byggTegning(state, delerPaaArk(state, deler), { grid: state.ui.visGrid, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: visningsPapir, saks: state.ui.saks });
+      var tegning = lagTegning(deler, state.ui.visGrid, arkFormat(state));
       sistArk = { w: tegning.arkW, h: tegning.arkH };
       sistTegning = tegning;
       synkKontroll(tegning);
+      oppdaterProfilSynlighet();
+      oppdaterHovedKnapper();
       visRad('radTekstFilnavn', !!state.ui.eksportNavn);
       /* Live-målsammendrag i lenkeraden: synlig tilbakemelding også når
          forhåndsvisningen er utenfor skjermen (mobil/nettbrett) */
@@ -6034,32 +6298,44 @@ if (typeof module !== 'undefined' && module.exports) {
     visStatus(['Programmet er lastet ned. Åpne filen i nettleseren du vil teste i – alt virker som vanlig.'], null);
   }
 
-  /* Papirformat for pakking: færrest mulig utskriftsark ved flislegging.
-     Uten format (storformat, plotter, projektor) minimeres arealet. */
-  function papirForPakking(flislagt) {
-    if (!flislagt) return null;
-    var format = (state.ui.profilSkriver === 'a3') ? PAPIR.A3 : PAPIR.A4;
-    return { w: format.w - 2 * PDF_MARG, h: format.h - 2 * PDF_MARG };
+  /* Tegningen slik den vises og lastes ned. format: 'A4', 'A3', 'A2',
+     eller null for alt på ett ark. Til penplotter er det ene arket
+     så lite som mulig rundt delene. */
+  function lagTegning(deler, grid, format) {
+    return byggTegning(state, delerPaaArk(state, deler), { grid: grid, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: arkFlate(format),
+      tett: state.ui.utskriftType !== 'skriver', saks: state.ui.saks });
   }
+  function svgAv(tegning) {
+    return genererSVGFraTegning(tegning, { tekst: state.ui.tekst, grid: state.ui.gridEksport, dashSegmenter: state.ui.dashSegmenter });
+  }
+  function cmTekst(t) { return Math.ceil(t.arkW / 10) + ' × ' + Math.ceil(t.arkH / 10) + ' cm'; }
 
   function lastNedSVG() {
     lesSkjema();
     var advarsler = valider(state);
-    var deler = byggDeler(state);
-    var tegning = byggTegning(state, delerPaaArk(state, deler), { grid: state.ui.gridEksport, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: null, saks: state.ui.saks });
-    var svg = genererSVGFraTegning(tegning, { tekst: state.ui.tekst, grid: state.ui.gridEksport, dashSegmenter: state.ui.dashSegmenter });
-    lastNedFil(svg, 'image/svg+xml', eksportFilnavn(state));
+    lastNedFil(svgAv(lagTegning(byggDeler(state), state.ui.gridEksport, null)), 'image/svg+xml', eksportFilnavn(state));
     ettersjekk(advarsler);
   }
 
-  function lastNedPDF(flislagt) {
+  /* merke = ett av arkene (f.eks. '1A'), eller tomt for alle i én ZIP */
+  function lastNedArk(merke) {
+    lesSkjema();
+    var advarsler = valider(state), format = arkFormat(state);
+    var tegning = lagTegning(byggDeler(state), state.ui.gridEksport, format);
+    var filer = tegning.fliser.filter(function (f) { return !merke || f.merke === merke; }).map(function (f) {
+      return { navn: eksportFilnavn(state).replace(/\.svg$/, '-' + format + '-ark-' + f.merke + '.svg'), innhold: svgAv(flisTegning(tegning, format, f)) };
+    });
+    if (filer.length === 1) lastNedFil(filer[0].innhold, 'image/svg+xml', filer[0].navn);
+    else if (filer.length) lastNedFil(lagZip(filer), 'application/zip', eksportFilnavn(state).replace(/\.svg$/, '-' + format + '.zip'));
+    ettersjekk(advarsler);
+  }
+
+  function lastNedPDF(format) {
     lesSkjema();
     var advarsler = valider(state);
-    var deler = byggDeler(state);
-    var tegning = byggTegning(state, delerPaaArk(state, deler), { grid: state.ui.gridEksport, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: papirForPakking(flislagt), saks: state.ui.saks });
-    var pdf = genererPDF(tegning, {
-      flislagt: flislagt,
-      format: (state.ui.profilSkriver === 'a3') ? 'A3' : 'A4',
+    var pdf = genererPDF(lagTegning(byggDeler(state), state.ui.gridEksport, format), {
+      flislagt: !!format,
+      format: format,
       oversiktskart: state.ui.oversiktskart !== false,
       kalibrering: state.ui.kalibrering !== false,
       tekst: state.ui.tekst
@@ -6073,8 +6349,7 @@ if (typeof module !== 'undefined' && module.exports) {
   function lastNedDXF() {
     lesSkjema();
     var advarsler = valider(state);
-    var deler = byggDeler(state);
-    var tegning = byggTegning(state, delerPaaArk(state, deler), { grid: state.ui.gridEksport, maalSjekk: maalSjekkPaa(), kontrollrute: state.ui.kontrollrute !== false, papir: null, saks: state.ui.saks });
+    var tegning = lagTegning(byggDeler(state), state.ui.gridEksport, null);
     var dxf = genererDXF(tegning, { grid: state.ui.gridEksport, tekst: state.ui.tekst, dashSegmenter: state.ui.dashSegmenter });
     lastNedFil(dxf, 'application/dxf', eksportFilnavn(state).replace(/\.svg$/, '.dxf'));
     ettersjekk(advarsler);
@@ -6092,11 +6367,13 @@ if (typeof module !== 'undefined' && module.exports) {
     $('matteRad').style.display = (!skriver && matteMaskiner) ? '' : 'none';
     /* Cricut og ScanNCut må ha segmenter, så der er det ikke noe valg */
     $('dashRad').style.display = (skriver || p === 'cricut' || p === 'scancut') ? 'none' : '';
-    var flislagt = skriver && state.ui.profilSkriver !== 'storformat';
+    var flislagt = !!arkFormat(state), antall = flislagt && sistTegning ? sistTegning.fliser.length : 0;
+    visRad('radPlotterArk', !skriver && p === 'idraw');
+    visRad('radSnuDeler', flislagt);
     visRad('radOversiktskart', flislagt);
     visRad('radKalibrering', flislagt);
-    forklar('hintArk', (flislagt ? 'Appen legger delene slik at det blir færrest mulig ark, og hopper over tomme ark. Mål kontrollruten med linjal før du klipper: den skal være 50 × 50 mm.' : 'Mål kontrollruten før du klipper: den skal være 50 × 50 mm.') + (state.ui.kontrollrute === false ? '' : ' Den flytter seg når delene endres. Du kan også dra den i tegningen' + (flislagt ? '. Den legges alltid på et ark som skrives ut uansett.' : '.')));
-    forklar('hintUtskrift', FORKLARING.utskrift[skriver ? state.ui.profilSkriver : p]);
+    forklar('hintArk', (flislagt ? (antall ? 'Mønsteret bruker ' + antall + ' ark i ' + arkFormat(state) + '. ' : '') + 'Appen legger delene så det blir få ark, og hopper over tomme ark. Mål kontrollruten med linjal før du klipper: den skal være 50 × 50 mm.' : 'Mål kontrollruten før du klipper: den skal være 50 × 50 mm.') + (state.ui.kontrollrute === false ? '' : ' Den flytter seg når delene endres. Du kan også dra den i tegningen' + (flislagt ? '. Den legges alltid på et ark som skrives ut uansett.' : '.')));
+    forklar('hintUtskrift', FORKLARING.utskrift[skriver ? state.ui.profilSkriver : (p === 'idraw' && flislagt ? 'pennArk' : p)]);
     $('maalSjekkRad').style.display = skriver ? '' : 'none';
     if (!skriver && (p === 'cricut' || p === 'scancut')) {
       state.ui.dashSegmenter = true;
@@ -6105,26 +6382,45 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   function oppdaterHovedKnapper() {
-    var boks = $('hovedKnapper');
+    var boks = $('hovedKnapper'), skriver = state.ui.utskriftType === 'skriver', format = arkFormat(state);
+    var penn = !skriver && state.ui.profilPlotter === 'idraw';
+    var fliser = penn && format && sistTegning ? sistTegning.fliser : [];
+    var knapper = [];
+    if (fliser.length) {
+      knapper.push({ tekst: fliser.length > 1 ? 'Last ned alle ' + fliser.length + ' ark i ' + format + ' (SVG i én ZIP-fil)' : 'Last ned arket i ' + format + ' (SVG)', handling: function () { lastNedArk(''); } });
+      if (fliser.length > 1) knapper.push({ ark: fliser.map(function (f) { return f.merke; }) });
+      knapper.push({ tekst: 'Last ned ett samlet ark, like stort som mønsterdelene (SVG, ' + cmTekst(lagTegning(byggDeler(state), false, null)) + ')', handling: lastNedSVG });
+      knapper.push({ tekst: 'Last ned PDF med ett ark per side (' + format + ')', handling: function () { lastNedPDF(format); } });
+    } else {
+      if (skriver && format) knapper.push({ tekst: 'Last ned PDF delt i ' + format + '-ark (1:1)', handling: function () { lastNedPDF(format); } });
+      knapper.push({ tekst: 'Last ned PDF med alt på én side (1:1)', handling: function () { lastNedPDF(null); } });
+      knapper.push({ tekst: penn && sistTegning ? 'Last ned ett samlet ark, like stort som mønsterdelene (SVG, ' + cmTekst(sistTegning) + ')' : 'Last ned SVG (1:1)', svg: true, handling: lastNedSVG });
+      if (!penn) knapper.push({ tekst: 'Last ned DXF til Silhouette Basic (1:1)', dxf: true, handling: lastNedDXF });
+      /* den som passer til valgt maskin, står øverst */
+      var foerst = skriver ? null : (state.ui.profilPlotter === 'cameo-basic' ? 'dxf' : 'svg');
+      if (foerst) knapper.sort(function (a, b) { return (b[foerst] ? 1 : 0) - (a[foerst] ? 1 : 0); });
+    }
+    /* Bygges bare på nytt når noe er endret, så en knapp ikke mister fokus */
+    var nokkel = JSON.stringify(knapper);
+    if (boks.dataset.nokkel === nokkel) return;
+    boks.dataset.nokkel = nokkel;
     while (boks.firstChild) boks.removeChild(boks.firstChild);
-    var skriver = state.ui.utskriftType === 'skriver';
-    var primar;
-    if (skriver) primar = state.ui.profilSkriver === 'storformat' ? 'hel' : 'flis';
-    else if (state.ui.profilPlotter === 'cameo-basic') primar = 'dxf';
-    else primar = 'svg';
-    var knapper = [
-      { id: 'flis', tekst: 'Last ned 1:1 vektorisert PDF (flislagt ' + (state.ui.profilSkriver === 'a3' ? 'A3' : 'A4') + ')', handling: function () { lastNedPDF(true); } },
-      { id: 'hel', tekst: 'Last ned 1:1 vektorisert PDF (hel side)', handling: function () { lastNedPDF(false); } },
-      { id: 'svg', tekst: 'Last ned 1:1 SVG', handling: lastNedSVG },
-      { id: 'dxf', tekst: 'Last ned 1:1 DXF (Silhouette Basic)', handling: lastNedDXF }
-    ];
-    /* I penplotter-modus er PDF-en til plotterbruk: hel side 1:1,
-       ikke flislagt utskriftspapir. */
-    if (primar !== 'flis') knapper = knapper.filter(function (k) { return k.id !== 'flis'; });
-    knapper.forEach(function (k) {
+    knapper.forEach(function (k, nr) {
+      if (k.ark) {
+        var rad = lagEl('div', 'ark-knapper', 'Bare ett ark:');
+        k.ark.forEach(function (merke) {
+          var a = lagEl('button', '', merke);
+          a.type = 'button';
+          a.setAttribute('aria-label', 'Last ned ark ' + merke);
+          a.addEventListener('click', function () { lastNedArk(merke); });
+          rad.appendChild(a);
+        });
+        boks.appendChild(rad);
+        return;
+      }
       /* v0.2.9: alle nedlastingsknapper er like store (full bredde,
          samme tekststørrelse) – CSS i #hovedKnapper styrer utseendet. */
-      var b = lagEl('button', k.id === primar ? 'nedlast hoved' : 'nedlast', k.tekst);
+      var b = lagEl('button', nr === 0 ? 'nedlast hoved' : 'nedlast', k.tekst);
       b.addEventListener('click', k.handling);
       boks.appendChild(b);
     });
@@ -6200,6 +6496,11 @@ if (typeof module !== 'undefined' && module.exports) {
       oppdater();
     });
 
+    $('btnAapningStandard').addEventListener('click', function () {
+      state.details.aapning[aapningSak(state)] = { type: '', monn: 0 };
+      fyllSkjema();
+      oppdater();
+    });
     LOMMEKORT.forEach(function (p) {
       var kort = $('kort' + p[0]);
       /* en lomme du krysser av, åpner kortet sitt */
@@ -6210,7 +6511,7 @@ if (typeof module !== 'undefined' && module.exports) {
       }
       kort.addEventListener('toggle', function () { if (kort.open) aapneLommekort(p[0]); });
     });
-    var feltIds = ['fInnerType', 'fYterType', 'fTelefonType', 'fNokkelType', 'fFlaskeType', 'fSideoemType', 'fLosType', 'fInnerDybde', 'fYterDybde', 'fFlaskeDybde', 'fLosDybde', 'fBredde', 'fHoyde', 'fDybde', 'fKonstruksjon', 'fStoff', 'fHjorne', 'fHjorneStorrelse', 'fSoemrom', 'fSoemtype',
+    var feltIds = ['fAapning', 'fAapningMonn', 'fInnerType', 'fYterType', 'fTelefonType', 'fNokkelType', 'fFlaskeType', 'fSideoemType', 'fLosType', 'fInnerDybde', 'fYterDybde', 'fFlaskeDybde', 'fLosDybde', 'fBredde', 'fHoyde', 'fDybde', 'fKonstruksjon', 'fStoff', 'fHjorne', 'fHjorneStorrelse', 'fSoemrom', 'fSoemtype',
       'fBrett', 'fHankOn', 'fHankLengde', 'fHankBredde', 'fHankTeknikk', 'fDekorOn', 'fDekorMargin',
       'fAvrunding', 'fKileSammenhengende', 'fForOn', 'fForSammen', 'fStivSammen', 'fDekorBak', 'fDekorPaaLommer',
       'fStivhetType', 'fStivhetSoem', 'fStivForside', 'fStivBakside', 'fStivKlaff', 'fStivHank', 'fStivYter', 'fStivLos', 'fStivInner',
@@ -6223,7 +6524,7 @@ if (typeof module !== 'undefined' && module.exports) {
       'fLosKlaffOn', 'fLosKlaffH', 'fLosKlaffForm', 'fLosKlaffAvr', 'fLosKlaffSym', 'fLosKlaffAvrH', 'fLosKlaffLukking', 'velgLukning', 'fLukningPlass', 'fLukningSkyv', 'fKlaffOn', 'fKlaffHoyde', 'fKlaffForm', 'fKlaffEttStykke', 'fKlaffAvr', 'fKlaffSym', 'fKlaffAvrH',
       'fTelefonOn', 'fTelefonB', 'fTelefonH', 'fTelefonSkyv', 'fTelefonOppNed', 'fNokkelOn', 'fNokkelL', 'fNokkelB', 'fNokkelSkyv', 'fFlaskeOn', 'fFlaskeB', 'fFlaskeH', 'fFlaskeSkyv', 'fFlaskeOppNed', 'fFlaskeRadius',
       'cTekst', 'cMaalSjekk', 'cGridEksport', 'cVisLagOversikt', 'velgStoffbredde', 'velgStoffkilde', 'cMonsterretning', 'designNavn', 'eksportNavn', 'fDesignVersjon',
-      'velgProfilSkriver', 'velgProfilPlotter', 'velgMatte', 'cDashSegmenter', 'velgTraad', 'velgSaks', 'velgLogoPlass', 'velgDel', 'valgtDelNavn', 'fTekstX', 'fTekstY', 'fTekstStorrelse', 'fTekstEtikett', 'fTekstMerker', 'fTekstTittel', 'fTekstFilnavn', 'fTekstFont'];
+      'velgProfilSkriver', 'velgProfilPlotter', 'velgPlotterArk', 'cSnuDeler', 'velgMatte', 'cDashSegmenter', 'velgTraad', 'velgSaks', 'velgLogoPlass', 'velgDel', 'valgtDelNavn', 'fTekstRetning', 'fTekstX', 'fTekstY', 'fTekstStorrelse', 'fTekstEtikett', 'fTekstMerker', 'fTekstTittel', 'fTekstFilnavn', 'fTekstFont'];
     feltIds.forEach(function (id) {
       $(id).addEventListener('input', oppdater);
       $(id).addEventListener('change', oppdater);
@@ -6280,14 +6581,14 @@ if (typeof module !== 'undefined' && module.exports) {
     });
 
     $('btnTypeSkriver').addEventListener('click', function () {
-      state.ui.utskriftType = 'skriver'; oppdaterProfilSynlighet(); oppdaterHovedKnapper(); oppdater();
+      state.ui.utskriftType = 'skriver'; oppdater();
     });
     $('btnTypePlotter').addEventListener('click', function () {
-      state.ui.utskriftType = 'plotter'; oppdaterProfilSynlighet(); oppdaterHovedKnapper(); oppdater();
+      state.ui.utskriftType = 'plotter'; oppdater();
     });
     ['velgProfilSkriver', 'velgProfilPlotter', 'velgMatte'].forEach(function (id) {
       $(id).addEventListener('change', function () {
-        oppdaterProfilSynlighet(); oppdaterHovedKnapper(); oppdater();
+        oppdater();
       });
     });
     ['velgKontrollDel', 'fKontrollX', 'fKontrollY'].forEach(function (id) {
@@ -6568,9 +6869,9 @@ if (typeof module !== 'undefined' && module.exports) {
 
     /* Nedlastingsknapp i verktøylinjen over forhåndsvisningen.
        Skriver-modus: flislagt
-       (A4/A3) eller hel side ved storformat. Penplotter-modus: hel side 1:1. */
+       (A4/A3) eller hel side ved storformat. Penplotter: samme arkstørrelse som er valgt. */
     $('navLastNed').addEventListener('click', function () {
-      lastNedPDF(state.ui.utskriftType === 'skriver' && state.ui.profilSkriver !== 'storformat');
+      lastNedPDF(arkFormat(state));
     });
 
     /* På berøringsskjermer: gi siden ekstra plass når tastaturet er oppe,
@@ -6606,7 +6907,15 @@ var ACI_FARGER = {
   'layer-dimension': 30, 'layer-text': 4, 'layer-instructions': 30
 };
 
-var PAPIR = { A4: { w: 210, h: 297 }, A3: { w: 297, h: 420 } };
+var PAPIR = { A4: { w: 210, h: 297 }, A3: { w: 297, h: 420 }, A2: { w: 420, h: 594 } };
+/* Arkene mønsteret deles i: 'A4', 'A3' eller 'A2'. null = alt på ett ark. */
+function arkFormat(state) {
+  var valg = state.ui.utskriftType === 'skriver' ? state.ui.profilSkriver : (state.ui.profilPlotter === 'idraw' ? state.ui.plotterArk : 'hel');
+  return { a4: 'A4', a3: 'A3', a2: 'A2' }[valg] || null;
+}
+function arkFlate(format) {
+  return format ? { w: PAPIR[format].w - 2 * PDF_MARG, h: PAPIR[format].h - 2 * PDF_MARG } : null;
+}
 var PDF_MARG = 10; /* 10 mm marger ved flislegging */
 
 /* ---------- Hjelpefunksjoner ---------- */
@@ -6717,6 +7026,8 @@ function asciiSafe(s) {
    valg = { del, x, y }: brukerens plass på en mønsterdel, i prosent.
    Er plassen ikke mulig, flyttes ruten til nærmeste mulige plass. */
 var KONTROLL_S = 50;
+/* Arkene som har noe av mønsteret på seg. PDF, SVG per ark og
+   forhåndsvisningen bruker alle denne listen. */
 function brukteFliser(lagLinjer, papir, arkW, arkH) {
   if (!papir) return [{ x: 0, y: 0, w: arkW, h: arkH }];
   var sett = {}, ut = [];
@@ -6725,17 +7036,36 @@ function brukteFliser(lagLinjer, papir, arkW, arkH) {
       var n = l.lukket ? l.p.length : l.p.length - 1;
       for (var i = 0; i < n; i++) {
         var a = l.p[i], b = l.p[(i + 1) % l.p.length];
-        var steg = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5));
-        for (var k = 0; k <= steg; k++) {
-          var c = Math.floor((a[0] + (b[0] - a[0]) * k / steg) / papir.w), r = Math.floor((a[1] + (b[1] - a[1]) * k / steg) / papir.h);
-          if (c < 0 || r < 0 || sett[c + ',' + r]) continue;
-          sett[c + ',' + r] = true;
-          ut.push({ x: c * papir.w, y: r * papir.h, w: papir.w, h: papir.h });
+        /* litt slingring, så en strek nøyaktig på grensen telles på begge ark */
+        var c1 = Math.floor((Math.max(a[0], b[0]) + 0.01) / papir.w), r1 = Math.floor((Math.max(a[1], b[1]) + 0.01) / papir.h);
+        for (var c = Math.max(0, Math.floor((Math.min(a[0], b[0]) - 0.01) / papir.w)); c <= c1; c++) {
+          for (var r = Math.max(0, Math.floor((Math.min(a[1], b[1]) - 0.01) / papir.h)); r <= r1; r++) {
+            if (sett[c + ',' + r] || !klippSegment(a[0], a[1], b[0], b[1], c * papir.w, r * papir.h, papir.w, papir.h)) continue;
+            sett[c + ',' + r] = true;
+            ut.push({ x: c * papir.w, y: r * papir.h, w: papir.w, h: papir.h, c: c, r: r, merke: flisMerke(c, r) });
+          }
         }
       }
     });
   });
-  return ut;
+  return ut.sort(function (f, g) { return f.r - g.r || f.c - g.c; });
+}
+/* Tallet står først («1A»), så merket ikke kan leses som et papirformat */
+function flisMerke(c, r) { return (r + 1) + String.fromCharCode(65 + c); }
+
+/* v0.6.38: en del som er dreid en kvart omgang med klokken. Punktet
+   (x, y) på delen havner i (høyden - y, x). Alt som står på delen
+   dreies likt, også trådretning og tekst, så delen klippes riktig vei
+   på stoffet. dreidDel lager delen slik den ligger på arket. */
+function dreidDel(d) {
+  if (!d.snudd) return d;
+  var H = d.b.h, hj = d.hjorneUtklipp ? d.hjorneUtklipp + d.soem.y : (d.hjorneStrek ? d.hjorneStrek.c : 0);
+  function rute(f) { return { x: H - f.y - f.h, y: f.x, w: f.h, h: f.w }; }
+  var hinder = (d.merkelapper || []).concat(d.dekorFelt ? [d.dekorFelt] : []);
+  if (hj) hinder = hinder.concat([0, d.b.w - hj].map(function (x) { return { x: x, y: H - hj, w: hj, h: hj }; }));
+  return { id: d.id, navn: d.navn, klippTekst: d.klippTekst, klippAntall: d.klippAntall, snudd: true, pos: d.pos, maal: d.b,
+           b: { w: H, h: d.b.w }, soem: rute(d.soem), merkelapper: hinder.map(rute),
+           poly: d.poly.map(function (p) { return [H - p[1], p[0]]; }) };
 }
 function innenforPoly(poly, x, y) {
   var inne = false;
@@ -6789,8 +7119,7 @@ function finnKontrollplass(deler, tekster, fliser, tittelHoyde, valg) {
     });
   });
   tekster.forEach(function (t) {
-    var w = t.str.length * t.size * 0.6;
-    hinder.push({ x: t.anker === 'middle' ? t.x - w / 2 : t.x, y: t.y - t.size, w: w, h: t.size * 1.3 });
+    hinder.push(tekstRute(t));
   });
   function krasj(x, y, h, l) { return x < h.x + h.w + l && x + S > h.x - l && y - T < h.y + h.h + l && y + S > h.y - l; }
   var beste = null;
@@ -6823,12 +7152,88 @@ function finnKontrollplass(deler, tekster, fliser, tittelHoyde, valg) {
   return beste;
 }
 
+/* v0.6.38: tekst som skal holde seg inne på en mønsterdel. Bredden er
+   et anslag for vanlig skrift, regnet litt romslig, fordi PDF og DXF
+   ikke kan måle teksten. */
+function tekstBredde(str, size, fet, font) {
+  return str.length * size * (font === 'monospace' ? 0.62 : fet ? 0.6 : 0.53);
+}
+function delTekst(str, size, fet, font, maks) {
+  var linjer = [], linje = '';
+  str.split(' ').forEach(function (ord) {
+    var ny = linje ? linje + ' ' + ord : ord;
+    if (linje && tekstBredde(ny, size, fet, font) > maks) { linjer.push(linje); linje = ord; }
+    else linje = ny;
+  });
+  linjer.push(linje);
+  return linjer;
+}
+/* Setter tekstene i blokken under hverandre i feltet. Den prøver på
+   tvers og på langs, og velger den retningen som gir færrest linjer.
+   Får teksten fortsatt ikke plass, blir den mindre – filnavnet først.
+   retning: 'auto', 'tvers' eller 'langs'. */
+function leggTekst(blokk, felt, xPst, yPst, retning, font) {
+  var valg = null, skalaer = [1, 0.85, 0.7, 0.55, 0.45, 0.36, 0.28, 0.2];
+  for (var i = 0; i < skalaer.length && !valg; i++) {
+    (retning === 'tvers' ? [false] : retning === 'langs' ? [true] : [false, true]).forEach(function (langs) {
+      var w = langs ? felt.h : felt.w, h = langs ? felt.w : felt.h, linjer = [], hoyde = 0, bredde = 0;
+      blokk.forEach(function (b, nr) {
+        var size = Math.round(b.size * (b.stor ? skalaer[i] : Math.min(1, skalaer[i] / 0.55)) * 10) / 10;
+        delTekst(b.str, size, b.fet, font, w).forEach(function (str, k) {
+          hoyde += size * (k ? 1.15 : nr ? 1.4 : 0.85);
+          bredde = Math.max(bredde, tekstBredde(str, size, b.fet, font));
+          linjer.push({ str: str, size: size, fet: b.fet, y: hoyde });
+        });
+      });
+      hoyde += linjer[linjer.length - 1].size * 0.25;
+      var passer = bredde <= w && hoyde <= h;
+      if (!passer && !(i === skalaer.length - 1 && !valg)) return;
+      if (!valg || (passer && linjer.length < valg.linjer.length)) valg = { linjer: linjer, langs: langs, w: bredde, h: hoyde };
+    });
+  }
+  var bw = valg.langs ? valg.h : valg.w, bh = valg.langs ? valg.w : valg.h;
+  function klem(pst, fra, lengde, blokkL) { return fra + Math.max(blokkL / 2, Math.min(lengde - blokkL / 2, lengde * pst / 100)); }
+  var cx = klem(xPst, felt.x, felt.w, Math.min(bw, felt.w)), cy = klem(yPst, felt.y, felt.h, Math.min(bh, felt.h));
+  return valg.linjer.map(function (l) {
+    var fra = l.y - valg.h / 2;
+    return { x: valg.langs ? cx + fra : cx, y: valg.langs ? cy : cy + fra, rot: valg.langs ? -90 : 0, str: l.str, size: l.size, fet: l.fet, lag: 'layer-text', anker: 'middle', font: font };
+  });
+}
+/* Liten tekst ved et merke: flyttes, deles og krymper så den holder
+   seg inne på delen. x, y er ønsket plass, målt på delen. */
+function leggMerketekst(str, size, x, y, d) {
+  var maks = d.b.w - 6, linjer, s = size;
+  if (tekstBredde(str, s) <= d.b.w - 3 - x) linjer = [str];
+  else {
+    for (; ; s *= 0.85) {
+      linjer = delTekst(str, s, false, '', maks);
+      if (s < 1.6 || linjer.every(function (l) { return tekstBredde(l, s) <= maks; })) break;
+    }
+    x = Math.max(3, Math.min(x, d.b.w - 3 - Math.max.apply(null, linjer.map(function (l) { return tekstBredde(l, s); }))));
+  }
+  y = Math.min(y, Math.max(s, d.b.h - 1 - (linjer.length - 1) * s * 1.15));
+  return linjer.map(function (l, i) { return { x: x, y: y + i * s * 1.15, str: l, size: Math.round(s * 10) / 10, lag: 'layer-text' }; });
+}
+/* Rammen rundt en tekst på arket */
+function tekstRute(t) {
+  var w = tekstBredde(t.str, t.size, t.fet, t.font), fra = t.anker === 'middle' ? -w / 2 : 0;
+  if (!t.rot) return { x: t.x + fra, y: t.y - t.size, w: w, h: t.size * 1.25 };
+  if (t.rot > 0) return { x: t.x - t.size * 0.25, y: t.y + fra, w: t.size * 1.25, h: w };
+  return { x: t.x - t.size, y: t.y - fra - w, w: t.size * 1.25, h: w };
+}
+/* Teksten tegnes på alle arkene den går over, så ikke noe blir borte */
+function tekstPaaFlis(t, f) {
+  var q = tekstRute(t);
+  return q.x < f.x + f.w && q.x + q.w > f.x && q.y < f.y + f.h && q.y + q.h > f.y;
+}
+
 function byggTegning(state, deler, opts) {
   opts = opts || {};
   var sa = state.base.soemrom;
   var tittelHoyde = 14;
   /* papir.dy = tittelhøyden, slik at flisberegningen treffer nøyaktig */
-  var ark = pakkDeler(deler, 30, 20, opts.papir ? { w: opts.papir.w, h: opts.papir.h, dy: tittelHoyde } : null);
+  var ytterkant = opts.papir ? 3 : (opts.tett ? 10 : 30);
+  var ark = pakkDeler(deler, ytterkant, 20, opts.papir ? { w: opts.papir.w, h: opts.papir.h, dy: tittelHoyde } : null, !(state.ui && state.ui.snuDeler === false));
   var arkW = ark.w, arkH = ark.h + tittelHoyde + 16;
   var filNavn = String((state.ui && state.ui.eksportNavn) || '').trim();
   var prosjektNavn = state.designNavn || 'Urtica-symønster';
@@ -6837,7 +7242,7 @@ function byggTegning(state, deler, opts) {
   var designVersjon = (state.ui && state.ui.designVersjon) || '';
   var visSaks = opts.saks !== false;
 
-  var lagLinjer = {};
+  var lagLinjer = {}, tekstX = opts.papir ? 16 : ytterkant;
   LAG.forEach(function (l) { lagLinjer[l.id] = []; });
   var tekster = [];
 
@@ -6851,6 +7256,8 @@ function byggTegning(state, deler, opts) {
 
   deler.forEach(function (d) {
     var ox = d.pos.x, oy = d.pos.y + tittelHoyde;
+    var linjerFor = {}, teksterFor = tekster.length;
+    if (d.snudd) LAG.forEach(function (l) { linjerFor[l.id] = lagLinjer[l.id].length; });
     lagLinjer['layer-cut'].push({ p: d.poly.map(function (pt) { return [pt[0] + ox, pt[1] + oy]; }), lukket: true });
     if (d.soemPoly) {
       lagLinjer['layer-seam'].push({ p: d.soemPoly.map(function (pt) { return [pt[0] + ox, pt[1] + oy]; }), lukket: true });
@@ -6887,6 +7294,11 @@ function byggTegning(state, deler, opts) {
     });
 
     /* Hjørnesøm som strek (boxed uten utklipp) i nederste hjørner */
+    if (d.aapningTekst) leggMerketekst(d.aapningTekst, tI2.storrelser.merker, d.soem.x + 4, d.aapningLinjer ? d.soem.y / 2 + 1 : 5, d).forEach(function (t) { t.x += ox; t.y += oy; tekster.push(t); });
+    /* v0.6.38: kanten rundt åpningen */
+    (d.aapningLinjer || []).forEach(function (ya) {
+      lagLinjer['layer-fold'].push({ p: [[ox, oy + ya], [ox + d.b.w, oy + ya]], lukket: false });
+    });
     if (d.hjorneStrek) {
       var hc = d.hjorneStrek.c, hy = oy + d.b.h;
       d.hjorneStrek.kanter.forEach(function (kant) {
@@ -6965,7 +7377,7 @@ function byggTegning(state, deler, opts) {
         lagLinjer['layer-instructions'].push({ p: sirkelPunkter(kSx, my + 12, 5, 8).map(function (pt) { return mk.halvert ? [Math.max(ox, pt[0]), pt[1]] : pt; }), lukket: true });
         if (mlukT === 'knapp') lagLinjer['layer-instructions'].push({ p: [[kSx, my + 17], [kSx, my + 27]], lukket: false });
       }
-      tekster.push({ x: mx + 2, y: my + mk.h + 4, str: mk.tekst, size: tI2.storrelser.merker, lag: 'layer-text' });
+      leggMerketekst(mk.tekst, tI2.storrelser.merker, mk.x + 2, mk.y + mk.h + 4, d).forEach(function (t) { t.x += ox; t.y += oy; tekster.push(t); });
     });
 
     /* Delens etikett: prosjektets navn + delens navn + antall.
@@ -6977,54 +7389,89 @@ function byggTegning(state, deler, opts) {
     var sB2 = d.soem || { x: 0, y: 0, w: d.b.w, h: d.b.h };
     var navnX2 = ox + sB2.x + sB2.w * tI2.x / 100;
     var navnY2 = oy + sB2.y + sB2.h * tI2.y / 100 + tI2.storrelse / 3;
-    /* v0.6.34: filnavnet brukeren har skrevet, står stort øverst –
-       over delnavnet og malens navn. Det krymper på små deler, så
-       det ikke går utenfor delen. */
-    if (filNavn) {
-      var luft = 2 * Math.min(navnX2 - ox, ox + d.b.w - navnX2) - 8;
-      if (luft < d.b.w / 3) luft = d.b.w / 3;
-      var filStr = Math.max(3, Math.min(tI2.storrelser.filnavn, luft / (filNavn.length * 0.62), d.b.h * 0.3));
-      var filTopp = navnY2 - tI2.storrelse * 0.8 - filStr * 1.05 - 1;
-      if (filTopp < oy + 3) navnY2 += oy + 3 - filTopp;
-      tekster.push({ x: navnX2, y: navnY2 - tI2.storrelse * 0.8 - filStr * 0.25 - 1, str: filNavn, size: Math.round(filStr * 10) / 10, fet: true, lag: 'layer-text', anker: 'middle', font: tI2.font });
+    /* v0.6.34: filnavnet brukeren har skrevet, står stort øverst.
+       v0.6.38: tekstblokken deles i linjer, snus og krymper så den
+       holder seg inne på delen (leggTekst). */
+    var innX = ox + sB2.x + 2, innB = sB2.w - 4;
+    if (innB < 24) { innX = ox + 2; innB = d.b.w - 4; }
+    var blokk = [{ str: d.navn, size: tI2.storrelse, fet: true },
+      { str: prosjektNavn + ' · ' + (d.klippTekst || 'Klipp ' + d.klippAntall + 'x'), size: tI2.storrelser.etikett }];
+    if (filNavn) blokk.unshift({ str: filNavn, size: tI2.storrelser.filnavn, fet: true, stor: true });
+    if (d.klippTillegg) blokk.push({ str: d.klippTillegg, size: tI2.storrelser.etikett });
+    /* står navnet i midten (standard), flyttes det litt opp eller ned
+       når det ellers dekker teksten til et merke */
+    var merkeRuter = tekster.slice(teksterFor).map(tekstRute), navn = null;
+    (tI2.y === 50 ? [50, 65, 35, 80, 20] : [tI2.y]).some(function (yPst) {
+      var ny = leggTekst(blokk, { x: innX, y: oy + sB2.y + 2, w: innB, h: sB2.h - 4 }, tI2.x, yPst, tI2.retning, tI2.font);
+      var dekker = ny.map(tekstRute).some(function (a) {
+        return merkeRuter.some(function (b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; });
+      });
+      if (!navn || !dekker) navn = ny;
+      return !dekker;
+    });
+    navn.forEach(function (t) { tekster.push(t); });
+
+    /* sømrommet: nederst på delen, eller opp langs siden når delen er smal */
+    var soemTekst = d.utenSoemrom ? 'Uten sømrom (klippes i sømlinjen)' : 'Sømrom ' + sa + ' mm' + soemEtikettT;
+    var smaa = tI2.storrelser.merker, soemL = tekstBredde(soemTekst, smaa);
+    /* er hjørnet rundt eller klippet bort, står teksten midt på kanten */
+    var midtBunn = !innenforPoly(d.poly, d.soem.x + 4, d.b.h - 3), soemPlass = d.b.w - d.soem.x - 6, soemX = 0;
+    if (midtBunn) {
+      var kant = [];
+      for (var kx = 1; kx < d.b.w; kx += 2) if (innenforPoly(d.poly, kx, d.b.h - 3)) kant.push(kx);
+      soemPlass = Math.max(10, kant.length * 2 - 4);
+      soemX = kant.length ? (kant[0] + kant[kant.length - 1]) / 2 : d.b.w / 2;
     }
-    tekster.push({ x: navnX2, y: navnY2, str: d.navn, size: tI2.storrelse, fet: true, lag: 'layer-text', anker: 'middle', font: tI2.font });
-    tekster.push({ x: navnX2, y: navnY2 + tI2.storrelse * 0.5 + 1.5, str: prosjektNavn + ' · ' + (d.klippTekst || 'Klipp ' + d.klippAntall + 'x'), size: tI2.storrelser.etikett, lag: 'layer-text', anker: 'middle', font: tI2.font });
-    if (d.klippTillegg) tekster.push({ x: navnX2, y: navnY2 + tI2.storrelse * 0.5 + 2.5 + tI2.storrelser.etikett, str: d.klippTillegg, size: tI2.storrelser.etikett, lag: 'layer-text', anker: 'middle', font: tI2.font });
-    var midtBunn = d.rundRadius > 0 && !d.brettAxe;
-    tekster.push({ x: midtBunn ? ox + d.b.w / 2 : ox + d.soem.x + 4, anker: midtBunn ? 'middle' : undefined, y: oy + d.b.h - 2, str: d.utenSoemrom ? 'Uten sømrom (klippes i sømlinjen)' : 'Sømrom ' + sa + ' mm' + soemEtikettT, size: tI2.storrelser.merker, lag: 'layer-text' });
+    if (soemL > soemPlass && !midtBunn && d.b.h > d.b.w) {
+      tekster.push({ x: ox + Math.max(smaa, d.soem.x - 2), y: oy + d.b.h - 4, str: soemTekst, size: Math.min(smaa, smaa * (d.b.h - 8) / soemL), rot: -90, lag: 'layer-text' });
+    } else {
+      tekster.push({ x: ox + (midtBunn ? soemX : d.soem.x + 4), anker: midtBunn ? 'middle' : undefined, y: oy + d.b.h - 2, str: soemTekst, size: Math.max(1.5, Math.min(smaa, smaa * soemPlass / soemL)), lag: 'layer-text' });
+    }
+
+    if (d.snudd) {
+      /* alt som nå er tegnet for delen, dreies samlet */
+      LAG.forEach(function (l) {
+        lagLinjer[l.id].slice(linjerFor[l.id]).forEach(function (li) {
+          li.p = li.p.map(function (p) { return [ox + d.b.h - (p[1] - oy), oy + (p[0] - ox)]; });
+        });
+      });
+      tekster.slice(teksterFor).forEach(function (t) {
+        var tx = t.x, ty = t.y;
+        t.x = ox + d.b.h - (ty - oy); t.y = oy + (tx - ox); t.rot = (t.rot || 0) + 90;
+      });
+    }
 
     /* Målesjekk: mållinjer med bredde (B) under og høyde (H) til høyre for hver del.
        Tallet er delens samlede klippestørrelse (med sømrom) – mål med linjal og
        sammenlign for å bekrefte at utskriften er 1:1. */
     if (opts.maalSjekk !== false) {
-      var mB = d.b.w, mH = d.b.h, yB = oy + mH, xH = ox + mB;
+      var mB = d.snudd ? d.b.h : d.b.w, mH = d.snudd ? d.b.w : d.b.h, yB = oy + mH, xH = ox + mB;
       /* Bredde: utligningslinjer, mållinje og endemerker under delens klippekant */
       lagLinjer['layer-dimension'].push({ p: [[ox, yB + 1], [ox, yB + 14]], lukket: false });
       lagLinjer['layer-dimension'].push({ p: [[xH, yB + 1], [xH, yB + 14]], lukket: false });
       lagLinjer['layer-dimension'].push({ p: [[ox, yB + 12], [xH, yB + 12]], lukket: false });
       lagLinjer['layer-dimension'].push({ p: [[ox, yB + 9.5], [ox, yB + 14.5]], lukket: false });
       lagLinjer['layer-dimension'].push({ p: [[xH, yB + 9.5], [xH, yB + 14.5]], lukket: false });
-      tekster.push({ x: ox + mB / 2, y: yB + 10, str: 'B: ' + fmtMaal(mB) + ' mm', size: tI2.storrelser.merker, lag: 'layer-dimension' });
+      tekster.push({ x: ox + mB / 2, y: yB + 10, str: (d.snudd ? 'H: ' : 'B: ') + fmtMaal(mB) + ' mm', size: tI2.storrelser.merker, lag: 'layer-dimension' });
       /* Høyde: utligningslinjer, mållinje og endemerker til høyre for klippekanten */
       lagLinjer['layer-dimension'].push({ p: [[xH + 1, oy], [xH + 8, oy]], lukket: false });
       lagLinjer['layer-dimension'].push({ p: [[xH + 1, oy + mH], [xH + 8, oy + mH]], lukket: false });
       lagLinjer['layer-dimension'].push({ p: [[xH + 5, oy], [xH + 5, oy + mH]], lukket: false });
       lagLinjer['layer-dimension'].push({ p: [[xH + 2.5, oy], [xH + 7.5, oy]], lukket: false });
       lagLinjer['layer-dimension'].push({ p: [[xH + 2.5, oy + mH], [xH + 7.5, oy + mH]], lukket: false });
-      tekster.push({ x: xH + 7, y: oy - 2, str: 'H: ' + fmtMaal(mH) + ' mm', size: tI2.storrelser.merker, lag: 'layer-dimension' });
+      tekster.push({ x: xH + 7, y: oy - 2, str: (d.snudd ? 'B: ' : 'H: ') + fmtMaal(mH) + ' mm', size: tI2.storrelser.merker, lag: 'layer-dimension' });
     }
   });
 
-  tekster.push({ x: 30, y: 9, str: (filNavn ? filNavn + ' · ' : '') + prosjektNavn + (designVersjon ? ' · ' + designVersjon : '') + ' · Urtica OpenBagDesigner (M) ' + UOBD_VERSJON, size: tI2.storrelser.tittel, lag: 'layer-text', font: tI2.font });
+  tekster.push({ x: tekstX, y: 9, str: (filNavn ? filNavn + ' · ' : '') + prosjektNavn + (designVersjon ? ' · ' + designVersjon : '') + ' · Urtica OpenBagDesigner (M) ' + UOBD_VERSJON, size: tI2.storrelser.tittel, lag: 'layer-text', font: tI2.font });
 
-  var kontroll = null;
+  var kontroll = null, viste = deler.map(dreidDel);
   if (opts.kontrollrute !== false) {
     var fliser = brukteFliser(lagLinjer, opts.papir, arkW, arkH);
-    kontroll = finnKontrollplass(deler, tekster, fliser, tittelHoyde, state.ui && state.ui.kontroll);
+    kontroll = finnKontrollplass(viste, tekster, fliser, tittelHoyde, state.ui && state.ui.kontroll);
     if (!kontroll) {
       /* ingen plass: arket blir litt høyere (bare når alt er på én side) */
-      kontroll = { x: 30, y: arkH - 10 };
+      kontroll = { x: ytterkant, y: arkH - 10 };
       arkH += 60;
     }
     kontroll = { x: kontroll.x, y: kontroll.y, s: KONTROLL_S };
@@ -7035,7 +7482,7 @@ function byggTegning(state, deler, opts) {
     tekster.push({ x: kontroll.x, y: kontroll.y - 2, str: 'Kontroll: 50 × 50 mm', size: tI2.storrelser.merker, lag: 'layer-text', font: tI2.font });
   }
 
-  tekster.push({ x: 30, y: arkH - 12, str: 'Sømrom: ' + sa + ' mm · Sømtype: ' + SOEMTYPE_NAVN[state.base.soemtype || 'vanlig'] + ' · Skala 1:1 · Alle mål i millimeter', size: tI2.storrelser.merker, lag: 'layer-text', font: tI2.font });
+  tekster.push({ x: tekstX, y: arkH - 12, str: 'Sømrom: ' + sa + ' mm · Sømtype: ' + SOEMTYPE_NAVN[state.base.soemtype || 'vanlig'] + ' · Skala 1:1 · Alle mål i millimeter', size: tI2.storrelser.merker, lag: 'layer-text', font: tI2.font });
 
   /* v0.6.0: designermerke etter brukerens plasseringsvalg */
   var logoP = logoPlassXY((state.ui && state.ui.logoPlass) || 'hoyre-topp', arkW, arkH);
@@ -7063,7 +7510,8 @@ function byggTegning(state, deler, opts) {
   }
 
   return { arkW: arkW, arkH: arkH, lagLinjer: lagLinjer, tekster: tekster, kontroll: kontroll,
-           deler: deler, tittelHoyde: tittelHoyde, maalSjekk: opts.maalSjekk !== false,
+           deler: viste, tittelHoyde: tittelHoyde, papir: opts.papir || null,
+           fliser: opts.papir ? brukteFliser(lagLinjer, opts.papir, arkW, arkH) : [], maalSjekk: opts.maalSjekk !== false,
            lagOppsett: lagOppsett };
 }
 
@@ -7093,7 +7541,7 @@ function genererSVGFraTegning(tegning, opts) {
     if (!lagTekst) lagTekster = [];
     lagTekster.forEach(function (t) {
       /* v0.6.13: delnavn i fet skrift */
-      innhold += '<text x="' + fmt(t.x) + '" y="' + fmt(t.y) + '" font-family="' + (t.font || 'sans-serif') + '" font-size="' + t.size + '"' + (t.fet ? ' font-weight="bold"' : '') + (t.anker ? ' text-anchor="' + t.anker + '"' : '') + ' fill="' + lo.farge + '" stroke="none">' + esc(t.str) + '</text>';
+      innhold += '<text x="' + fmt(t.x) + '" y="' + fmt(t.y) + '" font-family="' + (t.font || 'sans-serif') + '" font-size="' + t.size + '"' + (t.fet ? ' font-weight="bold"' : '') + (t.anker ? ' text-anchor="' + t.anker + '"' : '') + (t.rot ? ' transform="rotate(' + t.rot + ' ' + fmt(t.x) + ' ' + fmt(t.y) + ')"' : '') + ' fill="' + lo.farge + '" stroke="none">' + esc(t.str) + '</text>';
     });
     var dash = (!dashSeg && lo.stil) ? ' stroke-dasharray="' + lo.stil + '"' : '';
     lagStr += '<g id="' + l.id + '" inkscape:groupmode="layer" inkscape:label="' + esc(l.label) + '" fill="none" stroke="' + lo.farge + '" stroke-width="' + l.bredde + '"' + dash + '>' + innhold + '</g>';
@@ -7111,6 +7559,11 @@ function genererSVGFraTegning(tegning, opts) {
         valgInn += '<rect x="' + (vx - 1) + '" y="' + (vy - 1) + '" width="' + (d.b.w + 2) + '" height="' + (d.b.h + 2) + '" fill="#8bc34a" fill-opacity="0.15" stroke="#4a7c2f" stroke-width="1" pointer-events="none"/>';
       }
     });
+    /* arkene som skrives ut eller tegnes, med merket fra hjørnet */
+    tegning.fliser.forEach(function (f) {
+      valgInn += '<rect class="ark-ramme" x="' + f.x + '" y="' + f.y + '" width="' + f.w + '" height="' + f.h + '" fill="none" stroke="#8a94a6" stroke-width="0.8" stroke-dasharray="6,4" pointer-events="none"/>' +
+        '<text x="' + (f.x + f.w - 4) + '" y="' + (f.y + f.h - 5) + '" text-anchor="end" font-family="sans-serif" font-size="9" fill="#5b6577" pointer-events="none">' + f.merke + '</text>';
+    });
     if (tegning.kontroll) {
       valgInn += '<rect id="kontrollDra" x="' + tegning.kontroll.x + '" y="' + tegning.kontroll.y + '" width="' + KONTROLL_S + '" height="' + KONTROLL_S + '" fill="#2563a8" fill-opacity="0.08" stroke="none" style="cursor:move" pointer-events="all"><title>Dra for å flytte kontrollruten</title></rect>';
     }
@@ -7120,6 +7573,73 @@ function genererSVGFraTegning(tegning, opts) {
   return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" ' +
     'width="' + tegning.arkW.toFixed(2) + 'mm" height="' + tegning.arkH.toFixed(2) + 'mm" ' +
     'viewBox="0 0 ' + tegning.arkW.toFixed(2) + ' ' + tegning.arkH.toFixed(2) + '">' + lagStr + '</svg>';
+}
+
+/* v0.6.38: ett ark av mønsteret som egen tegning, til penplotter.
+   Streker klippes ved arkets marg, og hjørnekryssene viser hvor
+   arkene skal møtes. */
+function flisTegning(tegning, format, f) {
+  var papir = PAPIR[format], M = PDF_MARG, lag = {};
+  function flytt(x, y) { return [x - f.x + M, y - f.y + M]; }
+  LAG.forEach(function (l) {
+    lag[l.id] = [];
+    (tegning.lagLinjer[l.id] || []).forEach(function (li) {
+      var pts = li.lukket && li.p.length > 2 ? li.p.concat([li.p[0]]) : li.p, sti = null;
+      for (var i = 0; i < pts.length - 1; i++) {
+        var k = klippSegment(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], f.x, f.y, f.w, f.h);
+        if (!k) { sti = null; continue; }
+        var a = flytt(k[0], k[1]), b = flytt(k[2], k[3]), siste = sti && sti[sti.length - 1];
+        if (siste && Math.hypot(siste[0] - a[0], siste[1] - a[1]) < 0.001) sti.push(b);
+        else { sti = [a, b]; lag[l.id].push({ p: sti, lukket: false }); }
+      }
+    });
+  });
+  var tekster = tegning.tekster.filter(function (t) {
+    return tekstPaaFlis(t, f);
+  }).map(function (t) {
+    var p = flytt(t.x, t.y);
+    return Object.assign({}, t, { x: p[0], y: p[1] });
+  });
+  [M, papir.w - M].forEach(function (x) {
+    [M, papir.h - M].forEach(function (y) {
+      lag['layer-text'].push({ p: [[x - 4, y], [x + 4, y]], lukket: false }, { p: [[x, y - 4], [x, y + 4]], lukket: false });
+    });
+  });
+  tekster.push({ x: M + 2, y: M + 8, str: f.merke, size: 6, lag: 'layer-text' });
+  return { arkW: papir.w, arkH: papir.h, lagLinjer: lag, tekster: tekster, lagOppsett: tegning.lagOppsett };
+}
+
+/* v0.6.38: flere filer i én ZIP, uten komprimering. Navnene er ASCII. */
+function lagZip(filer) {
+  var tabell = [], koder = new TextEncoder(), deler = [], katalog = [], pos = 0;
+  for (var n = 0; n < 256; n++) {
+    var v = n;
+    for (var b = 0; b < 8; b++) v = v & 1 ? 0xEDB88320 ^ (v >>> 1) : v >>> 1;
+    tabell[n] = v >>> 0;
+  }
+  function tall(liste) { /* par av [verdi, antall byte], minste byte først */
+    var ut = [];
+    liste.forEach(function (p) { for (var i = 0; i < p[1]; i++) ut.push(Math.floor(p[0] / Math.pow(256, i)) & 255); });
+    return new Uint8Array(ut);
+  }
+  var naa = new Date();
+  var tid = naa.getHours() << 11 | naa.getMinutes() << 5 | naa.getSeconds() >> 1;
+  var dato = (naa.getFullYear() - 1980) << 9 | (naa.getMonth() + 1) << 5 | naa.getDate();
+  filer.forEach(function (f) {
+    var navn = koder.encode(f.navn), data = koder.encode(f.innhold), crc = 0xFFFFFFFF;
+    for (var i = 0; i < data.length; i++) crc = tabell[(crc ^ data[i]) & 255] ^ (crc >>> 8);
+    crc = (crc ^ 0xFFFFFFFF) >>> 0;
+    var felles = [[20, 2], [0, 2], [0, 2], [tid, 2], [dato, 2], [crc, 4], [data.length, 4], [data.length, 4], [navn.length, 2], [0, 2]];
+    var hode = tall([[0x04034b50, 4]].concat(felles));
+    katalog.push(tall([[0x02014b50, 4], [20, 2]].concat(felles, [[0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]])), navn);
+    deler.push(hode, navn, data);
+    pos += hode.length + navn.length + data.length;
+  });
+  var kStr = katalog.reduce(function (sum, d) { return sum + d.length; }, 0);
+  var alle = deler.concat(katalog, [tall([[0x06054b50, 4], [0, 2], [0, 2], [filer.length, 2], [filer.length, 2], [kStr, 4], [pos, 4], [0, 2]])]);
+  var ut = new Uint8Array(alle.reduce(function (sum, d) { return sum + d.length; }, 0)), o = 0;
+  alle.forEach(function (d) { ut.set(d, o); o += d.length; });
+  return ut;
 }
 
 function fmt(v) { return (+v).toFixed(2); }
@@ -7147,10 +7667,10 @@ function pdfEsc(s) {
   return ut;
 }
 
-function pdfTekstOp(xMm, yMm, str, sizeMm, sideHoydeMm, font) {
+function pdfTekstOp(xMm, yMm, str, sizeMm, sideHoydeMm, font, dreid) {
   /* v0.6.13: delnavn kan tegnes i fet skrift (font F2 = Helvetica-Bold) */
-  return 'BT /' + (font || 'F1') + ' ' + (sizeMm * PDF_PT).toFixed(2) + ' Tf ' + (xMm * PDF_PT).toFixed(2) + ' ' +
-    ((sideHoydeMm - yMm) * PDF_PT).toFixed(2) + ' Td (' + pdfEsc(str) + ') Tj ET\n';
+  return 'BT /' + (font || 'F1') + ' ' + (sizeMm * PDF_PT).toFixed(2) + ' Tf ' + (!dreid ? '1 0 0 1 ' : dreid > 0 ? '0 -1 1 0 ' : '0 1 -1 0 ') + (xMm * PDF_PT).toFixed(2) + ' ' +
+    ((sideHoydeMm - yMm) * PDF_PT).toFixed(2) + ' Tm (' + pdfEsc(str) + ') Tj ET\n';
 }
 
 /* Tegner alle lag på én side. prosj: symønster-mm → side-mm (y nedover).
@@ -7203,14 +7723,15 @@ function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekst
   var tekstOps = '';
   if (inkluderTekster) {
     tegning.tekster.forEach(function (t) {
-      if (klippRekt && (t.x < klippRekt.x || t.x > klippRekt.x + klippRekt.w || t.y < klippRekt.y || t.y > klippRekt.y + klippRekt.h)) return;
+      if (klippRekt && !tekstPaaFlis(t, klippRekt)) return;
       var p = prosj([t.x, t.y]);
       /* v0.6.26: tekster med midt-anker sentreres med et estimert
          halv-bredde-trekk (PDF har ikke text-anchor). */
-      var pdfX = p[0];
-      if (t.anker === 'middle') pdfX -= t.str.length * t.size * skala * (t.fet ? 0.28 : 0.25);
+      var pdfX = p[0], pdfY = p[1];
+      var halv = t.anker === 'middle' ? t.str.length * t.size * skala * (t.fet ? 0.28 : 0.25) : 0;
+      if (t.rot) pdfY += t.rot > 0 ? -halv : halv; else pdfX -= halv;
       var fRef = (t.font === 'serif') ? (t.fet ? 'F4' : 'F3') : (t.font === 'monospace') ? (t.fet ? 'F6' : 'F5') : (t.fet ? 'F2' : 'F1');
-      tekstOps += pdfTekstOp(pdfX, p[1], t.str, t.size * skala, sideHoydeMm, fRef);
+      tekstOps += pdfTekstOp(pdfX, pdfY, t.str, t.size * skala, sideHoydeMm, fRef, t.rot);
       harInnhold = true;
     });
   }
@@ -7226,11 +7747,11 @@ function byggPDFSider(tegning, innst) {
     sider.push({ w: tegning.arkW, h: tegning.arkH, ops: r.ops });
     return sider;
   }
-  var papir = innst.format === 'A3' ? PAPIR.A3 : PAPIR.A4;
+  var papir = PAPIR[innst.format] || PAPIR.A4;
   var ix = papir.w - 2 * PDF_MARG, iy = papir.h - 2 * PDF_MARG;
   var kol = Math.max(1, Math.ceil(tegning.arkW / ix));
   var rad = Math.max(1, Math.ceil(tegning.arkH / iy));
-  var flisMerk = function (c, r2) { return String.fromCharCode(65 + c) + (r2 + 1); };
+  var flisMerk = flisMerke;
 
   /* Flis-sider: bare ark som inneholder symønsterdeler skrives ut.
      Ark med bare hjelpeinnhold (målesjekk, tekst, kontrollrute) utelates –
@@ -7302,7 +7823,7 @@ function byggPDFSider(tegning, innst) {
       var rf = Math.min(rad - 1, Math.max(0, Math.floor((d.pos.y + tegning.tittelHoyde - 0.01) / iy)));
       var rt = Math.min(rad - 1, Math.max(0, Math.floor((d.pos.y + tegning.tittelHoyde + d.b.h + 0.01) / iy)));
       var span = (cf === ct && rf === rt) ? flisMerk(cf, rf) : flisMerk(cf, rf) + '-' + flisMerk(ct, rt);
-      oOps += pdfTekstOp(PDF_MARG, yTekst, d.navn + ': ' + fmtMaal(d.b.w) + ' x ' + fmtMaal(d.b.h) + ' mm, flis ' + span + ' (' + (d.klippTekst || 'Klipp ' + d.klippAntall + 'x').toLowerCase() + ')', 3.5, papir.h);
+      oOps += pdfTekstOp(PDF_MARG, yTekst, d.navn + ': ' + fmtMaal((d.maal || d.b).w) + ' x ' + fmtMaal((d.maal || d.b).h) + ' mm' + (d.snudd ? ', snudd' : '') + ', flis ' + span + ' (' + (d.klippTekst || 'Klipp ' + d.klippAntall + 'x').toLowerCase() + ')', 3.5, papir.h);
       yTekst += 4.5;
     });
     oOps += pdfTekstOp(PDF_MARG, yTekst, 'Bare de ' + flisSider.length + ' arkene som inneholder symønsterdeler skrives ut (' + flisSider.map(function (fs) { return fs.merkelapp; }).join(', ') + ').', 3.5, papir.h);
@@ -7311,7 +7832,7 @@ function byggPDFSider(tegning, innst) {
       oOps += pdfTekstOp(PDF_MARG, yTekst, n, 3.5, papir.h);
       yTekst += 4.5;
     });
-    oOps += pdfTekstOp(PDF_MARG, papir.h - PDF_MARG, 'Dette kartet er ikke 1:1. Klipp symønsterarkene og lim dem sammen etter koordinatene (A1, B2 ...).', 3.5, papir.h);
+    oOps += pdfTekstOp(PDF_MARG, papir.h - PDF_MARG, 'Dette kartet er ikke 1:1. Klipp symønsterarkene og lim dem sammen etter koordinatene (1A, 2B ...).', 3.5, papir.h);
     sideNr = 1;
     oOps += pdfTekstOp(PDF_MARG, papir.h - 4, 'Side ' + sideNr + ' av ' + antSider, 3, papir.h);
     sider.push({ w: papir.w, h: papir.h, ops: oOps, oversikt: true });
@@ -7354,7 +7875,7 @@ function korsOps(cx, cy, arm, sideHoydeMm) {
     (cx * PDF_PT).toFixed(2) + ' ' + ((sideHoydeMm - cy + arm) * PDF_PT).toFixed(2) + ' l S\n';
 }
 
-/* v0.6.8: ring rundt flis-koordinatmerkene (A1, B2, A3, A4 ...) på
+/* v0.6.8: ring rundt flis-koordinatmerkene (1A, 2B ...) på
    utskriftsarkene og oversiktskartet. Uten ring kan et merke som
    «A4» eller «A3» leses som et papirformat – ringen gjør det helt
    tydelig at dette er koordinater for flisleggingen. Sirkelen
@@ -7439,9 +7960,8 @@ function genererDXF(tegning, innst) {
     tegning.tekster.forEach(function (t) {
       /* v0.6.26: tekster med midt-anker flyttes til venstre for
          halv bredde (estimat), slik navnet står midt på delen */
-      var dx = t.x;
-      if (t.anker === 'middle') dx -= t.str.length * t.size * 0.25;
-      tekster.push({ lag: t.lag || 'layer-text', x: dx, y: arkH - t.y, h: t.size, str: asciiSafe(t.str), font: t.font || 'sans-serif' });
+      var halv = t.anker === 'middle' ? t.str.length * t.size * 0.25 : 0;
+      tekster.push({ lag: t.lag || 'layer-text', x: t.rot ? t.x : t.x - halv, y: arkH - t.y + (t.rot ? (t.rot > 0 ? halv : -halv) : 0), rot: t.rot ? (360 - t.rot) % 360 : 0, h: t.size, str: asciiSafe(t.str), font: t.font || 'sans-serif' });
     });
   }
 
@@ -7467,7 +7987,7 @@ function genererDXF(tegning, innst) {
   });
   tekster.forEach(function (t) {
     var skrift = (t.font === 'serif') ? 'ROMANS' : (t.font === 'monospace') ? 'MONOTXT' : 'STANDARD';
-    f.push('0\nTEXT\n8\n' + t.lag + '\n7\n' + skrift + '\n10\n' + t.x.toFixed(2) + '\n20\n' + t.y.toFixed(2) + '\n40\n' + t.h.toFixed(2) + '\n1\n' + t.str);
+    f.push('0\nTEXT\n8\n' + t.lag + '\n7\n' + skrift + '\n10\n' + t.x.toFixed(2) + '\n20\n' + t.y.toFixed(2) + '\n40\n' + t.h.toFixed(2) + (t.rot ? '\n50\n' + t.rot : '') + '\n1\n' + t.str);
   });
   f.push('0\nENDSEC\n0\nEOF');
   return f.join('\n');
@@ -7478,13 +7998,14 @@ function arkAdvarsler(state, deler) {
   var ut = [];
   var hoyestB = 0, hoyestH = 0;
   deler.forEach(function (d) { hoyestB = Math.max(hoyestB, d.b.w); hoyestH = Math.max(hoyestH, d.b.h); });
-  if (state.ui.utskriftType === 'skriver') {
-    if (state.ui.profilSkriver === 'a4' && (hoyestB > 190 || hoyestH > 277)) {
-      ut.push('En eller flere symønsterdeler er større enn utskriftsområdet på A4 (19 × 27,7 cm). De flislegges over flere ark, men du kan også bruke «Klipp mot brett» eller velge A3/storformat.');
-    }
-    if (state.ui.profilSkriver === 'a3' && (hoyestB > 277 || hoyestH > 400)) {
-      ut.push('En eller flere symønsterdeler er større enn utskriftsområdet på A3 (27,7 × 40 cm). De flislegges over flere ark, men du kan også bruke «Klipp mot brett» eller storformat.');
-    }
+  var format = arkFormat(state);
+  if (format) {
+    var flate = arkFlate(format), snu = state.ui.snuDeler !== false;
+    var forStor = deler.some(function (d) {
+      return !(d.b.w <= flate.w && d.b.h <= flate.h) && !(snu && d.b.h <= flate.w && d.b.w <= flate.h);
+    });
+    var cm = function (mm) { return String(mm / 10).replace('.', ','); };
+    if (forStor) ut.push('En eller flere mønsterdeler er større enn det som får plass på ett ark i ' + format + ' (' + cm(flate.w) + ' × ' + cm(flate.h) + ' cm). De deles over flere ark. Du kan også bruke «Klipp mot brett» eller velge et større ark.');
   } else {
     var p = state.ui.profilPlotter;
     if (p === 'cricut' || p === 'scancut' || p === 'cameo-basic' || p === 'cameo-designer') {
