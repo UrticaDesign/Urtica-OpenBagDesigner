@@ -2,6 +2,13 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.39 (desember 2026)
+
+- Ryggsekken har fått buede skulderstropper. En slider styrer svingen, fra rette til 10 cm. Buede stropper klippes i fire biter, to av dem speilvendt, og sys sammen to og to.
+- Sidelommer kan sitte utenpå siden av vesken, glatte eller med strikk øverst. De går i hele bredden på siden og sys med i sidesømmene. Lommen som er skjult i sidesømmen, finnes fortsatt.
+- Glidelåsen kan sitte i et eget toppstykke på vesker med bunn og sider. Toppstykket dekker dybden, så vesken lukker helt.
+- Ny mal: ryggsekk med glidelås. Ryggsekken med klaff har også buede stropper og sidelommer.
+
 ## v0.6.38 (desember 2026)
 
 - Ny mal: ryggsekk med klaff, fôr, romslig forlomme og innerlomme til en PC på 13 tommer.
