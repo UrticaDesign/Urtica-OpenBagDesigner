@@ -2,6 +2,12 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.42 (desember 2026)
+
+- Arkene legges i flere rader i stedet for én lang rad, når det ikke koster flere ark. Tegningen fyller da vinduet og er lettere å lese, særlig på iPad.
+- Ingen mal trenger flere ark enn før. Toalettvesken går fra 7 til 6 ark i A4.
+- Den japanske risposen er 16,5 cm bred i stedet for 17 cm. Da får stoffløkken plass på arket til bunnen, og mønsteret går fra 9 til 7 ark i A4.
+
 ## v0.6.41 (desember 2026)
 
 - Ny mal: japansk rispose (komebukuro), med fire like sider, kvadratisk bunn og fôr.

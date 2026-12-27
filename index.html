@@ -6,7 +6,10 @@
 <title>Urtica OpenBagDesigner (M)</title>
 <!--
   ============================================================
-  Urtica OpenBagDesigner v0.6.41
+  Urtica OpenBagDesigner v0.6.42
+  ------------------------------------------------------------
+  Nytt i v0.6.42: arkene legges i flere rader når det ikke koster
+  flere ark, så tegningen fyller vinduet.
   ------------------------------------------------------------
   Nytt i v0.6.41: mal for japansk rispose (komebukuro), snor gjennom
   stoffløkker, og en grense på 2 meter for mål som skrives inn.
@@ -660,7 +663,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
     <h1>Urtica OpenBagDesigner (M)</h1>
-    <span class="versjon" id="versjonTekst">v0.6.41 · skala 1:1 · 100 % offline</span>
+    <span class="versjon" id="versjonTekst">v0.6.42 · skala 1:1 · 100 % offline</span>
   </div>
   <button type="button" id="navLastNed" class="nedlast">Last ned PDF</button>
   <div class="topp-knapper">
@@ -2033,7 +2036,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.41';
+var UOBD_VERSJON = 'v0.6.42';
 
 /* v0.6.4: sømtype – 'vanlig' (standard) syes langs den stiplede
    sømlinjen; 'fransk' sys først langs den ekstra korte linjen midt
@@ -2218,7 +2221,7 @@ var MALER = {
     details: { hank: { paa: false }, lukning: { type: 'snor' } } },
   /* v0.6.41: japansk rispose (komebukuro). Fire like sider og en kvadratisk
      bunn, fôr, og snor gjennom stoffløkker rundt åpningen. */
-  rispose: { navn: 'Japansk rispose (komebukuro)', base: { bredde: 170, hoyde: 210, dybde: 170, konstruksjon: 'kile' },
+  rispose: { navn: 'Japansk rispose (komebukuro)', base: { bredde: 165, hoyde: 210, dybde: 165, konstruksjon: 'kile' },
     details: { hank: { paa: false }, for: { paa: true }, lukning: { type: 'lokker', lokkeAntall: 8 }, dekor: { paa: false } } },
   toalettveske: { navn: 'Toalettveske', base: { bredde: 260, hoyde: 180, dybde: 90, konstruksjon: 'boxed' },
     details: { hank: { paa: true, lengde: 180, bredde: 25, type: 'handledd' }, for: { paa: true }, lukning: { type: 'glidelaas' }, dekor: { paa: false },
@@ -4156,7 +4159,7 @@ function polyKlarer(a, b, dx, dy, gap) {
   return true;
 }
 
-function nestDeler(deler, marg, gap, papir, snu, ytre) {
+function nestDeler(deler, marg, gap, papir, snu, ytre, rader) {
   /* buede kanter er tyngre å måle, og teller derfor flere steg */
   function klarer(a, b, dx, dy) { steg -= 1 + a.length * b.length / 50; return polyKlarer(a, b, dx, dy, gap); }
   /* hver del i de retningene den kan ligge */
@@ -4170,7 +4173,7 @@ function nestDeler(deler, marg, gap, papir, snu, ytre) {
     if (snu && Math.abs(d.b.w - d.b.h) > 1) ut.push(form(d.b.h, d.b.w, d.poly.map(function (p) { return [d.b.h - p[1], p[0]]; }), true));
     return ut;
   });
-  var nokkel = JSON.stringify([papir, marg, gap, !!snu, deler.map(function (d) { return [d.b.w, d.b.h, d.poly]; })]);
+  var nokkel = JSON.stringify([papir, marg, gap, !!snu, !!rader, deler.map(function (d) { return [d.b.w, d.b.h, d.poly]; })]);
   var kjent = nestMinne.filter(function (m) { return m.nokkel === nokkel; })[0];
   var beste = kjent ? kjent.beste : null, steg = NEST_STEG;
 
@@ -4256,7 +4259,9 @@ function nestDeler(deler, marg, gap, papir, snu, ytre) {
     }
     var side = Math.max(maksX, maksY) / Math.min(maksX, maksY);
     return { ant: ant, flate: papir
-      ? Math.ceil((maksX - 0.01) / papir.w) * Math.ceil((maksY - 0.01) / papir.h) * 1e7 + maksX * maksY
+      /* v0.6.42: like mange ark kan ligge i én lang rad eller i flere rader.
+         Flere rader vinner, så tegningen fyller vinduet og er lett å lese. */
+      ? Math.ceil((maksX - 0.01) / papir.w) * Math.ceil((maksY - 0.01) / papir.h) * 1e7 * (rader ? 1 + Math.max(0, side - 1.6) / 3 : 1) + maksX * maksY
       : maksX * maksY * (1 + Math.max(0, side - 1.5) / 10), lagt: lagt };
   }
   var naa = null; /* rekkefølgen søket står på nå */
@@ -4282,15 +4287,30 @@ function nestDeler(deler, marg, gap, papir, snu, ytre) {
       former.forEach(function (fs) { flate += fs[0].w * fs[0].h; minst = Math.max(minst, Math.min.apply(null, fs.map(function (f) { return f.w; }))); });
       bredder = [0.75, 0.85, 0.95, 1.05, 1.15, 1.25, 1.4, 1.6].map(function (k) { return Math.max(minst, Math.sqrt(flate) * k) + marg; });
     }
-    rekker.forEach(function (rk) { bredder.forEach(function (bredde) { (papir ? [0, 1, 2] : [0]).forEach(function (vekt) { vurder(rk, bredde, vekt); }); }); });
-    /* bytt om på rekkefølgen, og behold det som blir bedre */
     var fro = 7;
     function tilfeldig(n) { fro = (fro * 16807) % 2147483647; return fro % n; }
-    for (var runde = 0; steg > 0 && runde < 3000 && deler.length > 1; runde++) {
-      var ny = naa.slice(), i = tilfeldig(ny.length), j = tilfeldig(ny.length);
-      if (runde % 2) ny.splice(j, 0, ny.splice(i, 1)[0]);
-      else { var t = ny[i]; ny[i] = ny[j]; ny[j] = t; }
-      vurder(ny, papir ? 0 : bredder[tilfeldig(bredder.length)], papir ? tilfeldig(3) : 0);
+    function sok() {
+      rekker.forEach(function (rk) { bredder.forEach(function (bredde) { (papir ? [0, 1, 2] : [0]).forEach(function (vekt) { vurder(rk, bredde, vekt); }); }); });
+      /* bytt om på rekkefølgen, og behold det som blir bedre */
+      for (var runde = 0; steg > 0 && runde < 3000 && deler.length > 1; runde++) {
+        var ny = naa.slice(), i = tilfeldig(ny.length), j = tilfeldig(ny.length);
+        if (runde % 2) ny.splice(j, 0, ny.splice(i, 1)[0]);
+        else { var t = ny[i]; ny[i] = ny[j]; ny[j] = t; }
+        vurder(ny, bredder.length > 1 ? bredder[tilfeldig(bredder.length)] : bredder[0], papir ? tilfeldig(3) : 0);
+      }
+    }
+    sok();
+    if (papir && rader && deler.length > 1) {
+      /* v0.6.42: et ekstra søk som fyller rad for rad innenfor noen få ark i
+         bredden. Det gir ofte en tegning i flere rader som fyller vinduet, i
+         stedet for én lang rad. byggTegning bruker den bare når den ikke
+         trenger flere ark. */
+      var flateP = 0;
+      former.forEach(function (fs) { flateP += fs[0].w * fs[0].h; });
+      var kol = Math.max(1, Math.round(Math.sqrt(1.3 * flateP / (papir.w * papir.h) * papir.h / papir.w)));
+      bredder = [kol * papir.w - marg, (kol + 1) * papir.w - marg];
+      steg = NEST_STEG / 2; fro = 7;
+      sok();
     }
     nestMinne.unshift({ nokkel: nokkel, beste: beste });
     nestMinne.length = Math.min(nestMinne.length, 8);
@@ -7544,14 +7564,25 @@ function tekstPaaFlis(t, f) {
   return q.x < f.x + f.w && q.x + q.w > f.x && q.y < f.y + f.h && q.y + q.h > f.y;
 }
 
+/* v0.6.42: på delte ark lages tegningen to ganger, tett som før og med
+   arkene i flere rader. Radene brukes når de ikke trenger flere ark. */
 function byggTegning(state, deler, opts) {
+  var tett = byggTegningEtt(state, deler, opts, false);
+  if (!opts || !opts.papir || deler.length < 2) return tett;
+  var iRader = byggTegningEtt(state, deler, opts, true);
+  var side = function (t) { return Math.max(t.arkW, t.arkH) / Math.min(t.arkW, t.arkH); };
+  if (iRader.fliser.length <= tett.fliser.length && (iRader.fliser.length < tett.fliser.length || side(iRader) < side(tett) - 0.05)) return iRader;
+  return byggTegningEtt(state, deler, opts, false); /* delene får plassene sine tilbake */
+}
+
+function byggTegningEtt(state, deler, opts, rader) {
   opts = opts || {};
   var sa = state.base.soemrom;
   /* på delte ark står tittelen på en ledig plass, så den ikke tar
      høyde fra delene */
   var tittelHoyde = opts.papir ? 0 : 14;
   var ytterkant = opts.papir ? 1 : (opts.tett ? 10 : 30);
-  var ark = nestDeler(deler, ytterkant, opts.papir ? 8 : 10, opts.papir || null, !(state.ui && state.ui.snuDeler === false), Math.max(ytterkant, 10));
+  var ark = nestDeler(deler, ytterkant, opts.papir ? 8 : 10, opts.papir || null, !(state.ui && state.ui.snuDeler === false), Math.max(ytterkant, 10), rader);
   var arkW = ark.w, arkH = ark.h + tittelHoyde + 16;
   var filNavn = String((state.ui && state.ui.eksportNavn) || '').trim();
   var prosjektNavn = state.designNavn || 'Urtica-symønster';
