@@ -1,0 +1,76 @@
+# Legger ut en ny utgivelse når versjonsnummeret i index.html er nytt på
+# main, og lagrer wiki/Home.md som forsiden i wikien.
+# Teksten til utgivelsen hentes fra .github/utgivelser/<versjon>.md, eller
+# fra CHANGELOG.md når den filen ikke finnes.
+name: Utgivelse og wiki
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - 'wiki/**'
+      - '.github/utgivelser/**'
+      - .github/workflows/utgivelse.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: utgivelse
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  utgivelse:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Hent prosjektet
+        run: |
+          git clone --quiet "https://github.com/$GH_REPO.git" prosjekt
+          git -C prosjekt checkout --quiet "$GITHUB_SHA"
+
+      - name: Legg ut utgivelsen
+        working-directory: prosjekt
+        run: |
+          versjon=$(grep -o "UOBD_VERSJON = 'v[0-9.]*'" index.html | head -n 1 | cut -d "'" -f 2)
+          [[ "$versjon" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Fant ikke versjonsnummeret i index.html"; exit 1; }
+          fil=Urtica-OpenBagDesigner.html
+          cp index.html "$RUNNER_TEMP/$fil"
+          if gh release view "$versjon" --json assets --jq '.assets[].name' > "$RUNNER_TEMP/filer" 2> /dev/null; then
+            # Utgivelsen finnes. Teksten røres ikke, bare en manglende fil legges til.
+            grep -qx "$fil" "$RUNNER_TEMP/filer" || gh release upload "$versjon" "$RUNNER_TEMP/$fil"
+            echo "$versjon er alt lagt ut."
+            exit 0
+          fi
+          tekst=".github/utgivelser/$versjon.md"
+          if [ ! -f "$tekst" ]; then
+            tekst="$RUNNER_TEMP/tekst.md"
+            printf 'Last ned **%s** under, og åpne filen i nettleseren. Appen virker uten internett.\n' "$fil" > "$tekst"
+            awk -v start="## $versjon " 'index($0 " ", start) == 1 { paa = 1; next } /^## / { paa = 0 } paa' CHANGELOG.md >> "$tekst"
+          fi
+          gh release create "$versjon" "$RUNNER_TEMP/$fil" --target "$GITHUB_SHA" \
+            --title "Urtica OpenBagDesigner $versjon" --notes-file "$tekst" --latest
+
+      - name: Lagre forsiden i wikien
+        run: |
+          git clone --quiet "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO.wiki.git" wiki
+          cd wiki
+          cmp -s ../prosjekt/wiki/Home.md Home.md && { echo "Wikien er alt oppdatert."; exit 0; }
+          # Er siden sist endret for hånd, blir den ikke overskrevet.
+          navn=$(git log -1 --format=%an -- Home.md)
+          if [ "$navn" != "github-actions[bot]" ] && [ -f Home.md ] && ! grep -q '^Welcome to the .* wiki!$' Home.md; then
+            echo "::warning::Forsiden i wikien er endret for hånd og ble ikke overskrevet. Legg endringen inn i wiki/Home.md."
+            exit 0
+          fi
+          cp ../prosjekt/wiki/Home.md Home.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Home.md
+          git commit --quiet -m 'Oppdatert fra wiki/Home.md'
+          git push --quiet
