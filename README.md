@@ -25,6 +25,7 @@ Appen fungerer 100 % offline via `file://` og har ingen eksterne biblioteker.
 - Ferdige maler, for eksempel ryggsekk, japansk rispose, handlenett, skulderveske, postveske, PC-veske, strandveske og stelleveske
 - Sju slags lommer og stropper i flere typer: flate, med belg, legg eller strikk, og innfelt med glidelås. Vesken kan ha opptil seks av samme slag. Fôr gir plass til innerlomme og telefonlomme
 - Dekorasjonsfelt (trygg sone) som holder avstand til søm og bunn
+- Sashiko og pyntesøm: ni mønstre tegnet sting for sting på mønsterdelene, med anslag for tråd
 - Målesjekk med B- og H-mål per del, kontrollrute 50 × 50 mm og kalibreringsside
 - Bærekraftig utskrift: delene pakkes for færrest mulig ark, og bare ark med mønsterdeler skrives ut; oversiktskart, kalibreringsside og kontrollrute kan slås av
 - Stoffanslag for nytt stoff og for resirkulerte tekstiler (mer slingringsmonn og bredere margin ved gjenbruk)

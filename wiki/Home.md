@@ -28,7 +28,7 @@ På iPad og iPhone er det enklest å bruke «Åpne i nettleseren». Filen havner
 Velg **Nybegynner** øverst hvis du vil ha en «Forklaring»-knapp ved valgene. Start gjerne med en ferdig **mal**, for eksempel handlenett, ryggsekk eller japansk rispose, og endre den slik du vil.
 
 - **Trinn 1, Base:** form, mål, stoff og søm.
-- **Trinn 2, Detaljer:** fôr, hank, lukning, lommer og stivhet.
+- **Trinn 2, Detaljer:** fôr, hank, lukning, lommer, sashiko og pyntesøm, og stivhet.
 - **Trinn 3, Eksport:** filnavn, papir og nedlasting.
 
 Tegningen endrer seg mens du jobber, og appen sier fra hvis noe ikke får plass. Designet lagres automatisk i nettleseren på enheten din.
@@ -59,6 +59,8 @@ Har du penplotter eller skjæremaskin, velger du maskinen i Trinn 3 og laster ne
 3. Legg for- og baksiden rett mot rett. Sy sidene og bunnen med sømrommet som står på mønsteret.
 4. Brett inn kanten øverst ved merket, press og sy.
 5. Sy fast hankene med en firkant med kryss inni, så tåler de mer vekt.
+
+**Sashiko og pyntesøm:** Hvert sting er tegnet på mønsterdelen. Overfør mønsteret til retten av stoffet, og sy det med forsting mens delene ligger flatt, før vesken sys sammen. Appen sier omtrent hvor mye tråd du trenger.
 
 Vesker med fôr, klaff, glidelås eller egne sidepaneler har flere steg. Bruk «Forklaring» i appen ved hvert valg. Sy gjerne en prøveveske i rimelig stoff først.
 

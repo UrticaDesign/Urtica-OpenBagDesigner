@@ -2,6 +2,17 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.44 (desember 2026)
+
+- Nytt under «Detaljer»: sashiko og pyntesøm. Velg mellom fem sashikomønstre (asanoha, shippō, seigaiha, kikkō og kaki no hana) og fire enkle (rette rader, ruter på skrå, sikksakk og bølger).
+- Mønsteret tegnes sting for sting i full størrelse på mønsterdelene, så papiret kan brukes som mal. Det er med i PDF, SVG, DXF og projektorfilen, og har sitt eget lag.
+- Du velger om det skal være på forsiden, baksiden, sidene, klaffen eller lommene, og bestemmer størrelse, stinglengde, avstand til sømmen og hvor høyt det skal gå.
+- Mønsteret holder seg unna sømmer, knapper, glidelås og løkker, og stopper der en påsydd lomme skal sitte. På vesker med sydde hjørner stopper det der bunnen begynner.
+- Appen anslår hvor mye tråd du trenger, og syveiledningen har fått egne steg for pyntesømmen.
+- 3D-visningen viser mønsteret på vesken.
+- Ny mal: japansk rispose med sashiko.
+- «Klipp mot brett» kan ikke brukes sammen med pyntesøm, og skjuler valget.
+
 ## v0.6.43 (desember 2026)
 
 - Ny knapp øverst: «Del design». Den lager en lenke som åpner designet ditt i appen hos den du sender den til. På iPad og telefon åpnes delingsmenyen, ellers kopieres lenken.
