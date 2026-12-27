@@ -2,7 +2,7 @@
 
 Gratis symønstergenerator for vesker, som **én enkelt HTML-fil**.
 
-Last ned [Urtica-OpenBagDesigner.html](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/releases/latest/download/Urtica-OpenBagDesigner.html), åpne filen i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
+Last ned `index.html`, åpne den i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
 
 **Nåværende versjon: v0.6.40** (versjonsnummeret står øverst i appen).
 
@@ -10,7 +10,7 @@ Last ned [Urtica-OpenBagDesigner.html](https://github.com/UrticaDesign/Urtica-Op
 
 ## Kom i gang
 
-1. Åpne appen med lenken over, eller [last ned appen](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/releases/latest/download/Urtica-OpenBagDesigner.html). Filen heter `Urtica-OpenBagDesigner.html`.
+1. Åpne appen med lenken over, eller last ned `index.html` fra denne siden (grønn «Code»-knapp → «Download file», eller klikk på filen og Last ned).
 2. Har du lastet den ned: åpne filen i en vanlig nettleser, f.eks. Firefox, Chrome, Edge eller Safari – også på iPad.
 3. Skriv inn målene dine, se mønsteret tegne seg live, og last ned mønsteret som PDF (flislagt A4/A3 eller hel side til storformat), SVG til penplotter i A4, A3 eller A2, eller SVG/DXF til skjæremaskin.
 4. Skriv alltid ut i 100 % / faktisk størrelse, og mål kontrollruten (50 × 50 mm) med linjal før du klipper stoff.
@@ -47,7 +47,7 @@ Urtica Design er et lite, uavhengig designfirma med tro på åpen kildekode, ær
 
 Appen sjekker aldri nettet etter oppdateringer, det er et bevisst valg: den skal kunne brukes helt frakoblet, og den skal aldri ringe hjem.
 
-Sjekk versjonsnummeret ditt øverst i appen. Er det en nyere versjon her på GitHub, [last ned appen](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/releases/latest/download/Urtica-OpenBagDesigner.html) på nytt. Hva som er endret, står i [CHANGELOG.md](CHANGELOG.md).
+Sjekk versjonsnummeret ditt øverst i appen. Er det en nyere versjon her på GitHub, last ned `index.html` på nytt. Hva som er endret, står i [CHANGELOG.md](CHANGELOG.md).
 
 ## Veikart (idéer som kan komme senere)
 
