@@ -4,7 +4,7 @@ Gratis symønstergenerator for vesker, som **én enkelt HTML-fil**.
 
 Last ned `index.html`, åpne den i nettleseren, og tegn, tilpass og skriv ut egne veskemønstre i fullskala, 1:1. Ingen abonnement, ingen konto, ingen internett.
 
-**Nåværende versjon: v0.6.39** (versjonsnummeret står øverst i appen).
+**Nåværende versjon: v0.6.40** (versjonsnummeret står øverst i appen).
 
 **[Åpne appen i nettleseren](https://urticadesign.github.io/Urtica-OpenBagDesigner/)** – uten å laste ned noe. Hold inne lenken (eller Ctrl/Cmd-klikk) for å åpne den i ny fane.
 

@@ -2,6 +2,18 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
 
+## v0.6.40 (desember 2026)
+
+- Mønsterdelene ligger tettere, så de fleste vesker trenger færre ark. Hverdagsvesken går fra 9 til 8 ark i A4, og ryggsekken fra 32 til 28.
+- Buede og avrundede deler kan ligge inn i hverandre, og små deler legges i hullene mellom de store.
+- Ett samlet ark til penplotter blir også mindre, og delene kan snus der også.
+- Mållinjene er smalere og står der det er ledig. Er det ikke plass, står målene i listen på oversiktskartet.
+- Oversiktskartet i PDF-en viser bare arkene som skrives ut. Før sto det merker på alle ark, også de tomme, og noen merker havnet utenfor kartet.
+- Delene på kartet har nummer og navn, og listen under viser målene, hvor mange du skal klippe, og hvilke ark delen ligger på. De små strekene og symbolene er tatt bort fra kartet.
+- Arkmerkene (1A, 1B, 2A) står midt i ringen.
+- Trådretningspilen flytter seg til nærmeste ledige plass, så den ikke ligger oppå delnavnet. Er det trangt, blir den kortere.
+- Tekst som skal stå midt på delen i PDF-en, blir målt nøyaktig.
+
 ## v0.6.39 (desember 2026)
 
 - Ryggsekken har fått buede skulderstropper. En slider styrer svingen, fra rette til 10 cm. Buede stropper klippes i fire biter, to av dem speilvendt, og sys sammen to og to.
