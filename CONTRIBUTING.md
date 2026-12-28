@@ -1,10 +1,10 @@
-# Bidra til Urtica OpenBagDesigner
+# Bidra til UrticaOpenBag
 
 Takk for interessen! Saker, ideer og pull requests er velkomne.
 
 ## Rapportere en feil
 
-Bruk [feilrapport-malen](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/issues/new?template=feilrapport.md) (eller opprett en vanlig sak). Oppgi alltid:
+Bruk [feilrapport-malen](https://github.com/UrticaDesign/UrticaOpenBag/issues/new?template=feilrapport.md) (eller opprett en vanlig sak). Oppgi alltid:
 
 - hvilken nettleser og enhet du bruker (f.eks. Firefox på Windows, Safari på iPad)
 - versjonsnummeret (står øverst i appen)

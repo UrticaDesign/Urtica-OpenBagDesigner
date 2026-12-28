@@ -1,9 +1,9 @@
-# Urtica OpenBagDesigner
+# UrticaOpenBag
 
 Lag ditt eget veskemønster i full størrelse. Appen er gratis, trenger ingen konto og virker uten nett.
 
-<a href="https://github.com/UrticaDesign/Urtica-OpenBagDesigner/releases/latest/download/Urtica-OpenBagDesigner.html"><img src="https://img.shields.io/badge/Last_ned_appen-0f7b5f?style=for-the-badge" alt="Last ned appen" height="48"></a>
-<a href="https://urticadesign.github.io/Urtica-OpenBagDesigner/"><img src="https://img.shields.io/badge/%C3%85pne_i_nettleseren-2563a8?style=for-the-badge" alt="Åpne i nettleseren" height="48"></a>
+<a href="https://github.com/UrticaDesign/UrticaOpenBag/releases/latest/download/UrticaOpenBag.html"><img src="https://img.shields.io/badge/Last_ned_appen-0f7b5f?style=for-the-badge" alt="Last ned appen" height="48"></a>
+<a href="https://urticadesign.github.io/UrticaOpenBag/"><img src="https://img.shields.io/badge/%C3%85pne_i_nettleseren-2563a8?style=for-the-badge" alt="Åpne i nettleseren" height="48"></a>
 
 Du kan bruke appen rett i nettleseren uten å laste ned noe.
 
@@ -18,7 +18,7 @@ Du kan bruke appen rett i nettleseren uten å laste ned noe.
 
 ## 1. Last ned og åpne
 
-1. Trykk «Last ned appen». Du får én fil, `Urtica-OpenBagDesigner.html`.
+1. Trykk «Last ned appen». Du får én fil, `UrticaOpenBag.html`.
 2. Åpne filen i nettleseren, for eksempel Firefox, Chrome, Edge eller Safari.
 
 På iPad og iPhone er det enklest å bruke «Åpne i nettleseren». Filen havner i Filer-appen under Nedlastinger, og der kan den bli vist som en forhåndsvisning hvor appen ikke virker.
@@ -76,11 +76,11 @@ Vesker med fôr, klaff, glidelås eller egne sidepaneler har flere steg. Bruk «
 
 **Designet mitt er borte.** Det ligger bare i nettleseren og på enheten du brukte sist.
 
-**Har jeg nyeste versjon?** Versjonsnummeret står øverst i appen. Sammenlign med [endringslisten](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/blob/main/CHANGELOG.md).
+**Har jeg nyeste versjon?** Versjonsnummeret står øverst i appen. Sammenlign med [endringslisten](https://github.com/UrticaDesign/UrticaOpenBag/blob/main/CHANGELOG.md).
 
 **Kan jeg selge vesker jeg syr?** Ja. Mønstrene og veskene er frie å bruke, også til salg.
 
-**Jeg fant en feil.** [Meld fra på GitHub](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/issues).
+**Jeg fant en feil.** [Meld fra på GitHub](https://github.com/UrticaDesign/UrticaOpenBag/issues).
 
 ## 6. Historien bak veskene
 
@@ -98,4 +98,4 @@ Her står det vi har funnet kilder til. Malene som ikke er nevnt, har vi ikke fu
 
 ---
 
-Laget av Urtica Design, et lite designfirma. Kildekoden er åpen under [GNU GPL v3.0](https://github.com/UrticaDesign/Urtica-OpenBagDesigner/blob/main/LICENSE).
+Laget av Urtica Design, et lite designfirma. Kildekoden er åpen under [GNU GPL v3.0](https://github.com/UrticaDesign/UrticaOpenBag/blob/main/LICENSE).

@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
-<title>Urtica OpenBagDesigner (M)</title>
+<title>UrticaOpenBag</title>
 <!--
   ============================================================
-  Urtica OpenBagDesigner v0.6.46
+  UrticaOpenBag v0.6.47
+  ------------------------------------------------------------
+  Nytt i v0.6.47: appen heter nå UrticaOpenBag (før: Urtica
+  OpenBagDesigner). Lagringsnøklene (uobd-…) er beholdt med vilje, så
+  design som alt er lagret i nettleseren, fortsatt åpnes.
   ------------------------------------------------------------
   Nytt i v0.6.46: fem språk (norsk, dansk, svensk, tysk og engelsk).
   Ordlisten heter ORD, og teksten hentes med tt(). Vinylkutter i
@@ -690,8 +694,8 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
 <header>
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
-    <h1>Urtica OpenBagDesigner (M)</h1>
-    <span class="versjon" id="versjonTekst">v0.6.46 · skala 1:1 · 100 % offline</span>
+    <h1>UrticaOpenBag</h1>
+    <span class="versjon" id="versjonTekst">v0.6.47 · skala 1:1 · 100 % offline</span>
   </div>
   <button type="button" id="navLastNed" class="nedlast">Last ned PDF</button>
   <div class="topp-knapper">
@@ -2128,12 +2132,12 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
 
 <footer>
   <span id="logoBunn"></span>
-  <span>Urtica OpenBagDesigner · genererte symønstre er frie til privat og kommersiell bruk · kildekode under GNU GPL v3.0</span>
-  <span>Last ned appen: <a href="https://github.com/UrticaDesign/Urtica-OpenBagDesigner/releases" target="_blank" rel="noopener">github.com/UrticaDesign/Urtica-OpenBagDesigner (Releases)</a> · Tilbakemeldinger: <a href="https://github.com/UrticaDesign/Urtica-OpenBagDesigner/issues" target="_blank" rel="noopener">«Issues» på samme side</a></span>
+  <span>UrticaOpenBag · genererte symønstre er frie til privat og kommersiell bruk · kildekode under GNU GPL v3.0</span>
+  <span>Last ned appen: <a href="https://github.com/UrticaDesign/UrticaOpenBag/releases" target="_blank" rel="noopener">github.com/UrticaDesign/UrticaOpenBag (Releases)</a> · Tilbakemeldinger: <a href="https://github.com/UrticaDesign/UrticaOpenBag/issues" target="_blank" rel="noopener">«Issues» på samme side</a></span>
 </footer>
 
 <div id="modalBak">
-  <div id="omModal" role="dialog" aria-modal="true" aria-label="Om Urtica OpenBagDesigner">
+  <div id="omModal" role="dialog" aria-modal="true" aria-label="Om UrticaOpenBag">
     <h2>Om / Kilder og lisenser</h2>
     <div id="omInnhold"></div>
     <p style="text-align:right;margin:14px 0 0"><button type="button" class="sekundaer" id="btnLukkModal">Lukk</button></p>
@@ -2179,8 +2183,8 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
       <li><b>Skjermen ser tom ut?</b> Da ser du appen i en forhåndsvisning der skript er blokkert. Last ned filen og åpne den direkte i nettleseren din.</li>
       <li><b>Stemmer ikke målene?</b> Husk å skru av «tilpass til side» når du skriver ut, og mål etter kontrollruten.</li>
       <li><b>Hvor finner jeg designet mitt igjen?</b> Det lagres automatisk i nettleseren – på samme enhet og i samme nettleser.</li>
-      <li><b>Hvor kommer veskene fra?</b> Historien bak risposen, handlenettet, postvesken, ryggsekken og toalettvesken står i <a href="https://github.com/UrticaDesign/Urtica-OpenBagDesigner/wiki#6-historien-bak-veskene" target="_blank" rel="noopener">veiledningen på GitHub</a>.</li>
-      <li><b>Funnet noe som ikke virker?</b> Se feilrapporten på GitHub-siden: <a href="https://github.com/UrticaDesign/Urtica-OpenBagDesigner/issues" target="_blank" rel="noopener">github.com/UrticaDesign/Urtica-OpenBagDesigner (Issues)</a>.</li>
+      <li><b>Hvor kommer veskene fra?</b> Historien bak risposen, handlenettet, postvesken, ryggsekken og toalettvesken står i <a href="https://github.com/UrticaDesign/UrticaOpenBag/wiki#6-historien-bak-veskene" target="_blank" rel="noopener">veiledningen på GitHub</a>.</li>
+      <li><b>Funnet noe som ikke virker?</b> Se feilrapporten på GitHub-siden: <a href="https://github.com/UrticaDesign/UrticaOpenBag/issues" target="_blank" rel="noopener">github.com/UrticaDesign/UrticaOpenBag (Issues)</a>.</li>
     </ul>
     <p style="text-align:right;margin:14px 0 0"><button type="button" class="sekundaer" id="btnLukkHjelp">Lukk</button></p>
   </div>
@@ -2188,13 +2192,13 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
 <script>
 'use strict';
 /* ============================================================
-   URTICA_OPENBAGDESIGNER CORE (v0.1-fase1)
+   URTICAOPENBAG CORE (v0.1-fase1)
    Ren logikk uten DOM-avhengighet: enheter, geometri,
    validering, symønsterdeler og 1:1 SVG-generering.
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.46';
+var UOBD_VERSJON = 'v0.6.47';
 
 /* v0.6.46: språk. All tekst i koden er skrevet på norsk, og går gjennom
    tt(). Den norske teksten er nøkkelen i ordlisten ORD, og {} er plassen
@@ -2648,11 +2652,11 @@ var ORD = {
 "Ekstra stor (125 %)": ["Ekstra stor (125 %)", "Extra stor (125 %)", "Sehr groß (125 %)", "Extra large (125 %)"],
 "Den ferdige vesken i 3D": ["Den færdige taske i 3D", "Den färdiga väskan i 3D", "Die fertige Tasche in 3D", "The finished bag in 3D"],
 "Dra for å snu vesken. Dette er en enkel skisse av form og størrelse. Mønsteret under er det som gjelder.": ["Træk for at dreje tasken. Det er en enkel skitse af form og størrelse. Det er mønstret nedenunder, der gælder.", "Dra för att vrida väskan. Det här är en enkel skiss av form och storlek. Det är mönstret nedanför som gäller.", "Ziehen, um die Tasche zu drehen. Dies ist eine einfache Skizze von Form und Größe. Maßgeblich ist das Schnittmuster darunter.", "Drag to turn the bag. This is a simple sketch of shape and size. The pattern below is what counts."],
-"Urtica OpenBagDesigner · genererte symønstre er frie til privat og kommersiell bruk · kildekode under GNU GPL v3.0": ["Urtica OpenBagDesigner · genererede symønstre er frie til privat og kommerciel brug · kildekode under GNU GPL v3.0", "Urtica OpenBagDesigner · genererade mönster är fria för privat och kommersiellt bruk · källkod under GNU GPL v3.0", "Urtica OpenBagDesigner · erzeugte Schnittmuster sind frei für private und kommerzielle Nutzung · Quellcode unter GNU GPL v3.0", "Urtica OpenBagDesigner · generated patterns are free for private and commercial use · source code under GNU GPL v3.0"],
+"UrticaOpenBag · genererte symønstre er frie til privat og kommersiell bruk · kildekode under GNU GPL v3.0": ["UrticaOpenBag · genererede symønstre er frie til privat og kommerciel brug · kildekode under GNU GPL v3.0", "UrticaOpenBag · genererade mönster är fria för privat och kommersiellt bruk · källkod under GNU GPL v3.0", "UrticaOpenBag · erzeugte Schnittmuster sind frei für private und kommerzielle Nutzung · Quellcode unter GNU GPL v3.0", "UrticaOpenBag · generated patterns are free for private and commercial use · source code under GNU GPL v3.0"],
 "Last ned appen:": ["Hent appen:", "Ladda ner appen:", "App laden:", "Download the app:"],
 "· Tilbakemeldinger:": ["· Tilbagemeldinger:", "· Återkoppling:", "· Rückmeldungen:", "· Feedback:"],
 "«Issues» på samme side": ["»Issues« på samme side", "”Issues” på samma sida", "„Issues“ auf derselben Seite", "“Issues” on the same page"],
-"Om Urtica OpenBagDesigner": ["Om Urtica OpenBagDesigner", "Om Urtica OpenBagDesigner", "Über Urtica OpenBagDesigner", "About Urtica OpenBagDesigner"],
+"Om UrticaOpenBag": ["Om UrticaOpenBag", "Om UrticaOpenBag", "Über UrticaOpenBag", "About UrticaOpenBag"],
 "Om / Kilder og lisenser": ["Om / Kilder og licenser", "Om / Källor och licenser", "Über / Quellen und Lizenzen", "About / Sources and licences"],
 "Lukk": ["Luk", "Stäng", "Schließen", "Close"],
 "Hjelp – slik bruker du appen": ["Hjælp – sådan bruger du appen", "Hjälp – så använder du appen", "Hilfe – so benutzt du die App", "Help – how to use the app"],
@@ -2805,7 +2809,7 @@ var ORD = {
 "\r\n  Sys {} ganger": ["\r\n  Sys {} gange", "\r\n  Sys {} gånger", "\r\n  Wird {}-mal gestickt", "\r\n  Sewn {} times"],
 "{}\r\n  Fil: {}\r\n  Mønster: {}\r\n  Størrelse: {} × {} cm\r\n  Ramme: {} ({} × {} cm)\r\n  Stoffet i rammen: {}\r\n  Sting: {}, trådklipp: {}{}": ["{}\r\n  Fil: {}\r\n  Mønster: {}\r\n  Størrelse: {} × {} cm\r\n  Ramme: {} ({} × {} cm)\r\n  Stoffet i rammen: {}\r\n  Sting: {}, trådklip: {}{}", "{}\r\n  Fil: {}\r\n  Mönster: {}\r\n  Storlek: {} × {} cm\r\n  Ram: {} ({} × {} cm)\r\n  Tyget i ramen: {}\r\n  Stygn: {}, trådklipp: {}{}", "{}\r\n  Datei: {}\r\n  Muster: {}\r\n  Größe: {} × {} cm\r\n  Rahmen: {} ({} × {} cm)\r\n  Stoff im Rahmen: {}\r\n  Stiche: {}, Fadenschnitte: {}{}", "{}\r\n  File: {}\r\n  Pattern: {}\r\n  Size: {} × {} cm\r\n  Hoop: {} ({} × {} cm)\r\n  Fabric in the hoop: {}\r\n  Stitches: {}, thread cuts: {}{}"],
 "les-meg.txt": ["laes-mig.txt", "las-mig.txt", "lies-mich.txt", "read-me.txt"],
-"\ufeffBroderifiler fra Urtica OpenBagDesigner\r\n\r\nLegg midten av rammen på krysset i sirkelen på mønsterdelen.\r\nMappen «rediger» har de samme linjene som SVG i ekte størrelse. De kan endres i Inkscape med Ink/Stitch.\r\nPrøv på en stoffrest først.\r\n\r\n{}\r\n": ["\ufeffBroderifiler fra Urtica OpenBagDesigner\r\n\r\nLæg midten af rammen på krydset i cirklen på mønsterdelen.\r\nMappen »rediger« har de samme linjer som SVG i rigtig størrelse. De kan ændres i Inkscape med Ink/Stitch.\r\nPrøv på en stofrest først.\r\n\r\n{}\r\n", "\ufeffBroderifiler från Urtica OpenBagDesigner\r\n\r\nLägg ramens mitt på krysset i cirkeln på mönsterdelen.\r\nMappen ”redigera” har samma linjer som SVG i verklig storlek. De kan ändras i Inkscape med Ink/Stitch.\r\nProva på en tygbit först.\r\n\r\n{}\r\n", "\ufeffStickdateien aus Urtica OpenBagDesigner\r\n\r\nLege die Mitte des Rahmens auf das Kreuz im Kreis auf dem Schnittteil.\r\nDer Ordner „bearbeiten“ enthält dieselben Linien als SVG in Originalgröße. Sie lassen sich in Inkscape mit Ink/Stitch bearbeiten.\r\nProbiere es zuerst auf einem Stoffrest.\r\n\r\n{}\r\n", "\ufeffEmbroidery files from Urtica OpenBagDesigner\r\n\r\nPlace the centre of the hoop on the cross in the circle on the pattern piece.\r\nThe folder “edit” has the same lines as full-size SVG files. They can be edited in Inkscape with Ink/Stitch.\r\nTry it on a scrap first.\r\n\r\n{}\r\n"],
+"\ufeffBroderifiler fra UrticaOpenBag\r\n\r\nLegg midten av rammen på krysset i sirkelen på mønsterdelen.\r\nMappen «rediger» har de samme linjene som SVG i ekte størrelse. De kan endres i Inkscape med Ink/Stitch.\r\nPrøv på en stoffrest først.\r\n\r\n{}\r\n": ["\ufeffBroderifiler fra UrticaOpenBag\r\n\r\nLæg midten af rammen på krydset i cirklen på mønsterdelen.\r\nMappen »rediger« har de samme linjer som SVG i rigtig størrelse. De kan ændres i Inkscape med Ink/Stitch.\r\nPrøv på en stofrest først.\r\n\r\n{}\r\n", "\ufeffBroderifiler från UrticaOpenBag\r\n\r\nLägg ramens mitt på krysset i cirkeln på mönsterdelen.\r\nMappen ”redigera” har samma linjer som SVG i verklig storlek. De kan ändras i Inkscape med Ink/Stitch.\r\nProva på en tygbit först.\r\n\r\n{}\r\n", "\ufeffStickdateien aus UrticaOpenBag\r\n\r\nLege die Mitte des Rahmens auf das Kreuz im Kreis auf dem Schnittteil.\r\nDer Ordner „bearbeiten“ enthält dieselben Linien als SVG in Originalgröße. Sie lassen sich in Inkscape mit Ink/Stitch bearbeiten.\r\nProbiere es zuerst auf einem Stoffrest.\r\n\r\n{}\r\n", "\ufeffEmbroidery files from UrticaOpenBag\r\n\r\nPlace the centre of the hoop on the cross in the circle on the pattern piece.\r\nThe folder “edit” has the same lines as full-size SVG files. They can be edited in Inkscape with Ink/Stitch.\r\nTry it on a scrap first.\r\n\r\n{}\r\n"],
 "Klipp alle delene. Antallet står på hver del. Overfør merkene for lommer, hank og lukning til stoffet.": ["Klip alle delene. Antallet står på hver del. Overfør mærkerne for lommer, hank og lukning til stoffet.", "Klipp alla delar. Antalet står på varje del. Överför märkena för fickor, handtag och stängning till tyget.", "Alle Teile zuschneiden. Die Anzahl steht auf jedem Teil. Die Markierungen für Taschen, Henkel und Verschluss auf den Stoff übertragen.", "Cut all the pieces. The quantity is on each piece. Transfer the marks for pockets, handles and closure to the fabric."],
 "vatteringen": ["pladevattet", "vadden", "das Volumenvlies", "the batting"],
 "stabilisatoren": ["stabilisatoren", "mellanlägget", "die Einlage", "the interfacing"],
@@ -3072,7 +3076,7 @@ var ORD = {
 "Sømrom {} mm{}": ["Sømrum {} mm{}", "Sömsmån {} mm{}", "Nahtzugabe {} mm{}", "Seam allowance {} mm{}"],
 "Sømrom: {} mm · Sømtype: {} · Skala 1:1 · Alle mål i millimeter": ["Sømrum: {} mm · Sømtype: {} · Skala 1:1 · Alle mål i millimeter", "Sömsmån: {} mm · Sömtyp: {} · Skala 1:1 · Alla mått i millimeter", "Nahtzugabe: {} mm · Nahtart: {} · Maßstab 1:1 · Alle Maße in Millimetern", "Seam allowance: {} mm · Seam type: {} · Scale 1:1 · All measurements in millimetres"],
 "Kontroll: 50 × 50 mm": ["Kontrol: 50 × 50 mm", "Kontroll: 50 × 50 mm", "Kontrolle: 50 × 50 mm", "Check: 50 × 50 mm"],
-"Urtica OpenBagDesigner er en gratis, åpen symønstergenerator for vesker. Appen kjører 100 % på din egen maskin: ingen konto, ingen sporing, ingen data forlater nettleseren din.": ["Urtica OpenBagDesigner er en gratis, åben symønstergenerator til tasker. Appen kører 100 % på din egen maskine: ingen konto, ingen sporing, ingen data forlader din browser.", "Urtica OpenBagDesigner är en gratis, öppen mönstergenerator för väskor. Appen körs 100 % på din egen dator: inget konto, ingen spårning, inga data lämnar din webbläsare.", "Urtica OpenBagDesigner ist ein kostenloser, offener Schnittmustergenerator für Taschen. Die App läuft zu 100 % auf deinem eigenen Gerät: kein Konto, kein Tracking, keine Daten verlassen deinen Browser.", "Urtica OpenBagDesigner is a free, open sewing pattern generator for bags. The app runs 100 % on your own device: no account, no tracking, no data leaves your browser."],
+"UrticaOpenBag er en gratis, åpen symønstergenerator for vesker. Appen kjører 100 % på din egen maskin: ingen konto, ingen sporing, ingen data forlater nettleseren din.": ["UrticaOpenBag er en gratis, åben symønstergenerator til tasker. Appen kører 100 % på din egen maskine: ingen konto, ingen sporing, ingen data forlader din browser.", "UrticaOpenBag är en gratis, öppen mönstergenerator för väskor. Appen körs 100 % på din egen dator: inget konto, ingen spårning, inga data lämnar din webbläsare.", "UrticaOpenBag ist ein kostenloser, offener Schnittmustergenerator für Taschen. Die App läuft zu 100 % auf deinem eigenen Gerät: kein Konto, kein Tracking, keine Daten verlassen deinen Browser.", "UrticaOpenBag is a free, open sewing pattern generator for bags. The app runs 100 % on your own device: no account, no tracking, no data leaves your browser."],
 "Ansvarsfraskrivelse: Symønstrene regnes ut automatisk etter matematiske regler. Mål alltid 50 × 50 mm-kontrollruten før du klipper. Urtica Design gir ingen garanti for feilfrie mønstre, og er ikke ansvarlig for bortkastet stoff, skader på utstyr eller personskader i forbindelse med bruk av verktøyet og mønstrene.": ["Ansvarsfraskrivelse: Symønstrene beregnes automatisk efter matematiske regler. Mål altid 50 × 50 mm-kontrolruden, før du klipper. Urtica Design giver ingen garanti for fejlfri mønstre og er ikke ansvarlig for spildt stof, skader på udstyr eller personskader i forbindelse med brug af værktøjet og mønstrene.", "Ansvarsfriskrivning: Mönstren räknas ut automatiskt enligt matematiska regler. Mät alltid kontrollrutan på 50 × 50 mm innan du klipper. Urtica Design ger ingen garanti för felfria mönster och ansvarar inte för bortkastat tyg, skador på utrustning eller personskador i samband med användning av verktyget och mönstren.", "Haftungsausschluss: Die Schnittmuster werden automatisch nach mathematischen Regeln berechnet. Miss immer das Kontrollkästchen (50 × 50 mm) nach, bevor du zuschneidest. Urtica Design übernimmt keine Garantie für fehlerfreie Schnittmuster und haftet nicht für verschwendeten Stoff, Schäden an Geräten oder Verletzungen im Zusammenhang mit der Nutzung des Werkzeugs und der Schnittmuster.", "Disclaimer: The patterns are calculated automatically from mathematical rules. Always measure the 50 × 50 mm calibration square before you cut. Urtica Design gives no guarantee of error-free patterns, and is not liable for wasted fabric, damage to equipment or personal injury in connection with use of the tool and the patterns."],
 "Lisenser": ["Licenser", "Licenser", "Lizenzen", "Licences"],
 "Kildekoden er åpen under GNU General Public License v3.0 (GPLv3). Alle genererte symønstre (PDF/SVG/DXF) og vesker du syr etter dem, er helt frie til både privat og kommersiell bruk.": ["Kildekoden er åben under GNU General Public License v3.0 (GPLv3). Alle genererede symønstre (PDF/SVG/DXF) og tasker, du syr efter dem, er helt frie til både privat og kommerciel brug.", "Källkoden är öppen under GNU General Public License v3.0 (GPLv3). Alla genererade mönster (PDF/SVG/DXF) och väskor du syr efter dem är helt fria för både privat och kommersiellt bruk.", "Der Quellcode ist offen unter der GNU General Public License v3.0 (GPLv3). Alle erzeugten Schnittmuster (PDF/SVG/DXF) und die danach genähten Taschen sind für private und kommerzielle Nutzung völlig frei.", "The source code is open under the GNU General Public License v3.0 (GPLv3). All generated patterns (PDF/SVG/DXF) and the bags you sew from them are completely free for both private and commercial use."],
@@ -3264,7 +3268,7 @@ var ORD = {
 "Lenken til «{}» er kopiert. Lim den inn i en melding eller e-post.": ["Linket til »{}« er kopieret. Sæt det ind i en besked eller e-mail.", "Länken till ”{}” är kopierad. Klistra in den i ett meddelande eller mejl.", "Der Link zu „{}“ ist kopiert. Füge ihn in eine Nachricht oder E-Mail ein.", "The link to “{}” is copied. Paste it into a message or email."],
 "Her er lenken til «{}». Kopier den og send den til den du vil dele med.": ["Her er linket til »{}«. Kopiér det, og send det til den, du vil dele med.", "Här är länken till ”{}”. Kopiera den och skicka den till den du vill dela med.", "Hier ist der Link zu „{}“. Kopiere ihn und schicke ihn der Person, mit der du teilen möchtest.", "Here is the link to “{}”. Copy it and send it to the person you want to share with."],
 "veske": ["taske", "väska", "Tasche", "bag"],
-"Urtica OpenBagDesigner: {}": ["Urtica OpenBagDesigner: {}", "Urtica OpenBagDesigner: {}", "Urtica OpenBagDesigner: {}", "Urtica OpenBagDesigner: {}"],
+"UrticaOpenBag: {}": ["UrticaOpenBag: {}", "UrticaOpenBag: {}", "UrticaOpenBag: {}", "UrticaOpenBag: {}"],
 "Delingslenke til designet": ["Delingslink til designet", "Delningslänk till designen", "Link zum Teilen des Designs", "Sharing link for the design"],
 "Lenken inneholder ikke et design som appen kan lese. Den kan være kuttet på veien. Be om en ny lenke. Ditt eget design er ikke endret.": ["Linket indeholder ikke et design, som appen kan læse. Det kan være blevet afkortet undervejs. Bed om et nyt link. Dit eget design er ikke ændret.", "Länken innehåller ingen design som appen kan läsa. Den kan ha kapats på vägen. Be om en ny länk. Din egen design är inte ändrad.", "Der Link enthält kein Design, das die App lesen kann. Vielleicht wurde er unterwegs abgeschnitten. Bitte um einen neuen Link. Dein eigenes Design ist unverändert.", "The link does not contain a design the app can read. It may have been cut off along the way. Ask for a new link. Your own design has not been changed."],
 "Du har åpnet det delte designet «{}».": ["Du har åbnet det delte design »{}«.", "Du har öppnat den delade designen ”{}”.", "Du hast das geteilte Design „{}“ geöffnet.", "You have opened the shared design “{}”."],
@@ -4647,7 +4651,7 @@ function pyntBroderiFiler(state) {
     ut.push({ navn: tt('rediger') + '/' + d.navn + '.svg', innhold: pyntBroderiSVG(d) });
     tekst.push(tt('{}\r\n  Fil: {}\r\n  Mønster: {}\r\n  Størrelse: {} × {} cm\r\n  Ramme: {} ({} × {} cm)\r\n  Stoffet i rammen: {}\r\n  Sting: {}, trådklipp: {}{}', d.tittel, d.navn, d.monster, cm(d.snudd ? d.h : d.w), cm(d.snudd ? d.w : d.h), d.ramme.navn, cm(d.ramme.w), cm(d.ramme.h), (d.snudd ? tt('på tvers, med toppen av delen mot høyre') : tt('på langs, med toppen av delen opp')), d.sting, d.klipp, (d.antall > 1 ? tt('\r\n  Sys {} ganger', d.antall) : '')));
   });
-  if (ut.length) ut.push({ navn: tt('les-meg.txt'), innhold: tt('\ufeffBroderifiler fra Urtica OpenBagDesigner\r\n\r\nLegg midten av rammen på krysset i sirkelen på mønsterdelen.\r\nMappen «rediger» har de samme linjene som SVG i ekte størrelse. De kan endres i Inkscape med Ink/Stitch.\r\nPrøv på en stoffrest først.\r\n\r\n{}\r\n', tekst.join('\r\n\r\n')) });
+  if (ut.length) ut.push({ navn: tt('les-meg.txt'), innhold: tt('\ufeffBroderifiler fra UrticaOpenBag\r\n\r\nLegg midten av rammen på krysset i sirkelen på mønsterdelen.\r\nMappen «rediger» har de samme linjene som SVG i ekte størrelse. De kan endres i Inkscape med Ink/Stitch.\r\nPrøv på en stoffrest først.\r\n\r\n{}\r\n', tekst.join('\r\n\r\n')) });
   return ut;
 }
 /* Merket på mønsterdelen der midten av rammen skal ligge */
@@ -7308,7 +7312,7 @@ function lagSVG(state, deler, opts) {
 
   /* Tittel, logo og kontrollrute */
   if (lagTekst) {
-    var tittel = esc(prosjektNavn + (designVersjon ? ' · ' + designVersjon : '')) + ' · Urtica OpenBagDesigner (M) ' + UOBD_VERSJON;
+    var tittel = esc(prosjektNavn + (designVersjon ? ' · ' + designVersjon : '')) + ' · UrticaOpenBag ' + UOBD_VERSJON;
     lagInnhold['layer-text'].push('<text x="30" y="9" font-family="' + tI.font + '" font-size="' + tI.storrelser.tittel + '" fill="#333333" stroke="none">' + tittel + '</text>');
     lagInnhold['layer-text'].push('<text x="30" y="' + (totalH - 12) + '" font-family="' + tI.font + '" font-size="' + tI.storrelser.merker + '" fill="#444444" stroke="none">' + tt('Sømrom: {} mm · Sømtype: {} · Skala 1:1 · Alle mål i millimeter', state.base.soemrom, SOEMTYPE_NAVN[state.base.soemtype || 'vanlig']) + '</text>');
   }
@@ -7393,7 +7397,7 @@ function eksportFilnavn(state) {
    lenken til noen. Bare det som skiller seg fra standardvalgene er med, så
    lenken blir kort. NB: endres en standardverdi i standardState, vil eldre
    lenker som ikke nevner verdien, følge den nye standarden. */
-var DELE_ADRESSE = 'https://urticadesign.github.io/Urtica-OpenBagDesigner/';
+var DELE_ADRESSE = 'https://urticadesign.github.io/UrticaOpenBag/';
 var DELE_MAKS_TEGN = 20000, DELE_MAKS_TALL = 2000;
 function deleUtdrag(state) {
   return { designNavn: state.designNavn, base: state.base, details: state.details,
@@ -7484,7 +7488,7 @@ if (typeof module !== 'undefined' && module.exports) {
 }
 'use strict';
 /* ============================================================
-   URTICA_OPENBAGDESIGNER UI (v0.1-fase1)
+   URTICAOPENBAG UI (v0.1-fase1)
    DOM, forhåndsvisning med zoom/panorering, autolagring,
    advarsler, Om-modal og 1:1 SVG-nedlasting.
    All HTML bygges med trygge DOM-metoder (createElement/textContent).
@@ -7512,7 +7516,7 @@ if (typeof module !== 'undefined' && module.exports) {
   var LOGO_TOPP = '<img src="' + LOGO_DATAURI + '" alt="Urtica design" style="height:36px;width:auto;display:block">';
 
   var OM_TEKST = [
-    { t: 'p', k: 'Urtica OpenBagDesigner er en gratis, åpen symønstergenerator for vesker. Appen kjører 100 % på din egen maskin: ingen konto, ingen sporing, ingen data forlater nettleseren din.' },
+    { t: 'p', k: 'UrticaOpenBag er en gratis, åpen symønstergenerator for vesker. Appen kjører 100 % på din egen maskin: ingen konto, ingen sporing, ingen data forlater nettleseren din.' },
     { t: 'div', klasse: 'fraskrivelse', k: 'Ansvarsfraskrivelse: Symønstrene regnes ut automatisk etter matematiske regler. Mål alltid 50 × 50 mm-kontrollruten før du klipper. Urtica Design gir ingen garanti for feilfrie mønstre, og er ikke ansvarlig for bortkastet stoff, skader på utstyr eller personskader i forbindelse med bruk av verktøyet og mønstrene.' },
     { t: 'h3', k: 'Lisenser' },
     { t: 'p', k: 'Kildekoden er åpen under GNU General Public License v3.0 (GPLv3). Alle genererte symønstre (PDF/SVG/DXF) og vesker du syr etter dem, er helt frie til både privat og kommersiell bruk.' },
@@ -7525,11 +7529,11 @@ if (typeof module !== 'undefined' && module.exports) {
     { t: 'h3', k: 'Nedlasting og prosjektside' },
     { t: 'p', k: 'Hele appen er én enkelt HTML-fil som virker i alle vanlige nettlesere (Safari, Chrome, Firefox og Edge) på Windows, macOS og Linux – helt uten internett og uten installasjon. Slik laster du den ned fra GitHub:' },
     { t: 'ul', k: ['Åpne prosjektsiden på GitHub – den trykkbare lenken står like under dette punktet.', 'Klikk på «Releases» i menyen på høyre side.', 'Åpne den øverste utgivelsen, og klikk på filen som slutter på «.html».', 'Dobbeltklikk filen på maskinen din – appen åpner seg i nettleseren.'] },
-    { t: 'a', href: 'https://github.com/UrticaDesign/Urtica-OpenBagDesigner', k: 'github.com/UrticaDesign/Urtica-OpenBagDesigner' },
+    { t: 'a', href: 'https://github.com/UrticaDesign/UrticaOpenBag', k: 'github.com/UrticaDesign/UrticaOpenBag' },
     { t: 'p', k: 'Kildekoden ligger åpent på samme side, under GNU GPL v3.0, med full dokumentasjon.' },
     { t: 'h3', k: 'Tilbakemeldinger' },
     { t: 'p', k: 'Feil, ønsker og tips sendes via «Issues» på prosjektsiden – den trykkbare lenken står like under. Alle tilbakemeldinger gjør appen bedre for alle som syr.' },
-    { t: 'a', href: 'https://github.com/UrticaDesign/Urtica-OpenBagDesigner/issues', k: 'github.com/UrticaDesign/Urtica-OpenBagDesigner/issues' }
+    { t: 'a', href: 'https://github.com/UrticaDesign/UrticaOpenBag/issues', k: 'github.com/UrticaDesign/UrticaOpenBag/issues' }
   ];
 
   function byggOmInnhold() {
@@ -9492,7 +9496,7 @@ if (typeof module !== 'undefined' && module.exports) {
   var originalSide = '';
   function lastNedApp() {
     var kopi = '<!doctype html>\n' + originalSide;
-    lastNedFil(kopi, 'text/html', 'urtica-openbagdesigner-' + UOBD_VERSJON + '.html');
+    lastNedFil(kopi, 'text/html', 'UrticaOpenBag-' + UOBD_VERSJON + '.html');
     visStatus([tt('Programmet er lastet ned. Åpne filen i nettleseren du vil teste i – alt virker som vanlig.')], null);
   }
 
@@ -10244,7 +10248,7 @@ if (typeof module !== 'undefined' && module.exports) {
         }
       };
       vis(tt('Her er lenken til «{}». Kopier den og send den til den du vil dele med.', state.designNavn));
-      if (navigator.share) navigator.share({ title: tt('Urtica OpenBagDesigner: {}', (state.designNavn || tt('veske'))), url: lenke }).then(function () {}, kopier);
+      if (navigator.share) navigator.share({ title: tt('UrticaOpenBag: {}', (state.designNavn || tt('veske'))), url: lenke }).then(function () {}, kopier);
       else kopier();
     });
 
@@ -10358,7 +10362,7 @@ if (typeof module !== 'undefined' && module.exports) {
 <script>
 'use strict';
 /* ============================================================
-   URTICA_OPENBAGDESIGNER EKSPORT FASE2 (START)
+   URTICAOPENBAG EKSPORT FASE2 (START)
    Felles tegningsmodell + 1:1 vektorisert PDF (PDF 1.4,
    ren Vanilla JS, WinAnsiEncoding, 1 mm = 72/25.4 pt)
    + 1:1 ASCII DXF (R12, $INSUNITS=4, speilet Y-akse, ACI-farger)
@@ -10991,7 +10995,7 @@ function byggTegningEtt(state, deler, opts, rader) {
     });
   }
 
-  var tittelTekst = { x: tekstX, y: 9, str: (filNavn ? filNavn + ' · ' : '') + prosjektNavn + (designVersjon ? ' · ' + designVersjon : '') + ' · Urtica OpenBagDesigner (M) ' + UOBD_VERSJON, size: tI2.storrelser.tittel, lag: 'layer-text', font: tI2.font };
+  var tittelTekst = { x: tekstX, y: 9, str: (filNavn ? filNavn + ' · ' : '') + prosjektNavn + (designVersjon ? ' · ' + designVersjon : '') + ' · UrticaOpenBag ' + UOBD_VERSJON, size: tI2.storrelser.tittel, lag: 'layer-text', font: tI2.font };
   if (!opts.papir) tekster.push(tittelTekst);
 
   var kontroll = null;
@@ -11343,7 +11347,7 @@ function sySider(sy) {
   avsnitt(sy.slutt, 3.2, false, 3);
   sider.push(ops);
   return sider.map(function (o, i) {
-    return { w: p.w, h: p.h, syveiledning: true, ops: '0 0 0 rg\n' + o + pdfTekstOp(PDF_MARG, p.h - PDF_MARG, 'Urtica OpenBagDesigner (M) ' + UOBD_VERSJON + tt(' · syveiledning') + (sider.length > 1 ? tt(' {} av {}', (i + 1), sider.length) : ''), 3, p.h) };
+    return { w: p.w, h: p.h, syveiledning: true, ops: '0 0 0 rg\n' + o + pdfTekstOp(PDF_MARG, p.h - PDF_MARG, 'UrticaOpenBag ' + UOBD_VERSJON + tt(' · syveiledning') + (sider.length > 1 ? tt(' {} av {}', (i + 1), sider.length) : ''), 3, p.h) };
   });
 }
 function byggPDFSider(tegning, innst) {
@@ -11514,7 +11518,7 @@ function byggPDFMonster(tegning, innst) {
               (b[0] * PDF_PT).toFixed(2) + ' ' + ((papir.h - b[1]) * PDF_PT).toFixed(2) + ' l S\n';
     });
     kOps += pdfTekstOp(kx, ky - 3, tt('Kontrollrute: 50 × 50 mm – mål med linjal'), 4, papir.h);
-    kOps += pdfTekstOp(PDF_MARG, papir.h - PDF_MARG, 'Urtica OpenBagDesigner (M) ' + UOBD_VERSJON, 3.5, papir.h);
+    kOps += pdfTekstOp(PDF_MARG, papir.h - PDF_MARG, 'UrticaOpenBag ' + UOBD_VERSJON, 3.5, papir.h);
     if (antSider) {
       sideNr++;
       kOps += pdfTekstOp(PDF_MARG, papir.h - 4, tt('Side {} av {}', sideNr, antSider), 3, papir.h);
@@ -11683,7 +11687,7 @@ function arkAdvarsler(state, deler) {
   }
   return ut;
 }
-/* URTICA_OPENBAGDESIGNER EKSPORT FASE2 (SLUTT) */
+/* URTICAOPENBAG EKSPORT FASE2 (SLUTT) */
 </script>
 </body>
 </html>
