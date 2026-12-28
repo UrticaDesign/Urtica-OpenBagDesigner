@@ -1,6 +1,13 @@
 # Endringsliste
 
-Kort, norsk oversikt over hva som er nytt i hver versjon av Urtica OpenBagDesigner. Versjonsnummeret står øverst i appen.
+Kort, norsk oversikt over hva som er nytt i hver versjon av UrticaOpenBag (het Urtica OpenBagDesigner til og med v0.6.46). Versjonsnummeret står øverst i appen.
+
+## v0.6.47 (desember 2026)
+
+- Appen heter nå UrticaOpenBag. Navnet er byttet på alle språk, i PDF-, SVG- og broderifilene og i veiledningen. Mønstrene er ikke endret.
+- Filen du laster ned, heter nå `UrticaOpenBag.html`.
+- Appen har fått ny adresse: https://urticadesign.github.io/UrticaOpenBag/. Design som er lagret i nettleseren på den gamle adressen, følger med.
+- Har du en delingslenke med den gamle adressen, bytter du `Urtica-OpenBagDesigner` med `UrticaOpenBag` i lenken. Resten av lenken er den samme.
 
 ## v0.6.46 (desember 2026)
 
