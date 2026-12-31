@@ -35,7 +35,7 @@ Tegningen endrer seg mens du jobber, og appen sier fra hvis noe ikke får plass.
 
 ## 3. Skriv ut mønsteret
 
-1. Velg A4 eller A3 i Trinn 3, og trykk **Last ned PDF**.
+1. Velg A4 eller A3 i Trinn 3, og trykk **Last ned PDF**. Vil du ha ruter på 1 × 1 cm på arkene, krysser du av for rutenettet rett over knappen først.
 2. Skriv ut i **100 %** eller «faktisk størrelse». Slå av «Tilpass til side».
 3. Mål kontrollruten med linjal. Den skal være **50 × 50 mm**. Stemmer den ikke, må du rette innstillingene i skriveren og skrive ut på nytt.
 4. Lim arkene sammen etter merkene. Arkene heter 1A, 1B, 2A og så videre.
