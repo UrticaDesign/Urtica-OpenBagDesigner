@@ -2,6 +2,11 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av UrticaOpenBag (het Urtica OpenBagDesigner til og med v0.6.46). Versjonsnummeret står øverst i appen.
 
+## v0.6.49 (desember 2026)
+
+- Appen har fått sitt eget ikon: et gult handlenett med hvite hanker og en stor, hvit U på lilla bakgrunn. Det vises i nettleserfanen, og på hjemskjermen når du legger til nettadressen til appen der.
+- Mønstrene og designene dine er ikke endret.
+
 ## v0.6.48 (desember 2026)
 
 - Du kan velge om rutenettet skal være med i PDF-en du skriver ut. Valget «Ta med rutenettet (1 × 1 cm) i PDF-en og de andre filene» står nå rett over nedlastingsknappene i Trinn 3. Før lå det gjemt under «Flere innstillinger for arket». Det er av til du slår det på.

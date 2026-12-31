@@ -4,9 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <title>UrticaOpenBag</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzZhM2ZhMCIvPjxwYXRoIGQ9Ik0yMTAgMTc2VjEyMkE2NiA2NiAwIDAgMSAzNDIgMTIyVjE3MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+PHBhdGggZD0iTTM2MCAxOTZMNDM0IDE1NlYzOTJMMzYwIDQ0OFoiIGZpbGw9IiNkOTllMTYiIC8+PHBhdGggZD0iTTg0IDE5NkwxNTggMTU2SDQzNEwzNjAgMTk2WiIgZmlsbD0iIzRhMjY3NiIgLz48cGF0aCBkPSJNODQgMTk2SDM2MFY0NDhIODRaIiBmaWxsPSIjZmZkMjNmIiAvPjxjbGlwUGF0aCBpZD0iayI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSIxOTYiLz48L2NsaXBQYXRoPjxwYXRoIGQ9Ik0xNTAgMjE0VjE1MEE3MiA3MiAwIDAgMSAyOTQgMTUwVjIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmEzZmEwIiBzdHJva2Utd2lkdGg9IjM4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsaXAtcGF0aD0idXJsKCNrKSIvPjxwYXRoIGQ9Ik04NCAxOTZMMTU4IDE1Nkg0MzRMMzYwIDE5NloiIGZpbGw9IiM0YTI2NzYiIC8+PHBhdGggZD0iTTE1MCAyMTRWMTUwQTcyIDcyIDAgMCAxIDI5NCAxNTBWMjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz48cGF0aCBkPSJNMTcxLjAgMjMyVjM0OS4wQTUxLjAgNTEuMCAwIDAgMCAyNzMuMCAzNDkuMFYyMzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhMjY3NiIgc3Ryb2tlLXdpZHRoPSI3NiIgLz48cGF0aCBkPSJNMTcxLjAgMjQ0VjM0OS4wQTUxLjAgNTEuMCAwIDAgMCAyNzMuMCAzNDkuMFYyNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1MiIgLz48L3N2Zz4=">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <!--
   ============================================================
-  UrticaOpenBag v0.6.48
+  UrticaOpenBag v0.6.49
+  ------------------------------------------------------------
+  Nytt i v0.6.49: appen har fått ikon, et handlenett med en stor U.
+  Kilden er ikon.svg. Fanen bruker en innebygd kopi, og
+  hjemskjermen på iPhone bruker apple-touch-icon.png.
   ------------------------------------------------------------
   Nytt i v0.6.48: valget for å ta med rutenettet i PDF-en står rett
   over nedlastingsknappene, og nettet ligger bak mønsterlinjene.
@@ -698,7 +704,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
     <h1>UrticaOpenBag</h1>
-    <span class="versjon" id="versjonTekst">v0.6.48 · skala 1:1 · 100 % offline</span>
+    <span class="versjon" id="versjonTekst">v0.6.49 · skala 1:1 · 100 % offline</span>
   </div>
   <button type="button" id="navLastNed" class="nedlast">Last ned PDF</button>
   <div class="topp-knapper">
@@ -2201,7 +2207,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.48';
+var UOBD_VERSJON = 'v0.6.49';
 
 /* v0.6.46: språk. All tekst i koden er skrevet på norsk, og går gjennom
    tt(). Den norske teksten er nøkkelen i ordlisten ORD, og {} er plassen
