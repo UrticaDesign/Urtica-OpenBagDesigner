@@ -2,6 +2,11 @@
 
 Kort, norsk oversikt over hva som er nytt i hver versjon av UrticaOpenBag (het Urtica OpenBagDesigner til og med v0.6.46). Versjonsnummeret står øverst i appen.
 
+## v0.6.48 (desember 2026)
+
+- Du kan velge om rutenettet skal være med i PDF-en du skriver ut. Valget «Ta med rutenettet (1 × 1 cm) i PDF-en og de andre filene» står nå rett over nedlastingsknappene i Trinn 3. Før lå det gjemt under «Flere innstillinger for arket». Det er av til du slår det på.
+- Rutenettet i PDF-en ligger nå bak mønsterlinjene, så klippe- og sømlinjene ikke brytes av rutene.
+
 ## v0.6.47 (desember 2026)
 
 - Appen heter nå UrticaOpenBag. Navnet er byttet på alle språk, i PDF-, SVG- og broderifilene og i veiledningen. Mønstrene er ikke endret.

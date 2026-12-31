@@ -6,7 +6,10 @@
 <title>UrticaOpenBag</title>
 <!--
   ============================================================
-  UrticaOpenBag v0.6.47
+  UrticaOpenBag v0.6.48
+  ------------------------------------------------------------
+  Nytt i v0.6.48: valget for å ta med rutenettet i PDF-en står rett
+  over nedlastingsknappene, og nettet ligger bak mønsterlinjene.
   ------------------------------------------------------------
   Nytt i v0.6.47: appen heter nå UrticaOpenBag (før: Urtica
   OpenBagDesigner). Lagringsnøklene (uobd-…) er beholdt med vilje, så
@@ -695,7 +698,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
   <div class="brand" id="logoTopp"></div>
   <div class="tittel">
     <h1>UrticaOpenBag</h1>
-    <span class="versjon" id="versjonTekst">v0.6.47 · skala 1:1 · 100 % offline</span>
+    <span class="versjon" id="versjonTekst">v0.6.48 · skala 1:1 · 100 % offline</span>
   </div>
   <button type="button" id="navLastNed" class="nedlast">Last ned PDF</button>
   <div class="topp-knapper">
@@ -1718,6 +1721,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           <input type="checkbox" id="cDashSegmenter" checked>
           <label for="cDashSegmenter">Konverter stiplede linjer til ekte segmenter</label>
         </div>
+        <div class="sjeks"><input type="checkbox" id="cGridEksport"><label for="cGridEksport">Ta med rutenettet (1 × 1 cm) i PDF-en og de andre filene</label></div>
         <div id="hovedKnapper"></div>
         <p class="hint" id="hintUtskrift"></p>
         <div class="felt" id="radLastNedApp" style="margin:8px 0 0">
@@ -1835,7 +1839,6 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
           </select>
         </div>
         <div class="sjeks"><input type="checkbox" id="cTekst" checked><label for="cTekst">Inkluder tekst i eksport (SVG/PDF/DXF)</label></div>
-        <div class="sjeks"><input type="checkbox" id="cGridEksport"><label for="cGridEksport">Inkluder rutenett i eksport</label></div>
         <div class="sjeks"><input type="checkbox" id="cVisLagOversikt" checked><label for="cVisLagOversikt">Vis lagforklaring i forhåndsvisningen</label></div>
         <label class="felt-liten">Trådretningspil
           <select id="velgTraad">
@@ -2198,7 +2201,7 @@ input[type=range]{width:100%;accent-color:var(--gronn);margin:4px 0 2px}
    Alle interne mål og koordinater er i millimeter.
    ============================================================ */
 
-var UOBD_VERSJON = 'v0.6.47';
+var UOBD_VERSJON = 'v0.6.48';
 
 /* v0.6.46: språk. All tekst i koden er skrevet på norsk, og går gjennom
    tt(). Den norske teksten er nøkkelen i ordlisten ORD, og {} er plassen
@@ -2580,7 +2583,7 @@ var ORD = {
 "På alle klippekanter": ["På alle klippekanter", "På alla klippkanter", "An allen Schnittkanten", "On all cut edges"],
 "Av (ingen symboler)": ["Fra (ingen symboler)", "Av (inga symboler)", "Aus (keine Symbole)", "Off (no symbols)"],
 "Inkluder tekst i eksport (SVG/PDF/DXF)": ["Medtag tekst i eksport (SVG/PDF/DXF)", "Ta med text i export (SVG/PDF/DXF)", "Text mit exportieren (SVG/PDF/DXF)", "Include text in export (SVG/PDF/DXF)"],
-"Inkluder rutenett i eksport": ["Medtag gitter i eksport", "Ta med rutnät i export", "Raster mit exportieren", "Include grid in export"],
+"Ta med rutenettet (1 × 1 cm) i PDF-en og de andre filene": ["Tag gitteret (1 × 1 cm) med i PDF'en og de andre filer", "Ta med rutnätet (1 × 1 cm) i PDF:en och de andra filerna", "Raster (1 × 1 cm) in die PDF und die anderen Dateien übernehmen", "Include the grid (1 × 1 cm) in the PDF and the other files"],
 "Vis lagforklaring i forhåndsvisningen": ["Vis lagforklaring i forhåndsvisningen", "Visa lagerförklaring i förhandsvisningen", "Ebenenlegende in der Vorschau anzeigen", "Show the layer legend in the preview"],
 "Trådretningspil": ["Trådretningspil", "Trådriktningspil", "Fadenlaufpfeil", "Grainline arrow"],
 "Kort pil, midt i delen": ["Kort pil, midt i delen", "Kort pil, mitt i delen", "Kurzer Pfeil, mitten im Teil", "Short arrow, centre of the piece"],
@@ -11268,7 +11271,9 @@ var MORKE_FARGER = {
 };
 function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekster, pj) {
   var ops = [], harInnhold = false, harMonster = false;
-  LAG.forEach(function (l) {
+  /* rutenettet tegnes først, så det ligger bak mønsterlinjene */
+  var rekke = LAG.filter(function (l) { return l.id === 'layer-grid'; }).concat(LAG.filter(function (l) { return l.id !== 'layer-grid'; }));
+  rekke.forEach(function (l) {
     var linjer = tegning.lagLinjer[l.id] || [];
     if (!linjer.length) return;
     var lo = (tegning.lagOppsett && tegning.lagOppsett[l.id]) || l;
